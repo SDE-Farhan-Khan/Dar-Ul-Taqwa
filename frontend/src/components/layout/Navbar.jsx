@@ -1,85 +1,108 @@
 import { useState } from 'react'
+import { useLocation, Link } from 'react-router-dom'
 import Container from '../common/Container'
 import Button from '../common/Button'
 
 /**
- * Reusable Navbar component aligned with the Aangan Care design reference.
- * Features Dar-ul-Taqwa branding, warm ivory background, terracotta & forest CTA buttons.
+ * Reusable Header/Navbar component refined to match established design tokens:
+ * Primary Blue (#0750A0), Deep Navy (#10375C), Gold (#FBCD08), Ivory (#F8F7F3).
+ *
+ * Requirements satisfied:
+ * - Official Dar-ul-Taqwa circular logo preserved
+ * - Clear navigation links (Home at '/', About at '/about', sections at '/#...')
+ * - Prominent, accessible Gold Donate button (#FBCD08 with #10375C text)
+ * - Support Us and Donate have coherent destinations without conflict
+ * - Management Portal clearly marked as (Planned) to avoid false login expectations
+ * - No fake or functional Urdu switcher; ready for future RTL
  *
  * @param {Object} props
- * @param {string} [props.activePath='/']
+ * @param {string} [props.activePath]
+ * @param {() => void} [props.onOpenPortalNotice]
  */
-export default function Navbar({ activePath = '/' }) {
+export default function Navbar({ activePath, onOpenPortalNotice }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
-  const [portalNoticeOpen, setPortalNoticeOpen] = useState(false)
+  const [localModalOpen, setLocalModalOpen] = useState(false)
+  const location = useLocation()
+  const currentPath = activePath || location.pathname
 
-  // Refined navigation links: "Admissions" removed (handled manually), "Support Us" added
+  // Public verified navigation links
   const navLinks = [
-    { label: 'Home', href: '#' },
-    { label: 'About', href: '#about' },
-    { label: 'Programs', href: '#programs' },
-    { label: 'School', href: '#school' },
-    { label: 'Support Us', href: '#support-us' },
-    { label: 'Gallery', href: '#gallery' },
-    { label: 'Contact', href: '#contact' },
+    { label: 'Home', href: '/' },
+    { label: 'About', href: '/about' },
+    { label: 'Programs', href: '/#programs' },
+    { label: 'School', href: '/#school' },
+    { label: 'Support Us', href: '/#support-us' },
+    { label: 'Gallery', href: '/#gallery' },
+    { label: 'Contact', href: '/#contact' },
   ]
 
   const handlePortalClick = (e) => {
     e.preventDefault()
-    setPortalNoticeOpen(true)
+    if (onOpenPortalNotice) {
+      onOpenPortalNotice()
+    } else {
+      setLocalModalOpen(true)
+    }
+  }
+
+  const isLinkActive = (href) => {
+    if (href === '/') {
+      return currentPath === '/'
+    }
+    if (href === '/about') {
+      return currentPath === '/about'
+    }
+    return false
   }
 
   return (
     <>
-      <header className="sticky top-0 z-50 bg-[#FBF9F5]/95 backdrop-blur-md border-b border-[#E4DCD0] transition-colors">
+      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#E8E5DD] transition-colors">
         <Container size="xl">
-          <div className="flex items-center justify-between h-20 sm:h-22">
+          <div className="flex items-center justify-between h-20 sm:h-22 gap-2 lg:gap-4">
             {/* Logo & Brand Identity */}
-            <a href="#" className="flex items-center gap-3.5 group focus:outline-none">
-              {/* Islamic Arch / Dome Shelter Emblem */}
-              <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-forest flex items-center justify-center text-white shadow-xs group-hover:bg-forest-light transition-colors">
-                <svg
-                  className="w-6 h-6 text-amber-100"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.75"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="M3 21h18" />
-                  <path d="M5 21V10a7 7 0 0 1 14 0v11" />
-                  <path d="M12 3v4" />
-                  <path d="M9 14h6" />
-                  <path d="M12 11v6" />
-                </svg>
-              </div>
+            <Link
+              to="/"
+              className="flex items-center gap-3 group focus:outline-none shrink-0"
+              aria-label="Dar-ul-Taqwa Home"
+            >
+              <img
+                src="/dar-ul-taqwa-logo.jpg"
+                alt="Dar-ul-Taqwa Official Crest"
+                className="w-11 h-11 sm:w-12 sm:h-12 rounded-full object-cover border border-[#FBCD08] shadow-xs shrink-0"
+              />
 
-              {/* Typography Wordmark */}
               <div className="flex flex-col">
-                <span className="font-serif text-xl sm:text-2xl font-bold tracking-tight text-forest leading-none">
+                <span className="text-lg sm:text-xl font-bold tracking-tight text-[#10375C] leading-tight">
                   Dar-ul-Taqwa
                 </span>
-                <span className="text-[10px] sm:text-[11px] font-semibold tracking-wider text-terracotta uppercase mt-1">
-                  Orphan Care & School • Sakhakot
+                <span className="text-[10px] sm:text-[11px] font-medium tracking-wide text-[#536471] whitespace-nowrap">
+                  Yateem Khana & Orphan School System • Sakhakot
                 </span>
               </div>
-            </a>
+            </Link>
 
-            {/* Desktop Navigation Links */}
-            <nav className="hidden lg:flex items-center gap-1 xl:gap-2">
+            {/* Desktop Navigation Links — single line layout */}
+            <nav className="hidden lg:flex items-center gap-1 xl:gap-2 shrink">
               {navLinks.map((link) => {
-                const isActive = activePath === link.href || (link.href === '#' && activePath === '/')
+                const isActive = isLinkActive(link.href)
+                const isInternalRoute = link.href === '/' || link.href === '/about'
+                const className = `px-2.5 xl:px-3 py-1.5 rounded-lg text-sm font-medium whitespace-nowrap transition-colors ${
+                  isActive
+                    ? 'text-[#0750A0] font-semibold bg-[#EEF4FB]'
+                    : 'text-[#243447] hover:text-[#0750A0] hover:bg-[#F8F7F3]'
+                }`
+
+                if (isInternalRoute) {
+                  return (
+                    <Link key={link.label} to={link.href} className={className}>
+                      {link.label}
+                    </Link>
+                  )
+                }
+
                 return (
-                  <a
-                    key={link.label}
-                    href={link.href}
-                    className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${
-                      isActive
-                        ? 'text-forest font-semibold bg-forest/8'
-                        : 'text-muted hover:text-forest hover:bg-forest/5'
-                    }`}
-                  >
+                  <a key={link.label} href={link.href} className={className}>
                     {link.label}
                   </a>
                 )
@@ -87,28 +110,34 @@ export default function Navbar({ activePath = '/' }) {
             </nav>
 
             {/* Desktop Action Buttons */}
-            <div className="hidden lg:flex items-center gap-3">
-              {/* Language Pill — Clearly communicates planned status without false interactivity */}
-              <span
-                className="px-2.5 py-1 text-xs font-medium rounded-md border border-ivory-border bg-white/70 text-muted cursor-default select-none inline-flex items-center gap-1"
-                title="English is currently active. Urdu with full RTL layout will be introduced in a future phase."
+            <div className="hidden lg:flex items-center gap-2.5 xl:gap-3 shrink-0">
+              {/* Management Portal Link — Clearly marked as Planned */}
+              <button
+                type="button"
+                onClick={handlePortalClick}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-[#536471] hover:text-[#0750A0] hover:bg-[#EEF4FB] border border-[#E8E5DD] transition-colors cursor-pointer"
+                title="Management Portal (Administrative system scheduled for Phase 3 deployment)"
               >
-                <span className="font-semibold text-forest">EN</span>
-                <span className="text-[10px] text-muted/70">(Urdu planned)</span>
-              </span>
+                <svg className="w-3.5 h-3.5 text-[#536471]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                </svg>
+                <span>Portal</span>
+                <span className="text-[10px] text-[#798A99] font-normal">(Planned)</span>
+              </button>
 
-              {/* Terracotta Donate CTA Button — Routes to Support Us section */}
+              {/* Visually Prominent Donate Button — Restrained Gold (#FBCD08) with Deep Navy text */}
               <Button
                 variant="terracotta"
                 size="sm"
-                href="#support-us"
+                href="/#support-us"
+                className="whitespace-nowrap"
                 iconLeft={
                   <svg
-                    className="w-4 h-4"
+                    className="w-4 h-4 text-[#10375C]"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
-                    strokeWidth="2"
+                    strokeWidth="2.2"
                     strokeLinecap="round"
                     strokeLinejoin="round"
                   >
@@ -118,39 +147,15 @@ export default function Navbar({ activePath = '/' }) {
               >
                 Donate
               </Button>
-
-              {/* Forest Green Management Portal Link — Graceful informational action to prevent broken routes */}
-              <Button
-                variant="forest"
-                size="sm"
-                onClick={handlePortalClick}
-                iconRight={
-                  <svg
-                    className="w-3.5 h-3.5 opacity-80"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />
-                    <polyline points="10 17 15 12 10 7" />
-                    <line x1="15" y1="12" x2="3" y2="12" />
-                  </svg>
-                }
-              >
-                Management Portal
-              </Button>
             </div>
 
-            {/* Mobile Menu Actions (Tablet & Phone) */}
+            {/* Mobile Actions (Phone & Tablet < 1024px) */}
             <div className="flex items-center gap-2 lg:hidden">
               <Button
                 variant="terracotta"
                 size="sm"
-                href="#support-us"
-                className="py-1 px-3 text-xs"
+                href="/#support-us"
+                className="py-1 px-3 text-xs whitespace-nowrap"
               >
                 Donate
               </Button>
@@ -158,7 +163,7 @@ export default function Navbar({ activePath = '/' }) {
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="p-2 rounded-xl text-forest hover:bg-forest/5 focus:outline-none focus:ring-2 focus:ring-forest cursor-pointer"
+                className="p-2 rounded-xl text-[#10375C] hover:bg-[#EEF4FB] focus:outline-none focus:ring-2 focus:ring-[#0750A0] cursor-pointer"
                 aria-label="Toggle navigation menu"
                 aria-expanded={mobileMenuOpen}
               >
@@ -177,80 +182,99 @@ export default function Navbar({ activePath = '/' }) {
 
           {/* Mobile Navigation Drawer */}
           {mobileMenuOpen && (
-            <div className="lg:hidden py-4 border-t border-[#E4DCD0] bg-[#FBF9F5] transition-all">
+            <div className="lg:hidden py-4 border-t border-[#E8E5DD] bg-white transition-all">
               <div className="flex flex-col gap-1 pb-3">
-                {navLinks.map((link) => (
-                  <a
-                    key={link.label}
-                    href={link.href}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="px-3.5 py-2.5 rounded-lg text-sm font-medium text-forest hover:bg-forest/8 transition-colors"
-                  >
-                    {link.label}
-                  </a>
-                ))}
+                {navLinks.map((link) => {
+                  const isActive = isLinkActive(link.href)
+                  const isInternalRoute = link.href === '/' || link.href === '/about'
+                  const className = `px-3.5 py-2.5 rounded-lg text-sm font-medium transition-colors ${
+                    isActive
+                      ? 'text-[#0750A0] font-semibold bg-[#EEF4FB]'
+                      : 'text-[#243447] hover:text-[#0750A0] hover:bg-[#EEF4FB]'
+                  }`
+
+                  if (isInternalRoute) {
+                    return (
+                      <Link
+                        key={link.label}
+                        to={link.href}
+                        onClick={() => setMobileMenuOpen(false)}
+                        className={className}
+                      >
+                        {link.label}
+                      </Link>
+                    )
+                  }
+
+                  return (
+                    <a
+                      key={link.label}
+                      href={link.href}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className={className}
+                    >
+                      {link.label}
+                    </a>
+                  )
+                })}
               </div>
 
-              <div className="pt-3 border-t border-[#E4DCD0] flex flex-col gap-2.5">
-                {/* Language Info in Mobile Drawer */}
-                <div className="flex items-center justify-between px-3.5 py-2 text-xs text-muted bg-white/60 rounded-lg border border-ivory-border/70">
-                  <span>Language / زبان:</span>
-                  <span className="font-semibold text-forest">English <span className="text-muted/70 font-normal">(Urdu planned)</span></span>
-                </div>
-
-                <Button
-                  variant="forest"
-                  size="md"
+              <div className="pt-3 border-t border-[#E8E5DD] flex flex-col gap-2.5">
+                <button
+                  type="button"
                   onClick={(e) => {
                     setMobileMenuOpen(false)
                     handlePortalClick(e)
                   }}
-                  className="w-full justify-center"
+                  className="w-full flex items-center justify-center gap-2 py-2 px-4 rounded-xl text-xs font-semibold text-[#536471] bg-[#F8F7F3] border border-[#E8E5DD] hover:bg-[#EEF4FB] transition-colors"
                 >
-                  Management Portal
-                </Button>
+                  <svg className="w-4 h-4 text-[#536471]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                  </svg>
+                  <span>Management Portal (Planned)</span>
+                </button>
               </div>
             </div>
           )}
         </Container>
       </header>
 
-      {/* Informational Modal for Management Portal (Prevents 404 / Broken Navigation) */}
-      {portalNoticeOpen && (
+      {/* Fallback Informational Modal if onOpenPortalNotice is not passed */}
+      {localModalOpen && (
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-xs"
-          onClick={() => setPortalNoticeOpen(false)}
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/45 backdrop-blur-xs"
+          onClick={() => setLocalModalOpen(false)}
         >
           <div
-            className="bg-white rounded-2xl max-w-md w-full p-6 sm:p-8 shadow-xl border border-ivory-border space-y-4"
+            className="bg-white rounded-2xl max-w-md w-full p-6 sm:p-8 shadow-xl border border-[#E8E5DD] space-y-4"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="w-12 h-12 rounded-xl bg-forest-soft text-forest flex items-center justify-center">
+            <div className="w-12 h-12 rounded-xl bg-[#EEF4FB] text-[#0750A0] flex items-center justify-center">
               <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
               </svg>
             </div>
 
             <div>
-              <h3 className="font-serif text-xl font-bold text-forest">
+              <h3 className="text-xl font-bold tracking-tight text-[#10375C]">
                 Management Portal Notice
               </h3>
-              <p className="text-xs uppercase tracking-wider text-terracotta font-semibold mt-0.5">
-                Future Integration • Authentication Required
+              <p className="text-xs uppercase tracking-wider text-[#8F7200] font-semibold mt-1">
+                Administrative System • Scheduled for Phase 3
               </p>
             </div>
 
-            <p className="text-sm text-muted leading-relaxed">
-              The internal administrative portal (student records, attendance, and welfare reporting) is scheduled for deployment in a later phase. Public users and donors do not require login access.
+            <p className="text-sm text-[#536471] leading-relaxed">
+              The internal administrative portal (student records, attendance tracking, and welfare management) is currently under active development. Public visitors, guardians, and community supporters do not require login credentials.
             </p>
 
             <div className="pt-2 flex justify-end">
               <Button
                 variant="forest"
                 size="sm"
-                onClick={() => setPortalNoticeOpen(false)}
+                onClick={() => setLocalModalOpen(false)}
               >
                 Close Notice
               </Button>

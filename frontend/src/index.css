@@ -1,30 +1,80 @@
 @import "tailwindcss";
 
 @theme {
-  --font-serif: "Playfair Display", Georgia, Cambria, "Times New Roman", serif;
-  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-heading: "Inter", var(--font-sans);
+  --font-serif: "Inter", var(--font-sans);
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  --color-ivory: #FBF9F5;
-  --color-ivory-subtle: #F6F3EC;
-  --color-ivory-dark: #EDE7DC;
-  --color-ivory-border: #E4DCD0;
+  /* Official Established Design Tokens */
+  --color-primary-blue: #0750A0;
+  --color-primary-blue-hover: #064284;
+  --color-primary-blue-soft: #EEF4FB;
 
-  --color-forest: #1B3B2B;
-  --color-forest-dark: #12291E;
-  --color-forest-light: #254F3A;
-  --color-forest-soft: #E8EFEA;
+  --color-deep-navy: #10375C;
+  --color-deep-navy-dark: #0A243D;
+  --color-deep-navy-soft: #EBF0F6;
 
-  --color-terracotta: #B85D36;
-  --color-terracotta-dark: #9D4A26;
-  --color-terracotta-light: #C76D45;
-  --color-terracotta-soft: #F9ECE6;
+  --color-gold: #FBCD08;
+  --color-gold-hover: #E5B804;
+  --color-gold-dark: #8F7200;
+  --color-gold-soft: #FEFAEB;
 
-  --color-charcoal: #1C2720;
-  --color-muted: #5C6A62;
+  --color-surface-ivory: #F8F7F3;
+  --color-surface-white: #FFFFFF;
+  --color-surface-card: #FFFFFF;
+  --color-border-subtle: #E8E5DD;
+
+  --color-text-primary: #243447;
+  --color-text-muted: #536471;
+  --color-text-subtle: #798A99;
+
+  /* Theme mappings for existing classes */
+  --color-royal: #0750A0;
+  --color-royal-dark: #064284;
+  --color-royal-deep: #10375C;
+  --color-royal-light: #1A6AC5;
+  --color-royal-soft: #EEF4FB;
+
+  --color-forest: #0750A0;
+  --color-forest-dark: #064284;
+  --color-forest-deep: #10375C;
+  --color-forest-light: #1A6AC5;
+  --color-forest-soft: #EEF4FB;
+
+  --color-terracotta: #FBCD08;
+  --color-terracotta-dark: #8F7200;
+  --color-terracotta-light: #FDE047;
+  --color-terracotta-soft: #FEFAEB;
+
+  --color-ivory: #F8F7F3;
+  --color-ivory-subtle: #F1EFE8;
+  --color-ivory-dark: #E8E5DD;
+  --color-ivory-border: #E8E5DD;
+
+  --color-surface: #F8F7F3;
+  --color-card: #FFFFFF;
+  --color-card-border: #E8E5DD;
+
+  --color-charcoal: #243447;
+  --color-muted: #536471;
 }
 
 body {
-  background-color: var(--color-ivory);
-  color: var(--color-charcoal);
+  background-color: var(--color-surface-ivory);
+  color: var(--color-text-primary);
   font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  letter-spacing: -0.025em;
+  color: var(--color-deep-navy);
+}
+
+/* Subtle, dignified hover transition utilities without flashy bouncing */
+.transition-standard {
+  transition: all 180ms ease-in-out;
 }
