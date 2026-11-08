@@ -38,7 +38,7 @@ export default function HomeHero() {
 
             {/* Supporting Description with Confirmed Details */}
             <p className="text-base sm:text-lg text-[#536471] leading-relaxed max-w-xl mx-auto lg:mx-0">
-              Established in 2024 in Sakhakot, Pakistan, <strong className="font-semibold text-[#10375C]">Yateem Khana Dar-ul-Taqwa & The Orphans School System</strong> provides a safe residential home, structured education up to Grade 8, daily nutritious meals, and dedicated personal care for up to 60 residential boys.
+              Established in 2024 in Sakhakot, Pakistan, <strong className="font-semibold text-[#10375C]">Yateem Khana Dar-ul-Taqwa & The Orphans School System</strong> provides a safe residential home, education up to Grade 8, daily nutritious meals, and dedicated personal care, currently caring for 60 resident boys.
             </p>
 
             {/* Action Buttons */}
@@ -46,7 +46,7 @@ export default function HomeHero() {
               <Button
                 variant="forest"
                 size="lg"
-                href="#about"
+                href="/about"
                 className="w-full sm:w-auto"
                 iconRight={
                   <svg
@@ -70,7 +70,7 @@ export default function HomeHero() {
               <Button
                 variant="terracotta"
                 size="lg"
-                href="#support-us"
+                href="/programs"
                 className="w-full sm:w-auto"
                 iconLeft={
                   <svg
@@ -86,7 +86,7 @@ export default function HomeHero() {
                   </svg>
                 }
               >
-                Support Our Mission
+                Our Programs
               </Button>
             </div>
 
@@ -94,25 +94,25 @@ export default function HomeHero() {
             <div className="pt-6 sm:pt-8 border-t border-[#E8E5DD] grid grid-cols-3 gap-3 sm:gap-4 max-w-lg mx-auto lg:mx-0">
               <div className="bg-white p-3.5 sm:p-4 rounded-xl border border-[#E8E5DD] shadow-xs text-center lg:text-start">
                 <span className="text-xl sm:text-2xl font-bold text-[#10375C] tracking-tight block">
-                  Up to 60
+                  60
                 </span>
                 <span className="text-xs text-[#536471] block mt-0.5 font-medium">
                   Resident Boys
                 </span>
                 <span className="text-[10px] text-[#798A99] block mt-0.5">
-                  Full Residential
+                  Currently Caring
                 </span>
               </div>
 
               <div className="bg-white p-3.5 sm:p-4 rounded-xl border border-[#E8E5DD] shadow-xs text-center lg:text-start">
                 <span className="text-xl sm:text-2xl font-bold text-[#10375C] tracking-tight block">
-                  Grade 1–8
+                  Up to Grade 8
                 </span>
                 <span className="text-xs text-[#536471] block mt-0.5 font-medium">
                   School Education
                 </span>
                 <span className="text-[10px] text-[#798A99] block mt-0.5">
-                  Physical Curriculum
+                  Modern & Islamic
                 </span>
               </div>
 
@@ -153,7 +153,7 @@ export default function HomeHero() {
                   {/* Contextual Badge: Top Left */}
                   <div className="absolute top-3.5 start-3.5 bg-[#10375C]/90 backdrop-blur-xs text-white text-[11px] font-medium px-3 py-1 rounded-full shadow-sm flex items-center gap-1.5 border border-white/15">
                     <span className="w-1.5 h-1.5 rounded-full bg-[#FBCD08]" />
-                    <span>Residential Care • Up to 60 Boys</span>
+                    <span>Residential Care • 60 Resident Boys</span>
                   </div>
 
                   {/* Contextual Badge: Top Right */}

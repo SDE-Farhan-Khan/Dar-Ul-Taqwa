@@ -68,29 +68,25 @@ export default function Footer({ onOpenPortalNotice }) {
                 </Link>
               </li>
               <li>
-                <a href="/#programs" className="hover:text-[#FBCD08] transition-colors">
+                <Link to="/programs" className="hover:text-[#FBCD08] transition-colors">
                   Care Programs
-                </a>
+                </Link>
               </li>
-              <li>
-                <a href="/#school" className="hover:text-[#FBCD08] transition-colors">
-                  School Curriculum
-                </a>
+              <li className="flex items-center gap-1.5 text-slate-400">
+                <span>School Curriculum</span>
+                <span className="text-[10px] text-slate-500 font-normal">(Planned)</span>
               </li>
-              <li>
-                <a href="/#support-us" className="hover:text-[#FBCD08] transition-colors">
-                  Support Us
-                </a>
+              <li className="flex items-center gap-1.5 text-slate-400">
+                <span>Support Us</span>
+                <span className="text-[10px] text-slate-500 font-normal">(Planned)</span>
               </li>
-              <li>
-                <a href="/#gallery" className="hover:text-[#FBCD08] transition-colors">
-                  Gallery
-                </a>
+              <li className="flex items-center gap-1.5 text-slate-400">
+                <span>Gallery</span>
+                <span className="text-[10px] text-slate-500 font-normal">(Planned)</span>
               </li>
-              <li>
-                <a href="/#contact" className="hover:text-[#FBCD08] transition-colors">
-                  Contact & Location
-                </a>
+              <li className="flex items-center gap-1.5 text-slate-400">
+                <span>Contact & Location</span>
+                <span className="text-[10px] text-slate-500 font-normal">(Planned)</span>
               </li>
             </ul>
           </div>
@@ -107,7 +103,7 @@ export default function Footer({ onOpenPortalNotice }) {
               </li>
               <li className="flex items-center gap-2">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#FBCD08]" />
-                <span>60 Resident Boys in Care</span>
+                <span>Currently Caring for 60 Resident Boys</span>
               </li>
               <li className="flex items-center gap-2">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#FBCD08]" />
@@ -115,11 +111,11 @@ export default function Footer({ onOpenPortalNotice }) {
               </li>
               <li className="flex items-center gap-2">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#FBCD08]" />
-                <span>Daily Wholesome Meals</span>
+                <span>Nutritious Daily Meals</span>
               </li>
               <li className="flex items-center gap-2">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#FBCD08]" />
-                <span>Basic Medical & Health Support</span>
+                <span>Healthcare & Basic Necessities</span>
               </li>
               <li className="flex items-center gap-2">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#FBCD08]" />

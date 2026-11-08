@@ -25,15 +25,15 @@ export default function Navbar({ activePath, onOpenPortalNotice }) {
   const location = useLocation()
   const currentPath = activePath || location.pathname
 
-  // Public verified navigation links
+  // Public navigation links: active internal routes and planned future modules
   const navLinks = [
     { label: 'Home', href: '/' },
     { label: 'About', href: '/about' },
-    { label: 'Programs', href: '/#programs' },
-    { label: 'School', href: '/#school' },
-    { label: 'Support Us', href: '/#support-us' },
-    { label: 'Gallery', href: '/#gallery' },
-    { label: 'Contact', href: '/#contact' },
+    { label: 'Programs', href: '/programs' },
+    { label: 'School', href: null, planned: true },
+    { label: 'Support Us', href: null, planned: true },
+    { label: 'Gallery', href: null, planned: true },
+    { label: 'Contact', href: null, planned: true },
   ]
 
   const handlePortalClick = (e) => {
@@ -51,6 +51,9 @@ export default function Navbar({ activePath, onOpenPortalNotice }) {
     }
     if (href === '/about') {
       return currentPath === '/about'
+    }
+    if (href === '/programs') {
+      return currentPath === '/programs'
     }
     return false
   }
@@ -85,26 +88,30 @@ export default function Navbar({ activePath, onOpenPortalNotice }) {
             {/* Desktop Navigation Links — single line layout */}
             <nav className="hidden lg:flex items-center gap-1 xl:gap-2 shrink">
               {navLinks.map((link) => {
+                if (link.planned) {
+                  return (
+                    <span
+                      key={link.label}
+                      className="px-2 xl:px-2.5 py-1.5 rounded-lg text-xs xl:text-sm font-medium text-[#798A99] cursor-default select-none inline-flex items-center gap-1"
+                      title={`${link.label} (Planned — under development)`}
+                    >
+                      <span>{link.label}</span>
+                      <span className="text-[10px] text-[#A0ABB6] font-normal hidden xl:inline">(Planned)</span>
+                    </span>
+                  )
+                }
+
                 const isActive = isLinkActive(link.href)
-                const isInternalRoute = link.href === '/' || link.href === '/about'
                 const className = `px-2.5 xl:px-3 py-1.5 rounded-lg text-sm font-medium whitespace-nowrap transition-colors ${
                   isActive
                     ? 'text-[#0750A0] font-semibold bg-[#EEF4FB]'
                     : 'text-[#243447] hover:text-[#0750A0] hover:bg-[#F8F7F3]'
                 }`
 
-                if (isInternalRoute) {
-                  return (
-                    <Link key={link.label} to={link.href} className={className}>
-                      {link.label}
-                    </Link>
-                  )
-                }
-
                 return (
-                  <a key={link.label} href={link.href} className={className}>
+                  <Link key={link.label} to={link.href} className={className}>
                     {link.label}
-                  </a>
+                  </Link>
                 )
               })}
             </nav>
@@ -129,7 +136,7 @@ export default function Navbar({ activePath, onOpenPortalNotice }) {
               <Button
                 variant="terracotta"
                 size="sm"
-                href="/#support-us"
+                href="/programs"
                 className="whitespace-nowrap"
                 iconLeft={
                   <svg
@@ -154,7 +161,7 @@ export default function Navbar({ activePath, onOpenPortalNotice }) {
               <Button
                 variant="terracotta"
                 size="sm"
-                href="/#support-us"
+                href="/programs"
                 className="py-1 px-3 text-xs whitespace-nowrap"
               >
                 Donate
@@ -185,36 +192,34 @@ export default function Navbar({ activePath, onOpenPortalNotice }) {
             <div className="lg:hidden py-4 border-t border-[#E8E5DD] bg-white transition-all">
               <div className="flex flex-col gap-1 pb-3">
                 {navLinks.map((link) => {
+                  if (link.planned) {
+                    return (
+                      <div
+                        key={link.label}
+                        className="px-3.5 py-2.5 rounded-lg text-sm font-medium text-[#798A99] flex items-center justify-between"
+                      >
+                        <span>{link.label}</span>
+                        <span className="text-xs text-[#A0ABB6] font-normal">(Planned)</span>
+                      </div>
+                    )
+                  }
+
                   const isActive = isLinkActive(link.href)
-                  const isInternalRoute = link.href === '/' || link.href === '/about'
                   const className = `px-3.5 py-2.5 rounded-lg text-sm font-medium transition-colors ${
                     isActive
                       ? 'text-[#0750A0] font-semibold bg-[#EEF4FB]'
                       : 'text-[#243447] hover:text-[#0750A0] hover:bg-[#EEF4FB]'
                   }`
 
-                  if (isInternalRoute) {
-                    return (
-                      <Link
-                        key={link.label}
-                        to={link.href}
-                        onClick={() => setMobileMenuOpen(false)}
-                        className={className}
-                      >
-                        {link.label}
-                      </Link>
-                    )
-                  }
-
                   return (
-                    <a
+                    <Link
                       key={link.label}
-                      href={link.href}
+                      to={link.href}
                       onClick={() => setMobileMenuOpen(false)}
                       className={className}
                     >
                       {link.label}
-                    </a>
+                    </Link>
                   )
                 })}
               </div>

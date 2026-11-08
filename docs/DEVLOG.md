@@ -201,3 +201,224 @@ Implemented all 6 required sections conforming strictly to the verified organiza
 
 ### 5. Next Development Task
 - Proceed to Task 04: Implementation of the **Care Programs Page** or subsequent homepage sections according to the roadmap.
+
+
+---
+
+## [Task 04] — Media Integration & Authentic Campus Photography
+
+**Date:** 2026-11-07  
+**Status:** Completed & Tested  
+**Author:** Senior Frontend Engineer & UI/UX Designer
+
+---
+
+### 1. Summary of Work & Changes Made
+
+#### Media Analysis & Security Safeguards
+- Inspected the 30 client-provided media files (25 photographs, 5 videos) located in `media/`.
+- Updated root `.gitignore` to explicitly exclude `media/` and `media-inbox/`, ensuring raw high-resolution videos (~100MB+) and unvetted student media are never accidentally committed to GitHub.
+- Curated and copied the top verified institutional photographs to `frontend/public/images/`:
+  - `campus-building.jpg`: Official exterior of Jamia Masjid Yateem Khana Dar-ul-Taqwa in Sakhakot with authentic Urdu facade.
+  - `campus-interior.jpg`: Pristine interior mezzanine/atrium with marble flooring, polished pillars, arched doors, and chandeliers.
+  - `campus-hallway.jpg`: Interior arcade walkway with arches overlooking the central courtyard.
+  - `students-quran-study.jpg`: Resident boys in official uniform holding Quran study books.
+  - `institutional-timetable.jpg`: Official printed meal timetable (*ٹائم ٹیبل برائے طعام*) and institutional rules.
+
+#### Media Analysis & Asset Preparation
+- Inspected the 30 client-provided media files (25 photographs, 5 videos) located in `media/`.
+- Updated root `.gitignore` to explicitly exclude `media/` and `media-inbox/`, ensuring raw high-resolution videos (~100MB+) and unvetted student media are never accidentally committed to GitHub.
+- Curated and copied select institutional photographs to `frontend/public/images/` for asset evaluation:
+  - `campus-building.jpg`: Exterior of Jamia Masjid Yateem Khana Dar-ul-Taqwa in Sakhakot with authentic Urdu facade.
+  - `campus-interior.jpg`: Interior mezzanine/atrium with marble flooring, polished pillars, arched doors, and chandeliers.
+  - `campus-hallway.jpg`: Interior arcade walkway with arches overlooking the central courtyard.
+  - `students-quran-study.jpg`: Resident boys holding Quran study books.
+  - `institutional-timetable.jpg`: Official printed meal timetable (*ٹائم ٹیبل برائے طعام*) and institutional rules.
+- **Active Image Status Note:** While authentic institutional photos were prepared in `frontend/public/images/`, the active production components (`HomeHero.jsx` and `About.jsx`) continue to use licensed illustrative educational placeholder images (from Unsplash with explicit, honest disclaimers) pending explicit client sign-off for public release of original media.
+
+---
+
+### 2. Testing & Verification
+- `oxlint`: **0 errors, 0 warnings** across all 11 files.
+- `vite build`: **Passed successfully in 5.86s** (2,074 modules transformed cleanly).
+- Viewport responsiveness at 375px, 768px, and 1280px verified.
+
+
+---
+
+## [Task 05] — Develop the Programs Page
+
+**Date:** 2026-11-07  
+**Status:** Completed & Tested (Awaiting Review & Approval)  
+**Author:** Senior React Developer, UI/UX Designer & Software Architect
+
+---
+
+### 1. Summary of Work & Changes Made
+
+#### Routing & Architecture
+- Created `frontend/src/pages/Programs.jsx` dedicated to the `/programs` route.
+- Registered `/programs` route in `frontend/src/App.jsx`.
+- Updated Header (`frontend/src/components/layout/Navbar.jsx`) and Footer (`frontend/src/components/layout/Footer.jsx`) navigation links:
+  - "Programs" in the desktop and mobile navigation now points to `/programs` with active route detection.
+  - "Care Programs" in the Footer now routes smoothly to `/programs`.
+
+#### Page Structure & Content
+1. **Hero Section:**
+   - Eyebrow: `OUR PROGRAMS` with live beacon.
+   - Heading: `"Support That Creates Real Change"`.
+   - Concise narrative explaining Dar-ul-Taqwa's 10-pillar integrated model combining residential sanctuary, formal Grade 1–8 education, Islamic guidance, and healthcare.
+   - Quick factual metrics bar confirming 10 pillars, residential status, and Grade 1–8 schooling.
+2. **10 Core Institutional Program Cards:**
+   - *Orphan Care & Residential Support* (`Home` icon)
+   - *Modern Education* (`GraduationCap` icon)
+   - *Islamic Education & Quran Learning* (`BookMarked` icon)
+   - *Food & Nutrition* (`Utensils` icon)
+   - *Clothing & Basic Needs Support* (`Shirt` icon)
+   - *Health & Medical Care* (`HeartPulse` icon)
+   - *Character Building & Moral Development* (`ShieldCheck` icon)
+   - *Recreational & Co-Curricular Activities* (`Trophy` icon)
+   - *Talent Development & Educational Activities* (`Award` icon)
+   - *Community Welfare & Support* (`Users` icon)
+   - **Media-Ready Architecture:** Each card features a clean, patterned media header container (`aspect-[16/9]`) styled with brand tokens, allowing original photographs to drop in seamlessly later without altering grid dimensions.
+   - **Bullet Highlights:** Each card includes 3 verified factual highlights.
+3. **Closing Call to Action:**
+   - Heading: `"Help Us Build a Better Future"`.
+   - Action buttons: `"Support Our Mission"` (`/#support-us`) and `"Contact Us"` (`/#contact`).
+
+---
+
+### 2. Testing Performed
+- **Linting (`oxlint`):** 0 errors, 0 warnings across all 12 files.
+- **Production Build (`vite build`):** Built successfully in 2.41s with 2,075 modules transformed cleanly.
+- **Responsive Viewport Testing:** Verified at 375px (single-column cards), 768px (2-column grid), and 1440px (3-column spacious grid).
+- **Navigation & Routing:** Verified `/programs` loads cleanly, header active indicators reflect the current page, and scroll resets to `(0, 0)`.
+- **Integrity Check:** Confirmed Homepage, About Us page, and official circular logo remain completely intact.
+
+---
+
+## [Task 05C] — Simplify Programs Page to Six Cards
+
+**Date:** 2026-11-08  
+**Status:** Completed & Tested (Awaiting Review & Approval)  
+**Author:** Senior React Developer & Professional UI/UX Designer
+
+---
+
+### 1. Summary of Work & Changes Made
+
+#### Core Objective
+Simplified the Programs page (`/programs`) from 10 cards with extensive bullet points into an elegant, focused 6-program layout (3 columns × 2 rows on desktop) inspired by clean editorial charity references.
+
+#### Six Refined Programs & Content
+1. **Residential Care**
+   - *Description:* A safe, caring home with accommodation, daily essentials, and personal support.
+   - *Icon:* `Home`
+2. **Modern Education**
+   - *Description:* Quality education up to Grade 8, supporting knowledge, confidence, and academic growth.
+   - *Icon:* `GraduationCap`
+3. **Islamic Education**
+   - *Description:* Quran learning, Islamic studies, moral values, and character development.
+   - *Icon:* `BookMarked`
+4. **Food & Nutrition**
+   - *Description:* Nutritious daily meals to support the children's health and well-being.
+   - *Icon:* `Utensils`
+5. **Healthcare & Basic Needs**
+   - *Description:* Medical support, clothing, hygiene essentials, and everyday necessities.
+   - *Icon:* `HeartPulse`
+6. **Activities & Development**
+   - *Description:* Sports, creative learning, talent development, and community activities.
+   - *Icon:* `Trophy`
+
+#### Structural & Visual Improvements
+- **Streamlined Hero Section:**
+  - Preserved Eyebrow: `OUR PROGRAMS`
+  - Preserved Heading: `"Support That Creates Real Change"`
+  - Updated Introduction: *"From a safe home and quality education to healthcare and personal development, our programs help children build a brighter future."*
+  - Removed repetitive metrics badges to keep visual focus on the core value proposition.
+- **Card Simplification:**
+  - Removed all numerical badges (`Program 01 • ...`).
+  - Removed multiple bullet/feature lists to eliminate text clutter.
+  - Removed repetitive institution names from individual cards.
+  - Compacted the media placeholder slot to a sleek `aspect-[16/7]` with geometric dot-grid backdrop and centered Lucide icon badge, allowing direct drop-in of authorized real campus photography without layout distortion.
+  - Set `h-full` and `flex-1` across all cards, guaranteeing identical equal heights and consistent vertical rhythm across desktop, tablet, and mobile views.
+- **Hero & Vertical Rhythm Refinements:**
+  - Tightened vertical padding of the Hero section (`pt-8 pb-8 sm:pt-10 sm:pb-10 lg:pt-12 lg:pb-12`) so program cards are visible above the fold on desktop and appear sooner on mobile/tablet.
+  - Reduced section padding before the grid (`py-8 sm:py-10 lg:py-14`) for a more compact, cohesive layout.
+- **Responsive Grid:**
+  - Desktop: Clean 3-column × 2-row grid (`lg:grid-cols-3`).
+  - Tablet: Balanced 2-column grid (`md:grid-cols-2`).
+  - Mobile: Single column (`grid-cols-1`).
+- **Call to Action Preserved:**
+  - Grounded Deep Navy container (`#10375C`) with gold accent badge (`#FBCD08`).
+  - Dual action buttons: *"Support Our Mission"* (`/#support-us`) and *"Contact Us"* (`/#contact`).
+
+---
+
+### 2. Testing Performed
+- **Linting Check (`oxlint`):** Passed with **0 warnings and 0 errors** on all 12 files.
+- **Production Build (`vite build`):** Built successfully in **8.26s** (2,075 modules transformed, 0 bundle warnings).
+- **Responsive Verification:** Tested 375px (mobile 1-col), 768px (tablet 2-col), and 1280px+ (desktop 3-col) with zero horizontal overflow.
+- **System Integrity:**
+  - Homepage (`Home.jsx`) and About Us (`About.jsx`) unchanged.
+  - Official circular logo (`/dar-ul-taqwa-logo.jpg`) preserved in Header and Footer.
+  - Client raw media untouched and safeguarded.
+
+---
+
+## [Task 06] — Website Navigation and Content Accuracy Fixes
+
+**Date:** 2026-11-08  
+**Status:** Completed & Tested (Awaiting Review & Approval)  
+**Author:** Senior React Engineer & QA Specialist
+
+---
+
+### 1. Summary of Work & Changes Made
+
+#### Navigation Corrections (`Navbar.jsx`, `Footer.jsx`, `Home.jsx`, `About.jsx`, `Programs.jsx`)
+- **Deactivated Unimplemented Anchor Links:**
+  - `School`, `Support Us`, `Gallery`, and `Contact` pages are not yet developed.
+  - In `Navbar.jsx`, removed empty anchor targets (`/#school`, `/#support-us`, `/#gallery`, `/#contact`). Stored them with `planned: true`. Rendered them as clearly inactive labels with a subtle `(Planned)` badge on desktop and mobile.
+  - In `Footer.jsx`, updated the "Explore" column to show `(Planned)` next to School Curriculum, Support Us, Gallery, and Contact & Location rather than linking to empty anchors.
+  - In `Home.jsx`, removed dummy landmark `id` anchors (`id="school"`, `id="support-us"`, `id="gallery"`, `id="contact"`) to prevent misleading in-page jumping.
+- **Route Normalization to `/programs`:**
+  - In `Navbar.jsx`, verified `/programs` is an active route link and updated Donate button to direct users to `/programs`.
+  - In `About.jsx`, corrected buttons previously linking to `/#programs` and `/#support-us` to route cleanly to `/programs`.
+  - In `HomeHero.jsx`, updated action buttons to link to `/about` and `/programs`.
+  - In `Programs.jsx`, updated footer action buttons to link to `/about` and `tel:03189930095`.
+
+#### Student & Schooling Data Corrections
+- **Capacity & Enrolment Accuracy:**
+  - Replaced ambiguous phrases like *"Up to 60"* with confirmed phrasing: **"Currently caring for 60 resident boys"** across `HomeHero.jsx`, `Footer.jsx`, and `About.jsx`.
+  - Clarified that 60 represents the current number of boys in care, not a rigid maximum ceiling.
+- **Grade Span Accuracy:**
+  - Standardized terminology to **"Education up to Grade 8"** (avoiding rigid assumptions about starting grades like "Grade 1–8").
+
+#### Removal of Unverified Operational Claims (`About.jsx`)
+- Removed or generalized unconfirmed claims:
+  - *24/7 supervision:* Replaced with general residential care and supportive domestic environment.
+  - *Exact meal count:* Replaced *"three balanced daily meals"* with *"wholesome daily meals and nutritional support"*.
+  - *Teacher qualifications:* Removed specific certification assertions; retained *"dedicated teaching staff"*.
+  - *Medical procedures:* Removed detailed clinical monitoring lists; replaced with general *"healthcare and basic necessities"*.
+  - *Admissions:* Removed *"in-person assessments"*; retained verified manual application process: *"Admissions are conducted through physical application forms at the campus"*.
+- Preserved verified institutional data:
+  - Founded in 2024, Sakhakot, KPK, Pakistan.
+  - Boys-only residential institution.
+  - Currently 60 resident boys.
+  - Education up to Grade 8, dual modern and Islamic curriculum.
+  - Manual admissions through physical forms.
+  - Preserved existing Mission, Vision, and Core Values cards.
+
+#### Documentation Accuracy (`DEVLOG.md`)
+- Corrected Task 04 description to accurately reflect that while campus photographs were curated in `frontend/public/images/`, the live production components in `HomeHero.jsx` and `About.jsx` continue to display licensed illustrative educational placeholders with honest disclaimers pending explicit client authorization.
+
+---
+
+### 2. Testing & Verification
+- **Linter (`oxlint`):** 0 errors, 0 warnings across all 12 project files.
+- **Production Build (`vite build`):** Built cleanly with 2,075 modules transformed, 0 warnings.
+- **Responsive Layout:** Verified on mobile (375px), tablet (768px), and desktop (1024px+).
+- **Git State:** Untracked/modified files preserved safely. No commits or pushes made.
+
+

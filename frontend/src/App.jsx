@@ -4,6 +4,7 @@ import Navbar from './components/layout/Navbar'
 import Footer from './components/layout/Footer'
 import Home from './pages/Home'
 import About from './pages/About'
+import Programs from './pages/Programs'
 import ScrollToTop from './components/common/ScrollToTop'
 import Button from './components/common/Button'
 
@@ -32,6 +33,7 @@ export default function App() {
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/about" element={<About />} />
+            <Route path="/programs" element={<Programs />} />
             {/* Catch-all fallback redirects safely to Home */}
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>

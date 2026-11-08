@@ -56,22 +56,22 @@ export default function About() {
     {
       title: 'Safe Residential Sanctuary',
       icon: Home,
-      text: 'Secure, hygienic dormitory accommodation with clean bedding, 24/7 adult supervision, and a peaceful domestic setting.',
+      text: 'Secure, hygienic dormitory accommodation with clean bedding, residential support, and a peaceful domestic setting.',
     },
     {
       title: 'Formal Academic Schooling',
       icon: GraduationCap,
-      text: 'Comprehensive education up to Grade 8 with physical classrooms, textbooks, stationery, and qualified teaching staff.',
+      text: 'Education up to Grade 8 with physical classrooms, learning materials, and dedicated teaching staff.',
     },
     {
       title: 'Nutritious Meals & Dining',
       icon: Utensils,
-      text: 'Three wholesome, freshly prepared daily meals designed to meet the nutritional requirements of growing young boys.',
+      text: 'Wholesome, freshly prepared daily meals and nutritional support to foster healthy development.',
     },
     {
       title: 'Healthcare & Well-being',
       icon: HeartPulse,
-      text: 'Routine health checkups, preventative hygiene education, clean drinking water, and timely medical attention.',
+      text: 'Healthcare support, personal hygiene essentials, clean drinking water, and basic medical care.',
     },
     {
       title: 'Moral & Spiritual Mentorship',
@@ -117,7 +117,7 @@ export default function About() {
                 <Button
                   variant="forest"
                   size="lg"
-                  href="/#programs"
+                  href="/programs"
                   className="w-full sm:w-auto"
                   iconRight={<ArrowRight className="w-4 h-4" />}
                 >
@@ -127,7 +127,7 @@ export default function About() {
                 <Button
                   variant="terracotta"
                   size="lg"
-                  href="/#support-us"
+                  href="/programs"
                   className="w-full sm:w-auto"
                   iconLeft={
                     <svg
@@ -222,7 +222,7 @@ export default function About() {
                 Recognizing that real transformation requires more than temporary handouts, Dar-ul-Taqwa was established as an integrated institution combining full residential care, formal curriculum schooling up to Grade 8, Islamic moral upbringing, and daily welfare support.
               </p>
               <p>
-                The institution currently provides a caring residential home for 60 boys. Every resident is supported with safe dormitory housing, physical classroom instruction, three balanced daily meals, clean clothing, and healthcare monitoring. Admissions are conducted through physical application forms and in-person assessments, ensuring support reaches children who need it most.
+                The institution is currently caring for 60 resident boys. Every resident is supported with safe residential accommodation, physical classroom instruction, meals and nutritional support, clean clothing, and healthcare and basic necessities. Admissions are conducted through manual application forms at the campus, ensuring support reaches children who need it most.
               </p>
             </div>
 
@@ -237,12 +237,12 @@ export default function About() {
               <div className="p-3.5 rounded-xl bg-[#F8F7F3] border border-[#E8E5DD]">
                 <span className="text-xs font-medium text-[#798A99] block">Current Residents</span>
                 <span className="text-lg sm:text-xl font-bold text-[#10375C] block mt-0.5">60 Boys</span>
-                <span className="text-[10px] text-[#536471] block mt-0.5">Full Residential</span>
+                <span className="text-[10px] text-[#536471] block mt-0.5">Currently Caring</span>
               </div>
 
               <div className="p-3.5 rounded-xl bg-[#F8F7F3] border border-[#E8E5DD]">
                 <span className="text-xs font-medium text-[#798A99] block">Education</span>
-                <span className="text-lg sm:text-xl font-bold text-[#10375C] block mt-0.5">Grade 1–8</span>
+                <span className="text-lg sm:text-xl font-bold text-[#10375C] block mt-0.5">Up to Grade 8</span>
                 <span className="text-[10px] text-[#536471] block mt-0.5">Modern & Islamic</span>
               </div>
 
@@ -293,7 +293,7 @@ export default function About() {
                 </blockquote>
 
                 <p className="text-sm text-[#536471] leading-relaxed">
-                  We turn this mission into daily reality by maintaining dedicated residential supervision, qualified teachers in physical classrooms, structured health and nutrition routines, and genuine compassion that helps each child overcome hardship.
+                  We turn this mission into daily reality by maintaining a supportive residential home, dedicated teachers in physical classrooms, regular meals and healthcare support, and genuine compassion that helps each child thrive.
                 </p>
               </div>
 
@@ -451,7 +451,7 @@ export default function About() {
                   <Button
                     variant="terracotta"
                     size="md"
-                    href="/#support-us"
+                    href="/programs"
                     className="w-full justify-center"
                     iconLeft={
                       <svg
@@ -473,7 +473,7 @@ export default function About() {
                   <Button
                     variant="outline"
                     size="md"
-                    href="/#programs"
+                    href="/programs"
                     className="w-full justify-center !border-white/30 !text-white hover:!bg-white/10"
                     iconRight={<ArrowRight className="w-4 h-4" />}
                   >
