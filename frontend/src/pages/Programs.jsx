@@ -186,11 +186,11 @@ export default function Programs() {
               <Button
                 variant="outline"
                 size="lg"
-                href="tel:03189930095"
+                href="/contact"
                 className="w-full sm:w-auto justify-center !border-white/30 !text-white hover:!bg-white/10"
                 iconRight={<ArrowRight className="w-4 h-4" />}
               >
-                Contact Us (0318 9930095)
+                Contact Us
               </Button>
             </div>
 

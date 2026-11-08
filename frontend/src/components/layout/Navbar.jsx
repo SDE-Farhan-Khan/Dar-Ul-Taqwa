@@ -30,10 +30,10 @@ export default function Navbar({ activePath, onOpenPortalNotice }) {
     { label: 'Home', href: '/' },
     { label: 'About', href: '/about' },
     { label: 'Programs', href: '/programs' },
-    { label: 'School', href: null, planned: true },
-    { label: 'Support Us', href: null, planned: true },
-    { label: 'Gallery', href: null, planned: true },
-    { label: 'Contact', href: null, planned: true },
+    { label: 'School', href: '/school' },
+    { label: 'Support Us', href: '/support-us' },
+    { label: 'Gallery', href: '/gallery' },
+    { label: 'Contact', href: '/contact' },
   ]
 
   const handlePortalClick = (e) => {
@@ -54,6 +54,18 @@ export default function Navbar({ activePath, onOpenPortalNotice }) {
     }
     if (href === '/programs') {
       return currentPath === '/programs'
+    }
+    if (href === '/school') {
+      return currentPath === '/school'
+    }
+    if (href === '/support-us') {
+      return currentPath === '/support-us'
+    }
+    if (href === '/gallery') {
+      return currentPath === '/gallery'
+    }
+    if (href === '/contact') {
+      return currentPath === '/contact'
     }
     return false
   }
@@ -136,7 +148,7 @@ export default function Navbar({ activePath, onOpenPortalNotice }) {
               <Button
                 variant="terracotta"
                 size="sm"
-                href="/programs"
+                href="/support-us#donation-info"
                 className="whitespace-nowrap"
                 iconLeft={
                   <svg
@@ -161,7 +173,7 @@ export default function Navbar({ activePath, onOpenPortalNotice }) {
               <Button
                 variant="terracotta"
                 size="sm"
-                href="/programs"
+                href="/support-us#donation-info"
                 className="py-1 px-3 text-xs whitespace-nowrap"
               >
                 Donate

@@ -5,6 +5,10 @@ import Footer from './components/layout/Footer'
 import Home from './pages/Home'
 import About from './pages/About'
 import Programs from './pages/Programs'
+import School from './pages/School'
+import SupportUs from './pages/SupportUs'
+import Gallery from './pages/Gallery'
+import Contact from './pages/Contact'
 import ScrollToTop from './components/common/ScrollToTop'
 import Button from './components/common/Button'
 
@@ -34,6 +38,10 @@ export default function App() {
             <Route path="/" element={<Home />} />
             <Route path="/about" element={<About />} />
             <Route path="/programs" element={<Programs />} />
+            <Route path="/school" element={<School />} />
+            <Route path="/support-us" element={<SupportUs />} />
+            <Route path="/gallery" element={<Gallery />} />
+            <Route path="/contact" element={<Contact />} />
             {/* Catch-all fallback redirects safely to Home */}
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>

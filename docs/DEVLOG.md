@@ -421,4 +421,247 @@ Simplified the Programs page (`/programs`) from 10 cards with extensive bullet p
 - **Responsive Layout:** Verified on mobile (375px), tablet (768px), and desktop (1024px+).
 - **Git State:** Untracked/modified files preserved safely. No commits or pushes made.
 
+---
+
+## [Task 07] — Develop the Our School Page
+
+**Date:** 2026-11-08  
+**Status:** Completed & Tested (Awaiting Review & Approval)  
+**Author:** Senior React Developer, UI/UX Designer & Software Architect
+
+---
+
+### 1. Summary of Work & Changes Made
+
+#### Routing & Page Architecture
+- Created `frontend/src/pages/School.jsx` dedicated to the `/school` route.
+- Registered `/school` route in `frontend/src/App.jsx`.
+- Connected the "School" navigation item in `Navbar.jsx` to `/school`, updating active route highlighting (`isLinkActive`).
+- Connected "School Curriculum" in `Footer.jsx` directly to `/school`.
+
+#### Page Structure & Content
+1. **Section A — Hero (Two-Column Layout):**
+   - **Eyebrow:** `OUR SCHOOL` with active blue beacon dot.
+   - **Heading:** *"Education for a Brighter Tomorrow"*
+   - **Description:** *"At Dar-ul-Taqwa, we combine modern education with Islamic learning and character development to help children build knowledge, confidence, and a brighter future."*
+   - **CTA Button:** *"Explore Our Programs"* linking directly to `/programs`.
+   - **Factual Status Badges:** Displayed *"Education up to Grade 8"*, *"Currently Caring for 60 Resident Boys"*, and *"Sakhakot, Pakistan"*.
+   - **Reserved Media Slot:** Created an `aspect-[4/3]` structured media container in `#EEF4FB` with geometric dot-grid backdrop, centered `BookOpen` icon, and a dignified placeholder label reserving the slot for official classroom photography upon authorization.
+2. **Section B — Educational Highlights (4 Elegant Cards):**
+   - **Modern Education:** Quality school education up to Grade 8, supporting knowledge, confidence, and academic growth. (`GraduationCap` icon)
+   - **Islamic Education:** Quran learning, Islamic studies, moral guidance, and character development. (`BookMarked` icon)
+   - **Learning Environment:** A supportive educational setting that encourages learning, discipline, and personal growth. (`School` icon)
+   - **Activities & Development:** Educational activities, recreation, and opportunities for students to develop their abilities. (`Trophy` icon)
+   - Rendered in a clean 2x2 grid on desktop/tablet with concise text, avoiding lengthy paragraphs or fictional statistics.
+3. **Section C — School Commitment & Call to Action:**
+   - Grounded Deep Navy container (`#10375C`) with *"Dedicated to Educational Excellence & Moral Growth"*.
+   - Dual action buttons: *"View Care Programs"* (`/programs`) and *"About Dar-ul-Taqwa"* (`/about`).
+   - Clear institutional admissions notice: *"Student admissions are handled manually through physical forms at our campus in Sakhakot."*
+
+---
+
+### 2. Testing & Verification
+- **Linter (`oxlint`):** **0 errors, 0 warnings** on all 13 project files.
+- **Production Build (`vite build`):** Built cleanly in **2.63s** (2,076 modules transformed, 0 bundle warnings).
+- **Responsive Testing:**
+  - **375px (Mobile):** 1-column hero stack, 1-column highlight cards, and responsive drawer navigation.
+  - **768px (Tablet):** Balanced 2-column highlight grid.
+  - **1440px (Desktop):** Spacious 2-column hero grid with media slot and 2x2 highlight grid.
+- **Integrity:**
+  - Homepage, About Us, and Programs pages remain completely intact.
+  - Header and Footer brand crest (`/dar-ul-taqwa-logo.jpg`) renders sharply across all pages.
+  - No Git commits or pushes made.
+
+---
+
+## [Task 08] — Build Support Us / Donate Page
+
+**Date:** 2026-11-08  
+**Status:** Completed & Tested (Awaiting Review & Approval)  
+**Author:** Senior React Developer, UI/UX Designer & Software Architect
+
+---
+
+### 1. Summary of Work & Changes Made
+
+#### Routing & Navigation Integration
+- Created `frontend/src/pages/SupportUs.jsx` dedicated to the `/support-us` route.
+- Registered `/support-us` route in `frontend/src/App.jsx`.
+- Connected the "Support Us" navigation item in `Navbar.jsx` to `/support-us`, updating active route highlighting (`isLinkActive`).
+- Directed the high-visibility "Donate" button in `Navbar.jsx` (desktop & mobile) to `/support-us#donation-info`.
+- Connected "Support Us" in `Footer.jsx` directly to `/support-us`.
+
+#### Page Structure & Content
+1. **Section A — Hero:**
+   - **Eyebrow:** `MAKE A DIFFERENCE` with active blue beacon dot.
+   - **Heading:** *"Your Support Changes Lives"*
+   - **Description:** *"Your generosity helps Dar-ul-Taqwa provide education, residential care, nutritious meals, healthcare, and a brighter future for children."*
+   - **Dual Action Buttons:** *"Ways to Support"* (smooth scroll to `#ways-to-support`) and *"Donation Information"* (scroll to `#donation-info`).
+   - **Factual Badges:** *"Direct Coordination"*, *"100% Dedicated to Resident Boys"*, *"Sakhakot, KPK"*.
+2. **Section B — Ways to Support (6 Cards):**
+   - **Sponsor Education:** Help provide learning resources and educational opportunities. (`GraduationCap` icon)
+   - **Food & Nutrition:** Support nutritious daily meals for resident children. (`Utensils` icon)
+   - **Residential Care:** Contribute towards accommodation and essential living facilities. (`Home` icon)
+   - **Clothing & School Supplies:** Help provide uniforms, clothing, books, and learning materials. (`Shirt` icon)
+   - **Healthcare:** Support medical care and children's well-being. (`HeartPulse` icon)
+   - **General Donations:** Contribute towards the institution's overall educational and welfare needs. (`HeartHandshake` icon)
+   - Styled with white card containers, `#E8E5DD` borders, soft hover states, and direct links to inquiry information.
+3. **Section C — Donation Information (`#donation-info`):**
+   - **Direct Helpline:** Prominently displays verified institutional contact: `0318 9930095` with functional `tel:` link.
+   - **Location:** Sakhakot, Khyber Pakhtunkhwa, Pakistan.
+   - **Transparent Channel Readiness:** Explains that all donation arrangements are coordinated directly through administration; reserved container for official bank account details upon banking authorization. No fake checkouts or simulated gateways.
+4. **Section D — Visit Our Institution:**
+   - Transparent visitation invitation for donors, community elders, and guardians to view facilities and educational programs firsthand.
+   - Pre-visit appointment action via administrative helpline `0318 9930095`.
+5. **Section E — Closing Call to Action:**
+   - **Heading:** *"Be a Reason for Their Smile"*
+   - **Supporting Urdu Phrase:** Rendered in RTL (`dir="rtl"`, `lang="ur"`) with proper Arabic/Urdu typography fallback:
+     *"ان یتیم بچوں کی مسکراہٹ کا سبب بنیں"*
+   - Grounded Deep Navy card (`#10375C`) with gold badge (`#FBCD08`), direct telephone action button (`tel:03189930095`), and link to `/programs`.
+
+---
+
+### 2. Testing & Verification
+- **Linter (`oxlint`):** **0 errors, 0 warnings** across all 14 project files.
+- **Production Build (`vite build`):** Built cleanly in **2.40s** (2,077 modules transformed, 0 bundle warnings).
+- **Responsive Testing:**
+  - **375px (Mobile):** Single-column hero, 1-col cards, RTL Urdu text wraps cleanly, no horizontal overflow.
+  - **768px (Tablet):** Balanced 2-column support grid and 2-column donation info cards.
+  - **1440px (Desktop):** Spacious 3-column support cards, balanced layout, clear sticky navbar navigation.
+- **Integrity:**
+  - Homepage, About Us, Programs, and School pages remain untouched.
+  - Official circular logo (`/dar-ul-taqwa-logo.jpg`) renders sharply in Header and Footer.
+  - No Git commits or pushes made.
+
+---
+
+## [Task 09] — Develop Photo & Video Gallery Page
+
+**Date:** 2026-11-08  
+**Status:** Completed & Tested (Awaiting Review & Approval)  
+**Author:** Senior React Developer, UI/UX Designer & Software Architect
+
+---
+
+### 1. Summary of Work & Changes Made
+
+#### Data Architecture (`frontend/src/data/galleryData.js`)
+- Created clean, decoupled data architecture supporting:
+  - `id`: unique media identifier
+  - `type`: 'image' | 'video'
+  - `category`: structured across the 6 approved institutional categories
+  - `title`, `description`, `alt`: accessible content metadata
+  - `src`, `thumbnail`: paths ready for authorized media drop-in (defaulting to null)
+  - `isApproved`: child protection gate (only approved records render)
+  - `placeholderLabel`: structured descriptive context
+
+#### Routing & Navigation Integration
+- Created `frontend/src/pages/Gallery.jsx` dedicated to the `/gallery` route.
+- Registered `/gallery` route in `frontend/src/App.jsx`.
+- Connected "Gallery" in `Navbar.jsx` to `/gallery`, updating active route highlighting (`isLinkActive`).
+- Connected "Gallery" in `Footer.jsx` directly to `/gallery`.
+
+#### Page Structure & Features
+1. **Hero Section:**
+   - **Eyebrow:** `OUR GALLERY` with active blue beacon dot.
+   - **Heading:** *"Moments of Hope"*
+   - **Description:** *"Explore the learning environment, facilities, and activities that support the children at Dar-ul-Taqwa."*
+   - **Factual Status Badges:** 6 Institutional Categories, Photographs & Video Features, Child Protection Aligned.
+2. **Category Filter Bar (Sticky Navigation):**
+   - Interactive category filter tabs across:
+     - `All Media`
+     - `School Life`
+     - `Islamic Learning`
+     - `Residential Care`
+     - `Food & Nutrition`
+     - `Activities & Development`
+     - `Our Facilities`
+   - Smooth horizontal scrolling on mobile viewports.
+3. **Responsive Gallery Grid:**
+   - 3 columns on desktop (`lg:grid-cols-3`), 2 on tablet (`md:grid-cols-2`), 1 on mobile.
+   - Dedicated visual placeholders styled with brand tokens (`#EEF4FB`, radial dot grid, Lucide icons, type badges `PHOTO` / `VIDEO`), strictly avoiding random stock downloads or unverified student imagery.
+4. **Accessible Detail Modal:**
+   - Accessible modal dialog (`role="dialog"`, `aria-modal="true"`) with keyboard `Escape` handler.
+   - Displays full media title, category, expanded description, and publication policy note.
+5. **Child Safeguarding Commitment:**
+   - Prominent institutional policy notice affirming child privacy, supervised consent, and zero online disclosure of private personal records.
+
+---
+
+### 2. Testing & Verification
+- **Linter (`oxlint`):** **0 errors, 0 warnings** across all 16 project files.
+- **Production Build (`vite build`):** Built cleanly in **2.59s** (2,079 modules transformed, 0 bundle warnings).
+- **Responsive Testing:**
+  - **375px (Mobile):** Filter tabs scroll smoothly, 1-col cards, modal fits cleanly with zero overflow.
+  - **768px (Tablet):** Balanced 2-column cards.
+  - **1440px (Desktop):** Spacious 3-column grid, sticky category bar, clean layout.
+- **Integrity:**
+  - Homepage, About Us, Programs, School, and Support Us pages remain completely intact.
+  - Official circular logo (`/dar-ul-taqwa-logo.jpg`) displays correctly.
+  - No Git commits or pushes made.
+
+---
+
+## [Task 10] — Develop Contact Us Page
+
+**Date:** 2026-11-08  
+**Status:** Completed & Tested (Awaiting Review & Approval)  
+**Author:** Senior React Developer, UI/UX Designer & Software Architect
+
+---
+
+### 1. Summary of Work & Changes Made
+
+#### Routing & Navigation Integration
+- Created `frontend/src/pages/Contact.jsx` dedicated to the `/contact` route.
+- Registered `/contact` route in `frontend/src/App.jsx`.
+- Connected "Contact" in `Navbar.jsx` to `/contact`, activating the 7th and final public header navigation link.
+- Updated `isLinkActive` in `Navbar.jsx` for `/contact`.
+- Connected "Contact & Location" in `Footer.jsx` directly to `/contact`.
+- Connected "Contact Us" CTA button on `/programs` to `/contact`.
+
+#### Verified Institutional Contact Information
+- **Organization:** Yateem Khana Dar-ul-Taqwa & The Orphans School System, Sakhakot
+- **Location:** Sakhakot, Malakand, Khyber Pakhtunkhwa, Pakistan
+- **Telephone:** `0318 9930095` with functional `tel:+923189930095` link
+- Strictly avoided invented emails, WhatsApp availability, office hours, social media links, or staff personal contact details.
+
+#### Page Structure & Features
+1. **Section 1 — Hero:**
+   - **Eyebrow:** `GET IN TOUCH` with active blue beacon dot.
+   - **Heading:** *"We'd Love to Hear from You"*
+   - **Description:** *"Have questions, wish to support our mission, or want to visit Dar-ul-Taqwa? We're here to help you connect with our institution."*
+   - **Status Badges:** Direct Administration Helpline, Campus Visits by Arrangement, Sakhakot, Malakand, KPK.
+2. **Section 2 — Verified Contact Information Cards (3 Columns):**
+   - **Our Location:** Sakhakot campus details with external link to Sakhakot on Google Maps. (`MapPin` icon)
+   - **Contact by Phone:** Direct administration telephone `0318 9930095` with one-tap dial button. (`Phone` icon)
+   - **Campus Visits:** Clear arrangement policy encouraging visitors and prospective donors to call before visiting. (`Building2` icon)
+3. **Section 3 — Direct Inquiries & Messaging Architecture:**
+   - Highlights that direct telephone communication is currently the fastest, verified way to reach administration.
+   - Includes an architectural placeholder explaining that a secure online inquiry form will be connected to backend Cloud Functions in a future release, deliberately avoiding any fake or misleading form submit buttons.
+4. **Section 4 — Location & Google Maps Link:**
+   - Tasteful location box featuring general Sakhakot location link (`https://www.google.com/maps/search/?api=1&query=Sakhakot,+Malakand,+Khyber+Pakhtunkhwa,+Pakistan`) without unverified building coordinates.
+5. **Section 5 — Closing Call to Action:**
+   - Grounded Deep Navy card (`#10375C`) with gold badge (`#FBCD08`).
+   - Heading: *"Partner With Us in Transforming Young Lives"*
+   - Dual actions: Direct telephone call (`tel:+923189930095`) and route to `/programs`.
+
+---
+
+### 2. Testing & Verification
+- **Linter (`oxlint`):** **0 errors, 0 warnings** across all 17 project files.
+- **Production Build (`vite build`):** Built cleanly in **3.21s** (2,080 modules transformed, 0 bundle warnings).
+- **Responsive Testing:**
+  - **375px (Mobile):** 1-column layout, phone links work, no horizontal overflow.
+  - **768px (Tablet):** Balanced 3-column contact info and responsive panels.
+  - **1440px (Desktop):** Spacious 3-column layout, verified navigation bar without wrapping.
+- **Integrity:**
+  - Homepage, About Us, Programs, School, Support Us, and Gallery pages remain completely intact.
+  - Official circular logo (`/dar-ul-taqwa-logo.jpg`) renders sharply in Header and Footer.
+  - No Git commits or pushes made.
+
+
+
+
+
 

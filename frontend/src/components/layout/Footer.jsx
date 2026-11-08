@@ -72,21 +72,25 @@ export default function Footer({ onOpenPortalNotice }) {
                   Care Programs
                 </Link>
               </li>
-              <li className="flex items-center gap-1.5 text-slate-400">
-                <span>School Curriculum</span>
-                <span className="text-[10px] text-slate-500 font-normal">(Planned)</span>
+              <li>
+                <Link to="/school" className="hover:text-[#FBCD08] transition-colors">
+                  School Curriculum
+                </Link>
               </li>
-              <li className="flex items-center gap-1.5 text-slate-400">
-                <span>Support Us</span>
-                <span className="text-[10px] text-slate-500 font-normal">(Planned)</span>
+              <li>
+                <Link to="/support-us" className="hover:text-[#FBCD08] transition-colors">
+                  Support Us
+                </Link>
               </li>
-              <li className="flex items-center gap-1.5 text-slate-400">
-                <span>Gallery</span>
-                <span className="text-[10px] text-slate-500 font-normal">(Planned)</span>
+              <li>
+                <Link to="/gallery" className="hover:text-[#FBCD08] transition-colors">
+                  Gallery
+                </Link>
               </li>
-              <li className="flex items-center gap-1.5 text-slate-400">
-                <span>Contact & Location</span>
-                <span className="text-[10px] text-slate-500 font-normal">(Planned)</span>
+              <li>
+                <Link to="/contact" className="hover:text-[#FBCD08] transition-colors">
+                  Contact & Location
+                </Link>
               </li>
             </ul>
           </div>
