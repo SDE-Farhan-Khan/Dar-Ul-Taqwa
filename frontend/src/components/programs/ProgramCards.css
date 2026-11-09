@@ -1,0 +1,389 @@
+/* =========================================================================
+   DAR-UL-TAQWA — PROGRAM CARDS STYLESHEET (IDENTICAL TO program-cards-v3.html)
+   ========================================================================= */
+
+:root {
+  --pc-navy: #10375c;        /* logo, headings, Donate text */
+  --pc-navy-deep: #0e3151;   /* dark hero stat cards */
+  --pc-blue: #0751a0;        /* icons, active nav text */
+  --pc-blue-tint: #eef4fb;   /* active nav pill */
+  --pc-gold: #fbcd08;        /* headline, Donate and CTA buttons */
+  --pc-page: #ffffff;        /* page background */
+  --pc-cream: #f8f7f3;       /* card background */
+  --pc-line: #e8e5dd;        /* card border */
+  --pc-hover-line: #98b4d2;  /* hovered card border */
+  --pc-muted: #536471;       /* body text */
+}
+
+.program-cards-section {
+  max-width: 1216px;
+  margin: 0 auto;
+}
+
+.program-cards-head {
+  max-width: 580px;
+  margin-bottom: 44px;
+}
+
+.program-cards-head h2 {
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+  color: var(--pc-navy);
+}
+
+.program-cards-head p {
+  margin-top: 12px;
+  color: var(--pc-muted);
+  line-height: 1.65;
+  font-size: 16px;
+}
+
+.program-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+@media (max-width: 960px) {
+  .program-cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 620px) {
+  .program-cards-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Card ---------- */
+.program-card {
+  --rx: 0deg;
+  --ry: 0deg;
+  --lift: 0px;
+  --mx: 50%;
+  --my: 50%;
+  position: relative;
+  background: var(--pc-cream);
+  border: 1px solid var(--pc-line);
+  border-radius: 26px;
+  overflow: hidden;
+  transform: perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(var(--lift));
+  transition: transform .25s ease-out, background .45s ease, border-color .3s, box-shadow .4s;
+  will-change: transform;
+}
+
+@media (hover: hover) {
+  .program-card:hover {
+    --lift: -8px;
+    border-color: var(--pc-hover-line);
+    box-shadow: 0 30px 55px -24px rgba(16,55,92,.4);
+  }
+}
+
+/* ----- Photo area ----- */
+.program-card-media {
+  position: relative;
+  height: 210px;
+  overflow: hidden;
+  background: var(--pc-navy);
+}
+
+/* Fallback shown until a real photo is added */
+.program-card-placeholder {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at 80% 10%, rgba(251,205,8,.28), transparent 45%),
+    repeating-conic-gradient(from 45deg at 50% 50%, rgba(255,255,255,.05) 0 25%, transparent 0 50%) 0 0 / 44px 44px,
+    linear-gradient(135deg, var(--pc-navy-deep), var(--pc-navy));
+}
+
+.program-card-placeholder svg {
+  width: 84px;
+  height: 84px;
+  fill: none;
+  stroke: var(--pc-gold);
+  stroke-width: 1.2;
+  opacity: .35;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.program-card-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.02) translate(var(--px, 0px), var(--py, 0px));
+  transition: transform .8s cubic-bezier(.2,.8,.2,1), filter .5s;
+}
+
+.program-card-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(to top, rgba(14,49,81,.7), transparent 55%);
+}
+
+.program-card:hover .program-card-media img {
+  transform: scale(1.12) translate(var(--px, 0px), var(--py, 0px));
+}
+
+/* Spotlight over the photo */
+.program-card-glow {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .3s;
+  background: radial-gradient(260px circle at var(--mx) var(--my), rgba(255,255,255,.28), transparent 65%);
+  mix-blend-mode: soft-light;
+}
+
+.program-card:hover .program-card-glow {
+  opacity: 1;
+}
+
+.program-card-tag {
+  position: absolute;
+  z-index: 3;
+  top: 16px;
+  right: 16px;
+  background: rgba(255,255,255,.9);
+  color: var(--pc-navy);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 999px;
+  backdrop-filter: blur(6px);
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity .3s, transform .3s;
+}
+
+.program-card:hover .program-card-tag,
+.program-card.open .program-card-tag {
+  opacity: 1;
+  transform: none;
+}
+
+/* Floating icon badge overlapping the photo edge */
+.program-card-badge {
+  position: absolute;
+  z-index: 4;
+  left: 24px;
+  top: 210px;
+  transform: translateY(-50%);
+  width: 58px;
+  height: 58px;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  background: #fff;
+  color: var(--pc-blue);
+  box-shadow: 0 10px 24px -8px rgba(16,55,92,.4);
+  transition: background .35s, color .35s, transform .5s cubic-bezier(.3,1.6,.5,1);
+}
+
+.program-card-badge svg {
+  width: 27px;
+  height: 27px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.program-card:hover .program-card-badge {
+  background: var(--pc-gold);
+  color: var(--pc-navy);
+  transform: translateY(-50%) rotate(-8deg) scale(1.08);
+}
+
+/* ----- Text ----- */
+.program-card-toggle {
+  all: unset;
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  cursor: pointer;
+  padding: 44px 26px 24px;
+}
+
+.program-card-toggle:focus-visible {
+  outline: 3px solid var(--pc-gold);
+  outline-offset: -6px;
+  border-radius: 26px;
+}
+
+.program-card-title {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--pc-navy);
+  transition: color .3s;
+}
+
+.program-card-desc {
+  margin-top: 10px;
+  color: var(--pc-muted);
+  font-size: 15px;
+  line-height: 1.65;
+  transition: color .3s;
+}
+
+.program-card-more {
+  margin-top: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--pc-navy);
+  transition: color .3s;
+}
+
+.program-card-more .arrow {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--pc-line);
+  transition: transform .45s cubic-bezier(.3,1.4,.5,1), background .3s, border-color .3s;
+}
+
+.program-card-more svg {
+  width: 14px;
+  height: 14px;
+  stroke: currentColor;
+  stroke-width: 2.3;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.program-card:hover .program-card-more .arrow {
+  background: var(--pc-gold);
+  border-color: var(--pc-gold);
+  color: var(--pc-navy);
+  transform: translateX(4px);
+}
+
+/* ----- Expandable details ----- */
+.program-card-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows .55s cubic-bezier(.2,.8,.2,1);
+}
+
+.program-card-panel-inner {
+  overflow: hidden;
+}
+
+.program-card-details {
+  list-style: none;
+  padding: 0 26px 28px;
+  margin: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.program-card-details li {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  color: #dbe6f2;
+  font-size: 15px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity .4s, transform .4s;
+}
+
+.program-card-details li::before {
+  content: "";
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--pc-gold)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2310375c' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12.5 4 4 8-9'/%3E%3C/svg%3E") center/12px no-repeat;
+}
+
+/* ----- Open state ----- */
+.program-card.open {
+  --lift: 0px;
+  --rx: 0deg;
+  --ry: 0deg;
+  background: var(--pc-navy-deep);
+  border-color: var(--pc-navy-deep);
+  box-shadow: 0 34px 60px -26px rgba(16,55,92,.55);
+}
+
+.program-card.open .program-card-title {
+  color: #ffffff !important;
+}
+
+.program-card.open .program-card-desc {
+  color: #b9c9db !important;
+}
+
+.program-card.open .program-card-more {
+  color: var(--pc-gold) !important;
+}
+
+.program-card.open .program-card-more .arrow {
+  background: var(--pc-gold);
+  color: var(--pc-navy);
+  border-color: var(--pc-gold);
+  transform: rotate(90deg);
+}
+
+.program-card.open .program-card-badge {
+  background: var(--pc-gold);
+  color: var(--pc-navy);
+}
+
+.program-card.open .program-card-panel {
+  grid-template-rows: 1fr;
+}
+
+.program-card.open .program-card-details li {
+  opacity: 1;
+  transform: none;
+}
+
+.program-card.open .program-card-details li:nth-child(1) {
+  transition-delay: .15s;
+}
+
+.program-card.open .program-card-details li:nth-child(2) {
+  transition-delay: .25s;
+}
+
+.program-card.open .program-card-details li:nth-child(3) {
+  transition-delay: .35s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .program-card {
+    transform: none !important;
+  }
+  .program-card *,
+  .program-card *::before,
+  .program-card *::after {
+    transition-duration: .01ms !important;
+    transition-delay: 0s !important;
+  }
+}
+

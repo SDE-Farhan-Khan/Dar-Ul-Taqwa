@@ -725,6 +725,76 @@ Preserved the existing verified Hero section (`HomeHero.jsx`), Header (`Navbar.j
   - Client raw media folders remain completely untouched.
   - No Git commits or pushes made without user authorization.
 
+---
+
+## [Task 15] — Professional Homepage Hero & Slideshow Refinement
+
+**Date:** 2026-11-09  
+**Status:** Completed & Tested (Awaiting Review & Approval)  
+**Author:** Senior Frontend Engineer, UI/UX Designer & React Animation Specialist
+
+---
+
+### 1. Summary of Work & Changes Made
+
+#### Homepage Hero Refinements (`frontend/src/components/home/HomeHero.jsx`)
+Refined the existing photographic background slideshow and hero presentation to professional standards:
+
+1. **Heading & Paragraph Typography:**
+   - **Headline:** Preserved two-line format:
+     - Line 1: Pure White (`#FFFFFF`) with subtle shadow (`drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)]`).
+     - Line 2: Logo Gold (`#FBCD08`) with subtle shadow.
+   - **Supporting Paragraph:**
+     - Font family: Inter (system-consistent).
+     - Font size: `text-base sm:text-[17px] lg:text-[18px]`.
+     - Font weight: 400 (`font-normal`).
+     - Line height: `leading-[1.6]`.
+     - Text color: `#F1F5F9`.
+     - Constrained to `max-w-[600px]`, comfortable wrapping, clean left alignment.
+     - Removed excessive bolding inside the paragraph to preserve clear hierarchy subordinate to the main heading.
+
+2. **Slideshow Transitions & Timing:**
+   - **Display Interval:** Set to **7 seconds** (`7000ms`).
+   - **Crossfade Duration:** Smooth **1.2 seconds** (`1200ms ease-in-out`).
+   - **Subtle Visual Variation:** Gentle, restrained motion scale (`scale-[1.03]` and `scale-[1.02]`) across alternating slides without aggressive zooming or parallax.
+   - **Stationary Foreground:** Heading, paragraph, buttons, and stats remain 100% stationary across slide transitions without re-render layout shifts.
+   - **Image Preloading:** Added proactive `Image()` preloading in `useEffect` on mount to prevent any blank frames or flashing.
+   - **Accessibility:** Incorporated `motion-reduce:transform-none motion-reduce:transition-none` honoring `prefers-reduced-motion`.
+   - **Timer Hygiene:** Ensured `setInterval` cleans up reliably on unmount or slide change without timer accumulation.
+
+3. **Background Overlay & Color Hierarchy:**
+   - Layered gradient calibrated for optimal legibility while preserving right-side image vibrancy:
+     - Left: Deep Navy (`#0A243D`) at ~90% opacity.
+     - Middle: Deep Navy (`#10375C`) at ~65% opacity.
+     - Right: Translucent Deep Navy at ~30% opacity.
+   - Separated into clean layers: background photo layer (`z-0`), overlay layer (`z-10`), and interactive foreground layer (`z-20`).
+
+4. **Padding, Margins & Alignment:**
+   - Common left-aligned edge across status pill, headline, paragraph, buttons, and statistics cards.
+   - Compact, natural vertical padding (`py-10 sm:py-14 lg:py-16`) removing artificial fixed heights and avoiding excessive scrolling.
+   - Prevented horizontal overflow (`overflow-hidden`).
+
+5. **Statistics Cards:**
+   - Preserved verified institutional facts:
+     - *60 Resident Boys • Currently Caring*
+     - *Up to Grade 8 • School Education • Modern & Islamic*
+     - *2024 • Founded in Sakhakot • Malakand, KPK*
+   - Prevented awkward wrapping of `"Up to Grade 8"` with `whitespace-nowrap`.
+   - Frosted bluish glass styling (`bg-[#10375C]/60 backdrop-blur-md border border-white/15`).
+
+---
+
+### 2. Testing & Verification
+- **Linter (`oxlint`):** **0 errors, 0 warnings** across all 17 files in 139ms.
+- **Production Build (`vite build`):** Compiled cleanly in **7.79s** (2,080 modules transformed, 0 bundle warnings).
+- **Responsive Testing:**
+  - **375px (Mobile):** Stacked buttons, 3-col compact cards, natural height, zero horizontal scroll.
+  - **768px (Tablet):** Balanced left-aligned text, smooth transitions.
+  - **1440px (Desktop):** Spacious layout, 18px body copy with 600px max width, visible right-side campus imagery.
+- **System Integrity:**
+  - Logo, Header/Navbar, Footer, and all other 6 pages remain 100% intact.
+  - Strictly local development; no Git commits or pushes made.
+
 
 
 

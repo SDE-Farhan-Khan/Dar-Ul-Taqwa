@@ -1,186 +1,322 @@
+import { useState, useEffect, useCallback, useMemo } from 'react'
 import Container from '../common/Container'
-import Button from '../common/Button'
+import {
+  ChevronLeft,
+  ChevronRight,
+  ArrowRight,
+  Heart,
+  MapPin,
+  Sparkles,
+} from 'lucide-react'
 
 /**
- * Dar-ul-Taqwa Homepage Hero Section.
- * Aligned with verified organizational data and established design tokens:
- * Primary Blue (#0750A0), Deep Navy (#10375C), Restrained Gold (#FBCD08), Warm Ivory (#F8F7F3).
+ * Slide configuration featuring authentic photography of Dar-ul-Taqwa.
+ * Ordered intentionally:
+ * 1. Resident Students Study (Education & Hifz)
+ * 2. Pristine Interior Hall (Central Atrium)
+ * 3. Courtyard & Arcade Walkway (Residential Life)
+ * 4. Campus Building & Mosque (Sakhakot Campus)
+ */
+const SLIDES = [
+  {
+    image: '/images/students-quran-study.jpg',
+    tag: 'Education & Hifz',
+    title: 'Modern Schooling Combined with Islamic Values',
+    location: 'Campus Classrooms',
+    alt: 'Students studying with Quran and academic books at Dar-ul-Taqwa',
+    motionScale: 'scale-[1.03]',
+  },
+  {
+    image: '/images/campus-interior.jpg',
+    tag: 'Campus Facilities',
+    title: 'Pristine Architecture & Dedicated Learning Halls',
+    location: 'Central Atrium',
+    alt: 'Pristine marble interior of Dar-ul-Taqwa central hall',
+    motionScale: 'scale-[1.02]',
+  },
+  {
+    image: '/images/campus-hallway.jpg',
+    tag: 'Residential Life',
+    title: 'A Safe, Dignified Home for 60 Resident Boys',
+    location: 'Residential Wing',
+    alt: 'Dar-ul-Taqwa arched arcade walkway and courtyard',
+    motionScale: 'scale-[1.03]',
+  },
+  {
+    image: '/images/campus-building.jpg',
+    tag: 'Sakhakot Campus',
+    title: 'Jamia Masjid & Yateem Khana Dar-ul-Taqwa',
+    location: 'Sakhakot, Malakand, KPK',
+    alt: 'Dar-ul-Taqwa campus building and mosque exterior in Sakhakot',
+    motionScale: 'scale-[1.02]',
+  },
+]
+
+/**
+ * TASK 15 — Refined Homepage Hero & Slideshow
  *
- * Content accuracy:
- * - Headline: "A Home of Care. A Future of Hope."
- * - Full organization: Yateem Khana Dar-ul-Taqwa & The Orphans School System, Sakhakot
- * - Established: 2024 in Sakhakot, Pakistan
- * - Students: Up to 60 residential boys (flexible residential capacity)
- * - Education: Up to Grade 8
- * - Admissions: Manual, through physical forms at campus
- * - Licensed educational placeholder with honest disclaimer (no unverified claims)
+ * Implements:
+ * - 7-second slide interval with 1.2-second buttery smooth crossfade
+ * - Preloaded upcoming background images to eliminate blank frames or flash
+ * - Calibrated Deep Navy left-to-right gradient overlay (90% left, 65% mid, 30% right)
+ * - Strict typography hierarchy: White & Gold bold heading, #F1F5F9 17-18px body (max 600px width, line-height 1.6)
+ * - Left-aligned common edge for headline, narrative, buttons, and stats
+ * - Non-wrapping "Up to Grade 8" stat card with refined proportions and translucent styling
+ * - Respects prefers-reduced-motion for accessibility
+ * - Completely stationary foreground text, avoiding re-render shifts
  */
 export default function HomeHero() {
+  const [currentSlide, setCurrentSlide] = useState(0)
+
+  // Preload all slideshow images on mount to prevent any blank frames or latency
+  useEffect(() => {
+    SLIDES.forEach((slide) => {
+      const img = new Image()
+      img.src = slide.image
+    })
+  }, [])
+
+  const nextSlide = useCallback(() => {
+    setCurrentSlide((prev) => (prev + 1) % SLIDES.length)
+  }, [])
+
+  const prevSlide = useCallback(() => {
+    setCurrentSlide((prev) => (prev - 1 + SLIDES.length) % SLIDES.length)
+  }, [])
+
+  const goToSlide = (idx) => {
+    setCurrentSlide(idx)
+  }
+
+  // Automatic slideshow transition: Exactly 7 seconds per slide
+  useEffect(() => {
+    const timer = setInterval(nextSlide, 7000)
+    return () => clearInterval(timer)
+  }, [nextSlide])
+
+  // Current slide metadata for accessible controls
+  const activeSlideInfo = useMemo(() => SLIDES[currentSlide], [currentSlide])
+
   return (
-    <section className="relative overflow-hidden bg-[#F8F7F3] pt-10 pb-16 sm:pt-14 sm:pb-24 lg:pt-20 lg:pb-28">
-      <Container size="xl">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          {/* Left Column: Mission Narrative & Action CTAs */}
-          <div className="lg:col-span-7 space-y-6 sm:space-y-7 text-center lg:text-start">
-            {/* Verified Operational Status Pill */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#E8E5DD] shadow-xs text-xs font-medium text-[#10375C]">
-              <span className="w-2 h-2 rounded-full bg-[#0750A0]" />
+    <section
+      className="relative overflow-hidden bg-[#0A243D] text-white select-none"
+      aria-roledescription="carousel"
+      aria-label="Dar-ul-Taqwa Highlights Slideshow"
+    >
+      {/* =========================================================================
+          LAYER 1: BACKGROUND PHOTOGRAPHS (CROSSFADE & SUBTLE MOTION)
+         ========================================================================= */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
+        {SLIDES.map((slide, idx) => {
+          const isActive = idx === currentSlide
+          return (
+            <div
+              key={slide.image}
+              className={`absolute inset-0 transition-opacity duration-[1200ms] ease-in-out ${
+                isActive ? 'opacity-100' : 'opacity-0'
+              }`}
+              aria-hidden={!isActive}
+            >
+              <img
+                src={slide.image}
+                alt={slide.alt}
+                className={`w-full h-full object-cover transition-transform duration-[7000ms] ease-out motion-reduce:transform-none motion-reduce:transition-none ${
+                  isActive ? slide.motionScale : 'scale-100'
+                }`}
+                loading={idx === 0 ? 'eager' : 'lazy'}
+              />
+            </div>
+          )
+        })}
+      </div>
+
+      {/* =========================================================================
+          LAYER 2: CALIBRATED DEEP NAVY OVERLAY
+          (Left ~90% -> Middle ~65% -> Right ~30% for crystal-clear readability)
+         ========================================================================= */}
+      <div
+        className="absolute inset-0 bg-gradient-to-r from-[#0A243D]/90 via-[#10375C]/65 to-[#10375C]/30 pointer-events-none z-10"
+        aria-hidden="true"
+      />
+      <div
+        className="absolute inset-0 bg-gradient-to-t from-[#0A243D]/80 via-transparent to-[#0A243D]/25 pointer-events-none z-10"
+        aria-hidden="true"
+      />
+
+      {/* =========================================================================
+          LAYER 3: FOREGROUND CONTENT (STATIONARY, COMMON LEFT-ALIGNED EDGE)
+         ========================================================================= */}
+      <div className="relative z-20 w-full py-10 sm:py-14 lg:py-16">
+        <Container size="xl">
+          <div className="max-w-[640px] text-left">
+            {/* Operational Status Pill */}
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#10375C]/60 backdrop-blur-md border border-[#0750A0]/50 shadow-md text-xs font-semibold text-white mb-4 sm:mb-5">
+              <span className="w-2 h-2 rounded-full bg-[#FBCD08] animate-pulse" />
               <span>Residential Care & Education • Established 2024</span>
             </div>
 
-            {/* Headline */}
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-[#10375C] leading-[1.12]">
-              A Home of Care.{' '}
-              <span className="block mt-1 sm:mt-2 text-[#0750A0]">
+            {/* Headline with Crisp White & Logo Gold (#FBCD08) */}
+            <h1
+              className="text-3xl sm:text-4xl md:text-5xl lg:text-[56px] font-extrabold tracking-tight leading-[1.12] mb-3 sm:mb-4"
+              style={{ color: '#FFFFFF' }}
+            >
+              <span
+                className="block text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)]"
+                style={{ color: '#FFFFFF' }}
+              >
+                A Home of Care.
+              </span>
+              <span
+                className="block mt-1 text-[#FBCD08] drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)]"
+                style={{ color: '#FBCD08' }}
+              >
                 A Future of Hope.
               </span>
             </h1>
 
-            {/* Supporting Description with Confirmed Details */}
-            <p className="text-base sm:text-lg text-[#536471] leading-relaxed max-w-xl mx-auto lg:mx-0">
-              Established in 2024 in Sakhakot, Pakistan, <strong className="font-semibold text-[#10375C]">Yateem Khana Dar-ul-Taqwa & The Orphans School System</strong> provides a safe residential home, education up to Grade 8, daily nutritious meals, and dedicated personal care, currently caring for 60 resident boys.
+            {/* Supporting Paragraph (Inter, 17-18px desktop, line-height ~1.6, #F1F5F9, max-w ~600px) */}
+            <p
+              className="text-base sm:text-[17px] lg:text-[18px] font-normal leading-[1.6] max-w-[600px] mb-6 sm:mb-7 drop-shadow-[0_1px_5px_rgba(0,0,0,0.8)]"
+              style={{ color: '#F1F5F9' }}
+            >
+              Established in 2024 in Sakhakot, Pakistan, Yateem Khana Dar-ul-Taqwa
+              & The Orphans School System provides a safe residential home,
+              education up to Grade 8, daily nutritious meals, and dedicated
+              personal care, currently caring for 60 resident boys.
             </p>
 
             {/* Action Buttons */}
-            <div className="pt-1 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 sm:gap-4">
-              <Button
-                variant="forest"
-                size="lg"
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-3.5 mb-7 sm:mb-8">
+              <a
                 href="/about"
-                className="w-full sm:w-auto"
-                iconRight={
-                  <svg
-                    className="w-4 h-4 opacity-90 transition-transform group-hover:translate-x-0.5"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2.2}
-                      d="M14 5l7 7m0 0l-7 7m7-7H3"
-                    />
-                  </svg>
-                }
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-bold text-sm bg-[#FBCD08] text-[#10375C] hover:bg-[#E5B804] active:bg-[#C99A04] shadow-xl hover:shadow-2xl hover:-translate-y-0.5 transition-all duration-150 cursor-pointer"
               >
-                Explore Our Work
-              </Button>
+                <span>Explore Our Work</span>
+                <ArrowRight className="w-4 h-4" />
+              </a>
 
-              <Button
-                variant="terracotta"
-                size="lg"
+              <a
                 href="/programs"
-                className="w-full sm:w-auto"
-                iconLeft={
-                  <svg
-                    className="w-4 h-4 text-[#10375C]"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth={2.2}
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
-                  </svg>
-                }
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm bg-[#10375C]/60 hover:bg-[#10375C]/80 active:bg-[#10375C]/95 text-white border border-white/30 backdrop-blur-md shadow-xl hover:-translate-y-0.5 transition-all duration-150 cursor-pointer"
               >
-                Our Programs
-              </Button>
+                <Heart className="w-4 h-4 text-[#FBCD08]" />
+                <span>Our Programs</span>
+              </a>
             </div>
 
-            {/* Confirmed Institutional Metrics */}
-            <div className="pt-6 sm:pt-8 border-t border-[#E8E5DD] grid grid-cols-3 gap-3 sm:gap-4 max-w-lg mx-auto lg:mx-0">
-              <div className="bg-white p-3.5 sm:p-4 rounded-xl border border-[#E8E5DD] shadow-xs text-center lg:text-start">
-                <span className="text-xl sm:text-2xl font-bold text-[#10375C] tracking-tight block">
+            {/* Statistics Cards (Three Verified Facts, Refined Proportions, Non-Wrapping "Up to Grade 8") */}
+            <div className="grid grid-cols-3 gap-3 sm:gap-4 max-w-[580px]">
+              {/* Card 1: 60 Resident Boys */}
+              <div className="bg-[#10375C]/60 backdrop-blur-md p-3 sm:p-4 rounded-xl border border-white/15 shadow-lg text-left transition-all hover:bg-[#10375C]/75">
+                <span className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-[#FBCD08] tracking-tight block drop-shadow-sm">
                   60
                 </span>
-                <span className="text-xs text-[#536471] block mt-0.5 font-medium">
+                <span className="text-xs sm:text-sm text-white font-semibold block mt-1 leading-snug">
                   Resident Boys
                 </span>
-                <span className="text-[10px] text-[#798A99] block mt-0.5">
+                <span className="text-[10px] sm:text-[11px] text-slate-300 block mt-0.5 font-medium">
                   Currently Caring
                 </span>
               </div>
 
-              <div className="bg-white p-3.5 sm:p-4 rounded-xl border border-[#E8E5DD] shadow-xs text-center lg:text-start">
-                <span className="text-xl sm:text-2xl font-bold text-[#10375C] tracking-tight block">
+              {/* Card 2: Education Up to Grade 8 (whitespace-nowrap prevents awkward line wraps) */}
+              <div className="bg-[#10375C]/60 backdrop-blur-md p-3 sm:p-4 rounded-xl border border-white/15 shadow-lg text-left transition-all hover:bg-[#10375C]/75">
+                <span className="text-lg sm:text-xl lg:text-2xl font-extrabold text-[#FBCD08] tracking-tight block drop-shadow-sm whitespace-nowrap">
                   Up to Grade 8
                 </span>
-                <span className="text-xs text-[#536471] block mt-0.5 font-medium">
+                <span className="text-xs sm:text-sm text-white font-semibold block mt-1 leading-snug">
                   School Education
                 </span>
-                <span className="text-[10px] text-[#798A99] block mt-0.5">
+                <span className="text-[10px] sm:text-[11px] text-slate-300 block mt-0.5 font-medium whitespace-nowrap">
                   Modern & Islamic
                 </span>
               </div>
 
-              <div className="bg-white p-3.5 sm:p-4 rounded-xl border border-[#E8E5DD] shadow-xs text-center lg:text-start">
-                <span className="text-xl sm:text-2xl font-bold text-[#10375C] tracking-tight block">
+              {/* Card 3: Founded in 2024 */}
+              <div className="bg-[#10375C]/60 backdrop-blur-md p-3 sm:p-4 rounded-xl border border-white/15 shadow-lg text-left transition-all hover:bg-[#10375C]/75">
+                <span className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-[#FBCD08] tracking-tight block drop-shadow-sm">
                   2024
                 </span>
-                <span className="text-xs text-[#536471] block mt-0.5 font-medium">
+                <span className="text-xs sm:text-sm text-white font-semibold block mt-1 leading-snug">
                   Founded in Sakhakot
                 </span>
-                <span className="text-[10px] text-[#798A99] block mt-0.5">
+                <span className="text-[10px] sm:text-[11px] text-slate-300 block mt-0.5 font-medium">
                   Malakand, KPK
                 </span>
               </div>
             </div>
           </div>
 
-          {/* Right Column: Educational Learning Image with Contextual Framing */}
-          <div className="lg:col-span-5">
-            <div className="relative mx-auto max-w-md lg:max-w-none">
-              {/* Photo Frame Container */}
-              <div className="relative rounded-2xl bg-white p-3 sm:p-3.5 border border-[#E8E5DD] shadow-md">
-                <div className="relative aspect-[4/3] sm:aspect-[5/4] w-full overflow-hidden rounded-xl bg-[#EEF4FB] border border-[#E8E5DD]">
-                  {/* Licensed Educational Learning Environment Placeholder */}
-                  <img
-                    src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1200&q=80"
-                    alt="Educational classroom environment (illustrative placeholder)"
-                    className="w-full h-full object-cover rounded-xl"
-                    loading="eager"
-                  />
+          {/* =========================================================================
+              SLIDESHOW BOTTOM CONTROLS & ACTIVE SCENE PILL
+             ========================================================================= */}
+          <div className="mt-8 sm:mt-10 pt-4 border-t border-white/20 flex flex-col md:flex-row items-start md:items-center justify-between gap-3 max-w-full">
+            {/* Active Slide Information */}
+            <div className="flex items-center gap-2.5 text-xs text-white">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#10375C]/75 backdrop-blur-md border border-[#0750A0]/50 text-[#FBCD08] font-mono text-[10px] font-bold shadow-md">
+                <Sparkles className="w-2.5 h-2.5" />
+                <span>{activeSlideInfo.tag}</span>
+              </span>
 
-                  {/* Gradient Overlay for Legibility */}
-                  <div
-                    className="absolute inset-0 rounded-xl bg-gradient-to-t from-[#10375C]/90 via-[#10375C]/20 to-transparent pointer-events-none"
-                    aria-hidden="true"
-                  />
+              <div className="flex items-center gap-1.5 text-white drop-shadow-sm truncate max-w-xs sm:max-w-md font-medium text-xs">
+                <MapPin className="w-3.5 h-3.5 text-[#FBCD08] shrink-0" />
+                <span className="truncate">{activeSlideInfo.title}</span>
+              </div>
+            </div>
 
-                  {/* Contextual Badge: Top Left */}
-                  <div className="absolute top-3.5 start-3.5 bg-[#10375C]/90 backdrop-blur-xs text-white text-[11px] font-medium px-3 py-1 rounded-full shadow-sm flex items-center gap-1.5 border border-white/15">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#FBCD08]" />
-                    <span>Residential Care • 60 Resident Boys</span>
-                  </div>
+            {/* Slide Navigation Indicators & Arrows */}
+            <div className="flex items-center gap-3 self-end md:self-auto">
+              {/* Pagination Indicators */}
+              <div className="flex items-center gap-1.5" role="tablist" aria-label="Slides">
+                {SLIDES.map((slide, idx) => {
+                  const isActive = idx === currentSlide
+                  return (
+                    <button
+                      key={slide.image}
+                      type="button"
+                      onClick={() => goToSlide(idx)}
+                      className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                        isActive
+                          ? 'w-7 bg-[#FBCD08] shadow-sm'
+                          : 'w-2 bg-white/45 hover:bg-white/80'
+                      }`}
+                      aria-label={`Go to slide ${idx + 1}: ${slide.tag}`}
+                      aria-current={isActive}
+                    />
+                  )
+                })}
+              </div>
 
-                  {/* Contextual Badge: Top Right */}
-                  <div className="absolute top-3.5 end-3.5 bg-white/95 backdrop-blur-xs text-[#10375C] text-[11px] font-semibold px-2.5 py-1 rounded-full border border-[#E8E5DD] shadow-sm">
-                    📍 Sakhakot, KPK
-                  </div>
+              {/* Slide Counter */}
+              <div className="text-[11px] font-mono text-white/80 drop-shadow-sm">
+                <span className="text-white font-bold">0{currentSlide + 1}</span>{' '}
+                /{' '}
+                <span>0{SLIDES.length}</span>
+              </div>
 
-                  {/* Bottom Information Notice (Honest Attribution) */}
-                  <div className="absolute bottom-3 inset-x-3 bg-white/95 backdrop-blur-xs rounded-lg p-3 border border-[#E8E5DD] shadow-md space-y-1">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="text-xs font-bold text-[#10375C]">
-                        Learning & Residential Campus
-                      </span>
-                      <span className="text-[10px] uppercase font-mono font-bold text-[#8F7200] bg-[#FEFAEB] px-2 py-0.5 rounded border border-[#FBCD08]/40">
-                        Illustrative
-                      </span>
-                    </div>
-                    <p className="text-[11px] text-[#536471] leading-tight">
-                      Placeholder image depicting a learning setting. Official verified photographs of Dar-ul-Taqwa facilities and students will be added upon authorized documentation.
-                    </p>
-                  </div>
-                </div>
+              {/* Prev / Next Arrows */}
+              <div className="flex items-center gap-1">
+                <button
+                  type="button"
+                  onClick={prevSlide}
+                  className="w-8 h-8 rounded-full bg-[#10375C]/70 hover:bg-[#10375C] active:bg-[#0750A0] border border-white/25 text-white flex items-center justify-center transition-all cursor-pointer shadow-md"
+                  aria-label="Previous Slide"
+                >
+                  <ChevronLeft className="w-4 h-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={nextSlide}
+                  className="w-8 h-8 rounded-full bg-[#10375C]/70 hover:bg-[#10375C] active:bg-[#0750A0] border border-white/25 text-white flex items-center justify-center transition-all cursor-pointer shadow-md"
+                  aria-label="Next Slide"
+                >
+                  <ChevronRight className="w-4 h-4" />
+                </button>
               </div>
             </div>
           </div>
-        </div>
-      </Container>
+        </Container>
+      </div>
     </section>
   )
 }
