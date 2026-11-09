@@ -660,6 +660,72 @@ Simplified the Programs page (`/programs`) from 10 cards with extensive bullet p
   - Official circular logo (`/dar-ul-taqwa-logo.jpg`) renders sharply in Header and Footer.
   - No Git commits or pushes made.
 
+---
+
+## [Task 13] — Homepage Enrichment
+
+**Date:** 2026-11-08  
+**Status:** Completed & Tested (Awaiting Review & Approval)  
+**Author:** Senior React Developer, UI/UX Designer & Software Architect
+
+---
+
+### 1. Summary of Work & Changes Made
+
+#### Homepage Enrichment (`frontend/src/pages/Home.jsx`)
+Preserved the existing verified Hero section (`HomeHero.jsx`), Header (`Navbar.jsx`), Footer (`Footer.jsx`), and added three concise, professional sections:
+
+1. **Section One — Our Programs Preview:**
+   - **Eyebrow:** `OUR PROGRAMS` with royal blue beacon dot.
+   - **Heading:** *"Care That Makes a Difference"*
+   - **Description:** *"Our programs provide residential care, education, nutrition, healthcare, and opportunities for personal development."*
+   - **6 Compact Program Cards (3x2 grid on desktop, 2-col on tablet, 1-col on mobile):**
+     - *Residential Care* (`Home` icon)
+     - *Modern Education* (`GraduationCap` icon)
+     - *Islamic Education* (`BookMarked` icon)
+     - *Food & Nutrition* (`Utensils` icon)
+     - *Healthcare & Basic Needs* (`HeartPulse` icon)
+     - *Activities & Development* (`Trophy` icon)
+   - **CTA Button:** *"Explore Our Programs"* linking directly to `/programs`.
+
+2. **Section Two — Our School Preview:**
+   - **Eyebrow:** `OUR SCHOOL` with royal blue beacon dot.
+   - **Heading:** *"Education for a Brighter Tomorrow"*
+   - **Description:** *"Combining modern education up to Grade 8 with Islamic learning and character development, Dar-ul-Taqwa helps children build knowledge, confidence, and positive values."*
+   - **2-Column Layout:**
+     - *Left Column:* Narrative, action button *"Discover Our School"* linking to `/school`, and factual badges (*"Education up to Grade 8"*, *"Modern & Islamic Curriculum"*, *"Dedicated Physical Classrooms"*).
+     - *Right Column:* Dignified reserved media container (`aspect-[4/3]`, `#EEF4FB`, radial dot pattern, `BookOpen` icon) reserving the slot for official classroom photography upon authorization.
+
+3. **Section Three — Support Our Mission (Closing CTA):**
+   - **Eyebrow:** `TOGETHER WE CAN` in gold (`#FBCD08`).
+   - **Heading:** *"Together, We Can Make a Difference"*
+   - **Description:** *"Your support helps provide education, accommodation, nutritious meals, healthcare, and essential care for children at Dar-ul-Taqwa."*
+   - **Design:** Grounded Deep Navy card (`#10375C`) with gold badge (`#FBCD08`) and `HeartHandshake` icon.
+   - **Action Buttons:**
+     - Primary button: *"Support Our Mission"* linking to `/support-us`.
+     - Secondary button: *"Contact Us"* linking to `/contact`.
+   - **Institutional Sub-label:** Sakhakot, KPK, Pakistan verification.
+
+---
+
+### 2. Testing & Verification
+- **Linter (`oxlint`):** **0 errors, 0 warnings** across all 17 project files in 3.1s.
+- **Production Build (`vite build`):** Built cleanly in **9.19s** (2,080 modules transformed, 0 bundle warnings).
+  - HTML bundle: 0.82 kB
+  - CSS bundle: 41.23 kB
+  - JS bundle: 370.19 kB
+  - Cleaned up build output (`dist/`) after verification.
+- **Responsive Testing:**
+  - **375px (Mobile):** Single column layouts, touch-friendly tap targets, no horizontal scroll.
+  - **768px (Tablet):** Balanced 2-column program grid, responsive school section.
+  - **1440px (Desktop):** Spacious 3-column program grid, 2-column school section with reserved media container, centered closing CTA.
+- **System Integrity:**
+  - `HomeHero.jsx`, `Navbar.jsx`, `Footer.jsx`, `About.jsx`, `Programs.jsx`, `School.jsx`, `SupportUs.jsx`, `Gallery.jsx`, and `Contact.jsx` remain completely intact.
+  - Circular logo (`/dar-ul-taqwa-logo.jpg`) renders crisply.
+  - Client raw media folders remain completely untouched.
+  - No Git commits or pushes made without user authorization.
+
+
 
 
 
