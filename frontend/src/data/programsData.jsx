@@ -25,7 +25,7 @@ export const PROGRAMS_DATA = [
     id: 'modern-education',
     title: 'Modern Education',
     tag: 'Up to Grade 8',
-    img: '/images/campus-interior.jpg',
+    img: '/images/computer-lab-students.jpg',
     desc: 'Quality education up to Grade 8, supporting knowledge, confidence, and academic growth.',
     points: [
       'Classes up to Grade 8',
@@ -43,7 +43,7 @@ export const PROGRAMS_DATA = [
     id: 'islamic-education',
     title: 'Islamic Education',
     tag: 'Quran & values',
-    img: '/images/students-quran-study.jpg',
+    img: '/images/quran-study-hall.jpg',
     desc: 'Quran learning, Islamic studies, moral values, and character development.',
     points: [
       'Quran learning',
@@ -58,7 +58,7 @@ export const PROGRAMS_DATA = [
     id: 'food-nutrition',
     title: 'Food & Nutrition',
     tag: 'Daily meals',
-    img: '/images/institutional-timetable.jpg',
+    img: '/images/dining-hall-meals.jpg',
     desc: "Nutritious daily meals to support the children's health and well-being.",
     points: [
       'Nutritious daily meals',
@@ -77,7 +77,7 @@ export const PROGRAMS_DATA = [
     id: 'healthcare-basic-needs',
     title: 'Healthcare & Basic Needs',
     tag: 'Medical support',
-    img: '/images/campus-building.jpg',
+    img: '/images/resident-boys-uniforms.jpg',
     desc: 'Medical support, clothing, hygiene essentials, and everyday necessities.',
     points: [
       'Medical support when needed',
@@ -95,7 +95,7 @@ export const PROGRAMS_DATA = [
     id: 'activities-development',
     title: 'Activities & Development',
     tag: 'Sports & creativity',
-    img: '/images/activities.jpg',
+    img: '/images/cricket-sports-team.jpg',
     desc: 'Sports, creative learning, talent development, and community activities.',
     points: [
       'Sports and games',

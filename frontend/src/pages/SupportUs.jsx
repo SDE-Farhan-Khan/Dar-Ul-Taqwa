@@ -75,7 +75,7 @@ export default function SupportUs() {
             </div>
 
             {/* Main Heading */}
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-[#10375C] leading-[1.15]">
+            <h1 className="text-[28px] min-[375px]:text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-[#10375C] leading-[1.15]">
               Your Support Changes Lives
             </h1>
 
@@ -333,7 +333,7 @@ export default function SupportUs() {
          ========================================================================= */}
       <section className="py-12 sm:py-16 lg:py-20 bg-white border-t border-[#E8E5DD]">
         <Container size="xl">
-          <div className="bg-[#10375C] text-white rounded-3xl p-8 sm:p-12 lg:p-14 border border-[#10375C] shadow-xl text-center max-w-4xl mx-auto space-y-6">
+          <div className="bg-[#10375C] text-white rounded-2xl sm:rounded-3xl p-6 sm:p-10 lg:p-14 border border-[#10375C] shadow-xl text-center max-w-4xl mx-auto space-y-5 sm:space-y-6">
             <div className="space-y-3 max-w-2xl mx-auto">
               <span className="text-xs font-semibold text-[#FBCD08] uppercase tracking-wider font-mono">
                 GIVE WITH CONFIDENCE
@@ -344,11 +344,11 @@ export default function SupportUs() {
                 Be a Reason for Their Smile
               </h2>
 
-              {/* Supporting Urdu Phrase */}
+              {/* Supporting Urdu Phrase (generous line-height prevents Nastaliq glyph clipping on mobile) */}
               <p
                 dir="rtl"
                 lang="ur"
-                className="text-2xl sm:text-3xl md:text-4xl font-semibold text-[#FBCD08] leading-relaxed pt-1 pb-2 font-['Noto_Nastaliq_Urdu','Urdu_Typesetting','Arabic_Typesetting','Amiri',serif]"
+                className="text-xl min-[380px]:text-2xl sm:text-3xl md:text-4xl font-semibold text-[#FBCD08] leading-[2.2] pt-2 pb-2 font-['Noto_Nastaliq_Urdu','Urdu_Typesetting','Arabic_Typesetting','Amiri',serif]"
               >
                 ان یتیم بچوں کی مسکراہٹ کا سبب بنیں
               </p>

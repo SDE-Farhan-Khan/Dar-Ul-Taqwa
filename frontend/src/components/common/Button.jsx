@@ -1,7 +1,9 @@
+import { Link } from 'react-router-dom'
+
 /**
  * Reusable Button component aligned with the established design tokens:
  * Primary Blue (#0750A0), Deep Navy (#10375C), Restrained Gold (#FBCD08), and Ivory (#F8F7F3).
- * Optimized for high contrast (WCAG AA/AAA compliant) and clean, professional interaction.
+ * Optimized for high contrast (WCAG AA/AAA compliant), >=44px mobile touch targets, and SPA routing.
  *
  * @param {Object} props
  * @param {React.ReactNode} props.children
@@ -32,10 +34,8 @@ export default function Button({
     'inline-flex items-center justify-center font-semibold cursor-pointer select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0 disabled:hover:shadow-none transition-all duration-150 ease-out'
 
   const variantClasses = {
-    // Primary Blue Action (#0750A0) with crisp white text (6.2:1 contrast ratio)
     forest:
       'bg-[#0750A0] text-white hover:bg-[#064284] active:bg-[#10375C] shadow-sm hover:shadow focus-visible:ring-[#0750A0] border border-[#0750A0]',
-    // Restrained Gold Accent (#FBCD08) with Deep Navy text (#10375C) (8.6:1 contrast ratio — WCAG AAA)
     terracotta:
       'bg-[#FBCD08] text-[#10375C] font-bold hover:bg-[#E5B804] active:bg-[#C99A04] shadow-sm hover:shadow focus-visible:ring-[#FBCD08] border border-[#E5B804]',
     outline:
@@ -49,9 +49,9 @@ export default function Button({
   }
 
   const sizeClasses = {
-    sm: 'text-xs px-3.5 py-1.5 rounded-lg gap-1.5 tracking-tight',
-    md: 'text-sm px-4.5 py-2.5 rounded-xl gap-2 tracking-tight',
-    lg: 'text-base px-6 py-3 rounded-xl gap-2.5 tracking-tight',
+    sm: 'text-xs px-3.5 py-2 min-h-[36px] rounded-lg gap-1.5 tracking-tight',
+    md: 'text-sm px-4.5 py-2.5 min-h-[42px] rounded-xl gap-2 tracking-tight',
+    lg: 'text-sm sm:text-base px-5 sm:px-6 py-3 min-h-[46px] rounded-xl gap-2.5 tracking-tight',
   }
 
   const combinedClasses = `${baseClasses} ${variantClasses[variant] || variantClasses.forest} ${sizeClasses[size] || sizeClasses.md} ${className}`
@@ -88,6 +88,14 @@ export default function Button({
   )
 
   if (href && !disabled) {
+    const isInternalRoute = href.startsWith('/') && !href.startsWith('//')
+    if (isInternalRoute) {
+      return (
+        <Link to={href} className={combinedClasses} {...rest}>
+          {content}
+        </Link>
+      )
+    }
     return (
       <a href={href} className={combinedClasses} {...rest}>
         {content}

@@ -60,12 +60,30 @@
   --color-muted: #536471;
 }
 
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 body {
   background-color: var(--color-surface-ivory);
   color: var(--color-text-primary);
   font-family: var(--font-sans);
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+img,
+video {
+  max-width: 100%;
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -77,4 +95,13 @@ h1, h2, h3, h4, h5, h6 {
 /* Subtle, dignified hover transition utilities without flashy bouncing */
 .transition-standard {
   transition: all 180ms ease-in-out;
+}
+
+/* Hide scrollbars cleanly for horizontal touch tab strips */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }

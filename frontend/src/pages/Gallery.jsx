@@ -20,8 +20,8 @@ import {
  *
  * Architecture:
  * - Data-driven model from `galleryData.js`
- * - Category filter tabs across 6 institutional categories
- * - Media-ready placeholder containers prepared for original photographs & videos
+ * - Category filter tabs across 6 institutional categories + dedicated Video Features filter
+ * - Full authentic photo gallery & playable HTML5 video lightbox modal
  * - Accessible detail modal dialog (with Escape key support)
  * - Strict adherence to child privacy & institutional safeguarding guidelines
  */
@@ -33,10 +33,11 @@ export default function Gallery() {
   const filteredItems = GALLERY_ITEMS.filter((item) => {
     if (!item.isApproved) return false
     if (selectedCategory === 'all') return true
+    if (selectedCategory === 'videos') return item.type === 'video'
     return item.category === selectedCategory
   })
 
-  // Keyboard accessibility for modal (Close on Escape)
+  // Keyboard accessibility & body scroll lock for lightbox modal
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') {
@@ -45,8 +46,12 @@ export default function Gallery() {
     }
     if (activeModalItem) {
       window.addEventListener('keydown', handleKeyDown)
+      document.body.style.overflow = 'hidden'
     }
-    return () => window.removeEventListener('keydown', handleKeyDown)
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown)
+      document.body.style.overflow = ''
+    }
   }, [activeModalItem])
 
   return (
@@ -70,7 +75,7 @@ export default function Gallery() {
 
             {/* Purpose Narrative */}
             <p className="text-base sm:text-lg text-[#536471] leading-relaxed max-w-2xl mx-auto">
-              Explore the learning environment, facilities, and activities that support the children at Dar-ul-Taqwa.
+              Explore authentic photographs and video highlights from our classrooms, Jamia Masjid, dining hall, sports field, and campus life in Sakhakot.
             </p>
 
             {/* Factual Sub-Bar */}
@@ -82,7 +87,7 @@ export default function Gallery() {
                 Photographs & Video Features
               </span>
               <span className="px-3 py-1 rounded-lg bg-white border border-[#E8E5DD]">
-                Child Protection Aligned
+                Sakhakot Campus Archive
               </span>
             </div>
           </div>
@@ -90,11 +95,11 @@ export default function Gallery() {
       </section>
 
       {/* =========================================================================
-          CATEGORY FILTER TABS
+          CATEGORY FILTER TABS (Synced to Navbar h-16 sm:h-20)
          ========================================================================= */}
-      <section className="py-6 sm:py-8 border-b border-[#E8E5DD] bg-white sticky top-20 z-30 shadow-2xs">
+      <section className="py-3.5 sm:py-5 border-b border-[#E8E5DD] bg-white/95 backdrop-blur-sm sticky top-16 sm:top-20 z-30 shadow-2xs">
         <Container size="xl">
-          <div className="flex items-center justify-start sm:justify-center gap-1.5 sm:gap-2 overflow-x-auto pb-2 sm:pb-0 scrollbar-none">
+          <div className="-mx-4 px-4 sm:mx-0 sm:px-0 flex items-center justify-start lg:justify-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar">
             {GALLERY_CATEGORIES.map((cat) => {
               const isSelected = selectedCategory === cat.id
               return (
@@ -103,7 +108,7 @@ export default function Gallery() {
                   type="button"
                   onClick={() => setSelectedCategory(cat.id)}
                   aria-pressed={isSelected}
-                  className={`px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-colors cursor-pointer border ${
+                  className={`px-3.5 py-2 min-h-[38px] rounded-full text-xs sm:text-sm font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer border ${
                     isSelected
                       ? 'bg-[#0750A0] text-white border-[#0750A0] shadow-xs font-semibold'
                       : 'bg-[#F8F7F3] text-[#536471] border-[#E8E5DD] hover:bg-[#EEF4FB] hover:text-[#0750A0]'
@@ -125,52 +130,68 @@ export default function Gallery() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 items-stretch">
             {filteredItems.map((item) => {
               const isVideo = item.type === 'video'
+              const previewSrc = isVideo ? item.thumbnail : item.src
 
               return (
                 <div
                   key={item.id}
-                  className="bg-white rounded-2xl border border-[#E8E5DD] shadow-xs hover:border-[#0750A0]/40 transition-colors flex flex-col justify-between overflow-hidden"
+                  className="bg-white rounded-2xl border border-[#E8E5DD] shadow-xs hover:border-[#0750A0]/40 hover:shadow-md transition-all flex flex-col justify-between overflow-hidden group"
                 >
                   {/* Card Media Container */}
                   <div>
-                    {item.src ? (
-                      <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#EEF4FB]">
+                    {item.src && previewSrc ? (
+                      <button
+                        type="button"
+                        onClick={() => setActiveModalItem(item)}
+                        className="relative aspect-[16/10] w-full overflow-hidden bg-[#0A243D] block cursor-pointer text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0750A0]"
+                        aria-label={isVideo ? `Watch video: ${item.title}` : `View photo: ${item.title}`}
+                      >
                         <img
-                          src={item.src}
+                          src={previewSrc}
                           alt={item.alt}
-                          className="w-full h-full object-cover"
+                          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                           loading="lazy"
                         />
-                      </div>
-                    ) : (
-                      /* Media-Ready Visual Placeholder Slot */
-                      <div className="relative aspect-[16/10] w-full bg-[#EEF4FB] border-b border-[#E8E5DD] flex flex-col items-center justify-center p-6 text-center overflow-hidden">
-                        {/* Architectural dot grid */}
-                        <div className="absolute inset-0 opacity-40 bg-[radial-gradient(#0750A0_1px,transparent_1px)] [background-size:16px_16px]" />
 
-                        {/* Centered Graphic Icon Badge */}
-                        <div className="relative z-10 w-14 h-14 rounded-2xl bg-white text-[#0750A0] flex items-center justify-center shadow-xs border border-[#E8E5DD] mb-2.5">
-                          {isVideo ? (
-                            <div className="flex items-center justify-center">
-                              <Video className="w-6 h-6" />
+                        {isVideo && (
+                          <>
+                            <div
+                              className="absolute inset-0 bg-[#10375C]/35 group-hover:bg-[#10375C]/25 transition-colors"
+                              aria-hidden="true"
+                            />
+                            <div className="absolute inset-0 flex items-center justify-center">
+                              <span className="w-14 h-14 rounded-full bg-[#FBCD08] text-[#10375C] flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform">
+                                <Play className="w-6 h-6 fill-current ml-0.5" />
+                              </span>
                             </div>
+                          </>
+                        )}
+
+                        {/* Media Type Badge */}
+                        <div className="absolute top-3 end-3 bg-white/95 backdrop-blur-xs text-[#0750A0] text-[10px] font-bold px-2.5 py-0.5 rounded-full border border-[#E8E5DD] shadow-2xs font-mono uppercase inline-flex items-center gap-1">
+                          {isVideo ? (
+                            <>
+                              <Video className="w-3 h-3" />
+                              <span>VIDEO</span>
+                            </>
                           ) : (
-                            <Camera className="w-6 h-6" />
+                            <>
+                              <Camera className="w-3 h-3" />
+                              <span>PHOTO</span>
+                            </>
                           )}
                         </div>
-
-                        {/* Title & Placeholder Note */}
+                      </button>
+                    ) : (
+                      /* Fallback Visual Placeholder Slot */
+                      <div className="relative aspect-[16/10] w-full bg-[#EEF4FB] border-b border-[#E8E5DD] flex flex-col items-center justify-center p-6 text-center overflow-hidden">
+                        <div className="absolute inset-0 opacity-40 bg-[radial-gradient(#0750A0_1px,transparent_1px)] [background-size:16px_16px]" />
+                        <div className="relative z-10 w-14 h-14 rounded-2xl bg-white text-[#0750A0] flex items-center justify-center shadow-xs border border-[#E8E5DD] mb-2.5">
+                          {isVideo ? <Video className="w-6 h-6" /> : <Camera className="w-6 h-6" />}
+                        </div>
                         <span className="relative z-10 text-xs font-bold text-[#10375C] tracking-tight">
                           {item.placeholderLabel}
                         </span>
-                        <span className="relative z-10 text-[10px] text-[#798A99] mt-0.5 font-medium">
-                          Reserved for Verified Media
-                        </span>
-
-                        {/* Media Type Badge */}
-                        <div className="absolute top-3 end-3 bg-white/95 backdrop-blur-xs text-[#0750A0] text-[10px] font-bold px-2 py-0.5 rounded-full border border-[#E8E5DD] shadow-2xs font-mono uppercase">
-                          {isVideo ? 'VIDEO' : 'PHOTO'}
-                        </div>
                       </div>
                     )}
 
@@ -200,8 +221,17 @@ export default function Gallery() {
                         onClick={() => setActiveModalItem(item)}
                         className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0750A0] hover:text-[#10375C] transition-colors cursor-pointer"
                       >
-                        <Eye className="w-3.5 h-3.5" />
-                        <span>View Details</span>
+                        {isVideo ? (
+                          <>
+                            <Play className="w-3.5 h-3.5 fill-current" />
+                            <span>Watch Video</span>
+                          </>
+                        ) : (
+                          <>
+                            <Eye className="w-3.5 h-3.5" />
+                            <span>View Photo</span>
+                          </>
+                        )}
                       </button>
 
                       <span className="text-[11px] font-mono text-[#798A99]">
@@ -245,25 +275,25 @@ export default function Gallery() {
       </section>
 
       {/* =========================================================================
-          ACCESSIBLE DETAIL MODAL
+          ACCESSIBLE DETAIL & VIDEO PLAYER LIGHTBOX MODAL
          ========================================================================= */}
       {activeModalItem && (
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs transition-opacity"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-xs transition-opacity"
           onClick={() => setActiveModalItem(null)}
         >
           <div
-            className="bg-white rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-[#E8E5DD] space-y-5"
+            className="bg-white rounded-2xl max-w-3xl w-full max-h-[90dvh] overflow-y-auto p-4 sm:p-7 shadow-2xl border border-[#E8E5DD] space-y-4"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-start justify-between gap-4">
-              <div className="space-y-1">
-                <span className="text-xs font-semibold text-[#0750A0] uppercase tracking-wider font-mono">
+            <div className="flex items-start justify-between gap-3">
+              <div className="space-y-1 min-w-0">
+                <span className="text-[11px] sm:text-xs font-semibold text-[#0750A0] uppercase tracking-wider font-mono block">
                   {activeModalItem.categoryLabel} • {activeModalItem.type.toUpperCase()}
                 </span>
-                <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-[#10375C]">
+                <h3 className="text-lg sm:text-2xl font-bold tracking-tight text-[#10375C] leading-snug">
                   {activeModalItem.title}
                 </h3>
               </div>
@@ -271,30 +301,51 @@ export default function Gallery() {
               <button
                 type="button"
                 onClick={() => setActiveModalItem(null)}
-                className="p-1.5 rounded-lg text-[#536471] hover:text-[#10375C] hover:bg-[#F8F7F3] transition-colors cursor-pointer"
+                className="w-10 h-10 shrink-0 inline-flex items-center justify-center rounded-xl text-[#536471] hover:text-[#10375C] hover:bg-[#F8F7F3] transition-colors cursor-pointer"
                 aria-label="Close dialog"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            {/* Media Area inside Modal */}
-            <div className="relative aspect-[16/10] w-full rounded-xl bg-[#EEF4FB] border border-[#E8E5DD] flex flex-col items-center justify-center text-center p-6 overflow-hidden">
-              <div className="absolute inset-0 opacity-40 bg-[radial-gradient(#0750A0_1px,transparent_1px)] [background-size:16px_16px]" />
-              <div className="relative z-10 w-12 h-12 rounded-xl bg-white text-[#0750A0] flex items-center justify-center shadow-xs border border-[#E8E5DD] mb-2">
+            {/* Real Photo / Video Player Area inside Modal */}
+            {activeModalItem.src ? (
+              <div className="relative w-full rounded-xl overflow-hidden bg-[#0A243D] border border-[#E8E5DD]">
                 {activeModalItem.type === 'video' ? (
-                  <Play className="w-6 h-6 text-[#0750A0] ml-0.5" />
+                  <video
+                    key={activeModalItem.src}
+                    src={activeModalItem.src}
+                    poster={activeModalItem.thumbnail || undefined}
+                    controls
+                    autoPlay
+                    playsInline
+                    className="w-full aspect-video max-h-[55dvh] object-contain bg-black"
+                  >
+                    Your browser does not support video playback.
+                  </video>
                 ) : (
-                  <Camera className="w-6 h-6" />
+                  <img
+                    src={activeModalItem.src}
+                    alt={activeModalItem.alt}
+                    className="w-full max-h-[55dvh] sm:max-h-[62dvh] object-contain bg-[#0A243D]"
+                  />
                 )}
               </div>
-              <span className="relative z-10 text-xs font-bold text-[#10375C]">
-                {activeModalItem.placeholderLabel}
-              </span>
-              <span className="relative z-10 text-[10px] text-[#798A99] mt-0.5">
-                Official Media Placeholder • Sakhakot Campus
-              </span>
-            </div>
+            ) : (
+              <div className="relative aspect-[16/10] w-full rounded-xl bg-[#EEF4FB] border border-[#E8E5DD] flex flex-col items-center justify-center text-center p-6 overflow-hidden">
+                <div className="absolute inset-0 opacity-40 bg-[radial-gradient(#0750A0_1px,transparent_1px)] [background-size:16px_16px]" />
+                <div className="relative z-10 w-12 h-12 rounded-xl bg-white text-[#0750A0] flex items-center justify-center shadow-xs border border-[#E8E5DD] mb-2">
+                  {activeModalItem.type === 'video' ? (
+                    <Play className="w-6 h-6 text-[#0750A0] ml-0.5" />
+                  ) : (
+                    <Camera className="w-6 h-6" />
+                  )}
+                </div>
+                <span className="relative z-10 text-xs font-bold text-[#10375C]">
+                  {activeModalItem.placeholderLabel}
+                </span>
+              </div>
+            )}
 
             <p className="text-sm text-[#536471] leading-relaxed">
               {activeModalItem.description}
@@ -303,14 +354,14 @@ export default function Gallery() {
             <div className="p-3.5 rounded-xl bg-[#F8F7F3] border border-[#E8E5DD] space-y-1 text-xs text-[#536471]">
               <div className="flex items-center gap-1.5 font-semibold text-[#10375C]">
                 <CheckCircle2 className="w-4 h-4 text-[#0750A0]" />
-                <span>Publication Policy</span>
+                <span>Verified Institutional Media • Sakhakot Campus</span>
               </div>
               <p className="text-[11px] leading-relaxed text-[#798A99]">
-                Original photographs and institutional videos are reviewed under child protection protocols before public display.
+                All photographs and videos are published under institutional supervision in accordance with Dar-ul-Taqwa child safeguarding guidelines.
               </p>
             </div>
 
-            <div className="pt-2 flex justify-end">
+            <div className="pt-1 flex justify-end">
               <Button
                 variant="forest"
                 size="sm"
@@ -325,4 +376,3 @@ export default function Gallery() {
     </div>
   )
 }
-

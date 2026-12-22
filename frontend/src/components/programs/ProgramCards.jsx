@@ -82,8 +82,11 @@ export default function ProgramCards({
               onPointerMove={(e) => handlePointerMove(e, index)}
               onPointerLeave={handlePointerLeave}
             >
-              {/* Media photo area */}
-              <div className="program-card-media">
+              {/* Media photo area (tappable on mobile & desktop to expand details) */}
+              <div
+                className="program-card-media cursor-pointer"
+                onClick={() => handleToggle(index)}
+              >
                 <div className="program-card-placeholder">
                   <svg viewBox="0 0 24 24" aria-hidden="true">
                     {prog.icon}

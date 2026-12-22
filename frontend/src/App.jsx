@@ -59,7 +59,7 @@ export default function App() {
             onClick={() => setPortalNoticeOpen(false)}
           >
             <div
-              className="bg-white rounded-2xl max-w-md w-full p-6 sm:p-8 shadow-xl border border-[#E8E5DD] space-y-4"
+              className="bg-white rounded-2xl max-w-md w-full max-h-[90dvh] overflow-y-auto p-5 sm:p-8 shadow-xl border border-[#E8E5DD] space-y-4"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="w-12 h-12 rounded-xl bg-[#EEF4FB] text-[#0750A0] flex items-center justify-center">

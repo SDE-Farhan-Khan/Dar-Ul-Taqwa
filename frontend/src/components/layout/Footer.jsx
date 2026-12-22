@@ -56,39 +56,39 @@ export default function Footer({ onOpenPortalNotice }) {
             <h4 className="text-xs font-bold uppercase tracking-wider text-[#FBCD08] mb-3.5">
               Explore
             </h4>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300">
+            <ul className="space-y-1 text-xs sm:text-sm text-slate-300">
               <li>
-                <Link to="/" className="hover:text-[#FBCD08] transition-colors">
+                <Link to="/" className="hover:text-[#FBCD08] transition-colors inline-block py-1">
                   Home
                 </Link>
               </li>
               <li>
-                <Link to="/about" className="hover:text-[#FBCD08] transition-colors">
+                <Link to="/about" className="hover:text-[#FBCD08] transition-colors inline-block py-1">
                   About Organization
                 </Link>
               </li>
               <li>
-                <Link to="/programs" className="hover:text-[#FBCD08] transition-colors">
+                <Link to="/programs" className="hover:text-[#FBCD08] transition-colors inline-block py-1">
                   Care Programs
                 </Link>
               </li>
               <li>
-                <Link to="/school" className="hover:text-[#FBCD08] transition-colors">
+                <Link to="/school" className="hover:text-[#FBCD08] transition-colors inline-block py-1">
                   School Curriculum
                 </Link>
               </li>
               <li>
-                <Link to="/support-us" className="hover:text-[#FBCD08] transition-colors">
+                <Link to="/support-us" className="hover:text-[#FBCD08] transition-colors inline-block py-1">
                   Support Us
                 </Link>
               </li>
               <li>
-                <Link to="/gallery" className="hover:text-[#FBCD08] transition-colors">
+                <Link to="/gallery" className="hover:text-[#FBCD08] transition-colors inline-block py-1">
                   Gallery
                 </Link>
               </li>
               <li>
-                <Link to="/contact" className="hover:text-[#FBCD08] transition-colors">
+                <Link to="/contact" className="hover:text-[#FBCD08] transition-colors inline-block py-1">
                   Contact & Location
                 </Link>
               </li>
@@ -161,17 +161,17 @@ export default function Footer({ onOpenPortalNotice }) {
         </div>
 
         {/* Bottom Bar: Admissions Information & Portal Access */}
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+        <div className="pt-6 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-slate-400 text-center md:text-left">
           <p>© {CURRENT_YEAR} Yateem Khana Dar-ul-Taqwa & The Orphans School System, Sakhakot.</p>
 
-          <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-6 text-center">
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-center">
             <span className="text-[#FBCD08]">
               Admissions: Manual, through physical forms at campus
             </span>
             <button
               type="button"
               onClick={onOpenPortalNotice}
-              className="text-slate-400 hover:text-[#FBCD08] underline font-medium cursor-pointer"
+              className="text-slate-400 hover:text-[#FBCD08] underline font-medium cursor-pointer py-1"
               title="Management Portal (Administrative system scheduled for Phase 3)"
             >
               Management Portal (Planned)

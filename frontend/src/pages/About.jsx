@@ -97,7 +97,7 @@ export default function About() {
               </div>
 
               {/* Main Heading */}
-              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-[#10375C] leading-[1.15]">
+              <h1 className="text-[28px] min-[375px]:text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-[#10375C] leading-[1.15]">
                 More Than a Shelter.{' '}
                 <span className="block mt-1 text-[#0750A0]">
                   A Foundation for Life.
@@ -127,7 +127,7 @@ export default function About() {
                 <Button
                   variant="terracotta"
                   size="lg"
-                  href="/programs"
+                  href="/support-us"
                   className="w-full sm:w-auto"
                   iconLeft={
                     <svg
@@ -148,50 +148,49 @@ export default function About() {
               </div>
             </div>
 
-            {/* Right Column: Educational / Institutional Photograph */}
+            {/* Right Column: Authentic Institutional Campus Photograph */}
             <div className="lg:col-span-5">
               <div className="relative mx-auto max-w-md lg:max-w-none">
-                <div className="rounded-2xl bg-white p-3 sm:p-3.5 border border-[#E8E5DD] shadow-md">
-                  <div className="relative aspect-[4/3] sm:aspect-[5/4] w-full overflow-hidden rounded-xl bg-[#EEF4FB] border border-[#E8E5DD]">
-                    {/* Educational Classroom Setting Placeholder */}
+                <div className="rounded-2xl bg-white p-2.5 sm:p-3.5 border border-[#E8E5DD] shadow-md space-y-2.5 sm:space-y-3">
+                  <div className="relative aspect-[4/3] sm:aspect-[5/4] w-full overflow-hidden rounded-xl bg-[#0A243D] border border-[#E8E5DD]">
                     <img
-                      src="https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=1200&q=80"
-                      alt="Boys engaged in academic learning (illustrative educational placeholder)"
+                      src="/images/campus-building.jpg"
+                      alt="Exterior facade of Jamia Masjid Yateem Khana Dar-ul-Taqwa in Sakhakot, Malakand"
                       className="w-full h-full object-cover rounded-xl"
                       loading="eager"
                     />
 
-                    {/* Gradient Overlay for Legibility */}
+                    {/* Subtle Gradient Overlay */}
                     <div
-                      className="absolute inset-0 rounded-xl bg-gradient-to-t from-[#10375C]/90 via-[#10375C]/20 to-transparent pointer-events-none"
+                      className="absolute inset-0 rounded-xl bg-gradient-to-t from-[#10375C]/45 via-transparent to-transparent pointer-events-none"
                       aria-hidden="true"
                     />
 
                     {/* Badge: Top Right */}
-                    <div className="absolute top-3 end-3 bg-white/95 backdrop-blur-xs text-[#10375C] text-[11px] font-semibold px-2.5 py-1 rounded-full border border-[#E8E5DD] shadow-sm">
+                    <div className="absolute top-2.5 end-2.5 sm:top-3 sm:end-3 bg-white/95 backdrop-blur-xs text-[#10375C] text-[10px] sm:text-[11px] font-semibold px-2.5 py-1 rounded-full border border-[#E8E5DD] shadow-sm">
                       📍 Sakhakot, KPK
                     </div>
 
                     {/* Badge: Top Left */}
-                    <div className="absolute top-3 start-3 bg-[#10375C]/90 backdrop-blur-xs text-white text-[11px] font-medium px-3 py-1 rounded-full shadow-sm flex items-center gap-1.5 border border-white/15">
+                    <div className="absolute top-2.5 start-2.5 sm:top-3 sm:start-3 bg-[#10375C]/90 backdrop-blur-xs text-white text-[10px] sm:text-[11px] font-medium px-2.5 sm:px-3 py-1 rounded-full shadow-sm flex items-center gap-1.5 border border-white/15">
                       <span className="w-1.5 h-1.5 rounded-full bg-[#FBCD08]" />
                       <span>Care & Education</span>
                     </div>
+                  </div>
 
-                    {/* Bottom Honest Attribution Notice */}
-                    <div className="absolute bottom-3 inset-x-3 bg-white/95 backdrop-blur-xs rounded-lg p-2.5 sm:p-3 border border-[#E8E5DD] shadow-sm space-y-1">
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="text-xs font-bold text-[#10375C]">
-                          Educational Environment
-                        </span>
-                        <span className="text-[10px] uppercase font-mono font-bold text-[#8F7200] bg-[#FEFAEB] px-2 py-0.5 rounded border border-[#FBCD08]/40">
-                          Illustrative
-                        </span>
-                      </div>
-                      <p className="text-[10.5px] text-[#536471] leading-tight">
-                        Placeholder image representing classroom study. Official photographs of Dar-ul-Taqwa facilities and students will be published upon verified institutional consent.
-                      </p>
+                  {/* Clean Caption Strip below image (always unobstructed on 320px+ screens) */}
+                  <div className="bg-[#F8F7F3] rounded-xl p-3 border border-[#E8E5DD] space-y-1">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-xs font-bold text-[#10375C] leading-snug">
+                        Jamia Masjid & Yateem Khana Dar-ul-Taqwa
+                      </span>
+                      <span className="text-[10px] uppercase font-mono font-bold text-[#0750A0] bg-[#EEF4FB] px-2 py-0.5 rounded border border-[#0750A0]/20 shrink-0">
+                        Est. 2024
+                      </span>
                     </div>
+                    <p className="text-[11px] text-[#536471] leading-relaxed">
+                      Our Sakhakot campus housing residential quarters, physical classrooms, computer lab, and Jamia Masjid for 60 resident boys.
+                    </p>
                   </div>
                 </div>
               </div>
@@ -214,7 +213,7 @@ export default function About() {
               Our Story
             </h2>
 
-            <div className="space-y-4 text-base sm:text-lg text-[#536471] leading-relaxed text-justify sm:text-start">
+            <div className="space-y-4 text-sm sm:text-base lg:text-lg text-[#536471] leading-relaxed text-start">
               <p>
                 <strong className="text-[#10375C] font-semibold">Dar-ul-Taqwa</strong> was founded in 2024 in Sakhakot, Khyber Pakhtunkhwa, to address the profound challenges faced by orphan children in the region. In many vulnerable communities, losing a father or primary provider abruptly halts a young boy's schooling and deprives him of nutritional security, emotional mentorship, and safe shelter.
               </p>
@@ -451,7 +450,7 @@ export default function About() {
                   <Button
                     variant="terracotta"
                     size="md"
-                    href="/programs"
+                    href="/support-us"
                     className="w-full justify-center"
                     iconLeft={
                       <svg

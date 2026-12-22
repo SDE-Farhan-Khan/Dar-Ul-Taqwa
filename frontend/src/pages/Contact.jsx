@@ -71,7 +71,7 @@ export default function Contact() {
             </div>
 
             {/* Main Heading */}
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-[#10375C] leading-[1.15]">
+            <h1 className="text-[28px] min-[375px]:text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-[#10375C] leading-[1.15]">
               We'd Love to Hear from You
             </h1>
 
@@ -162,7 +162,7 @@ export default function Contact() {
         <Container size="xl">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
             {/* Left: Direct Telephone Inquiry Panel */}
-            <div className="lg:col-span-7 bg-[#F8F7F3] rounded-3xl p-7 sm:p-10 border border-[#E8E5DD] flex flex-col justify-between space-y-6">
+            <div className="lg:col-span-7 bg-[#F8F7F3] rounded-2xl sm:rounded-3xl p-5 sm:p-8 lg:p-10 border border-[#E8E5DD] flex flex-col justify-between space-y-6">
               <div className="space-y-4">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[#E8E5DD] text-xs font-semibold text-[#0750A0] uppercase tracking-wider font-mono shadow-2xs">
                   <MessageSquare className="w-3.5 h-3.5" />
@@ -194,7 +194,7 @@ export default function Contact() {
               </div>
 
               {/* Functional Telephone Action Callout */}
-              <div className="p-5 rounded-2xl bg-white border border-[#E8E5DD] flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xs">
+              <div className="p-4 sm:p-5 rounded-2xl bg-white border border-[#E8E5DD] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 shadow-xs text-center sm:text-left">
                 <div>
                   <span className="text-[11px] font-mono uppercase text-[#798A99] font-semibold block">
                     CALL DIRECTLY
@@ -209,7 +209,7 @@ export default function Contact() {
 
                 <a
                   href="tel:+923189930095"
-                  className="inline-flex items-center gap-2 py-2.5 px-5 rounded-xl text-sm font-semibold text-white bg-[#0750A0] hover:bg-[#064284] transition-colors shadow-xs shrink-0"
+                  className="inline-flex items-center justify-center gap-2 py-2.5 px-5 min-h-[44px] rounded-xl text-sm font-semibold text-white bg-[#0750A0] hover:bg-[#064284] transition-colors shadow-xs shrink-0 w-full sm:w-auto"
                 >
                   <Phone className="w-4 h-4" />
                   <span>Call Now</span>
@@ -228,7 +228,7 @@ export default function Contact() {
             </div>
 
             {/* Right: Tasteful Location Card & General Map Link */}
-            <div className="lg:col-span-5 bg-[#F8F7F3] rounded-3xl p-7 sm:p-10 border border-[#E8E5DD] flex flex-col justify-between space-y-6">
+            <div className="lg:col-span-5 bg-[#F8F7F3] rounded-2xl sm:rounded-3xl p-5 sm:p-8 lg:p-10 border border-[#E8E5DD] flex flex-col justify-between space-y-6">
               <div className="space-y-4">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[#E8E5DD] text-xs font-semibold text-[#0750A0] uppercase tracking-wider font-mono shadow-2xs">
                   <MapPin className="w-3.5 h-3.5" />
@@ -243,20 +243,33 @@ export default function Contact() {
                   Dar-ul-Taqwa is situated in Sakhakot, Malakand District, Khyber Pakhtunkhwa. The institution houses our physical classrooms, Jamia Masjid, and student residential dormitories.
                 </p>
 
-                {/* Map Graphic Box */}
-                <div className="relative aspect-[4/3] w-full rounded-2xl bg-[#EEF4FB] border border-[#E8E5DD] flex flex-col items-center justify-center p-6 text-center overflow-hidden">
-                  <div className="absolute inset-0 opacity-40 bg-[radial-gradient(#0750A0_1px,transparent_1px)] [background-size:16px_16px]" />
+                {/* Authentic Campus Photograph Card */}
+                <div className="relative aspect-[4/3] w-full rounded-2xl bg-[#0A243D] border border-[#E8E5DD] overflow-hidden">
+                  <img
+                    src="/images/campus-building.jpg"
+                    alt="Jamia Masjid Yateem Khana Dar-ul-Taqwa campus building in Sakhakot, Malakand"
+                    className="w-full h-full object-cover"
+                    loading="lazy"
+                  />
 
-                  <div className="relative z-10 w-14 h-14 rounded-2xl bg-white text-[#0750A0] flex items-center justify-center shadow-xs border border-[#E8E5DD] mb-2.5">
-                    <MapPin className="w-7 h-7" />
+                  <div
+                    className="absolute inset-0 bg-gradient-to-t from-[#10375C]/90 via-[#10375C]/25 to-transparent pointer-events-none"
+                    aria-hidden="true"
+                  />
+
+                  <div className="absolute bottom-3 inset-x-3 flex items-center gap-2.5 text-white">
+                    <div className="w-9 h-9 rounded-xl bg-[#FBCD08] text-[#10375C] flex items-center justify-center shrink-0 shadow-sm">
+                      <MapPin className="w-4.5 h-4.5" />
+                    </div>
+                    <div>
+                      <span className="text-sm font-bold block leading-tight">
+                        Sakhakot, Malakand
+                      </span>
+                      <span className="text-xs text-slate-200 block">
+                        Khyber Pakhtunkhwa, Pakistan
+                      </span>
+                    </div>
                   </div>
-
-                  <span className="relative z-10 text-sm font-bold text-[#10375C]">
-                    Sakhakot, Malakand
-                  </span>
-                  <span className="relative z-10 text-xs text-[#798A99] mt-0.5">
-                    Khyber Pakhtunkhwa, Pakistan
-                  </span>
                 </div>
               </div>
 
@@ -281,7 +294,7 @@ export default function Contact() {
          ========================================================================= */}
       <section className="py-12 sm:py-16 lg:py-20 bg-[#F8F7F3]">
         <Container size="xl">
-          <div className="bg-[#10375C] text-white rounded-3xl p-8 sm:p-12 lg:p-14 border border-[#10375C] shadow-xl text-center max-w-4xl mx-auto space-y-6">
+          <div className="bg-[#10375C] text-white rounded-2xl sm:rounded-3xl p-6 sm:p-10 lg:p-14 border border-[#10375C] shadow-xl text-center max-w-4xl mx-auto space-y-5 sm:space-y-6">
             <div className="w-14 h-14 rounded-2xl bg-[#FBCD08] text-[#10375C] flex items-center justify-center mx-auto shadow-sm">
               <ShieldCheck className="w-7 h-7" />
             </div>

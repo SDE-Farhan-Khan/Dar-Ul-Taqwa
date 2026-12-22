@@ -6,7 +6,6 @@ import {
   School as SchoolIcon,
   Trophy,
   ArrowRight,
-  BookOpen,
 } from 'lucide-react'
 
 /**
@@ -26,24 +25,32 @@ export default function School() {
       description:
         'Quality school education up to Grade 8, supporting knowledge, confidence, and academic growth.',
       icon: GraduationCap,
+      image: '/images/computer-lab-students.jpg',
+      alt: 'Students learning digital skills in the Dar-ul-Taqwa Computer Lab',
     },
     {
       title: 'Islamic Education',
       description:
         'Quran learning, Islamic studies, moral guidance, and character development.',
       icon: BookMarked,
+      image: '/images/quran-study-hall.jpg',
+      alt: 'Resident students studying the Holy Quran in rows inside the Jamia Masjid hall',
     },
     {
       title: 'Learning Environment',
       description:
         'A supportive educational setting that encourages learning, discipline, and personal growth.',
       icon: SchoolIcon,
+      image: '/images/students-study-rows.jpg',
+      alt: 'Resident boys focused on their daily studies in organized classroom rows',
     },
     {
       title: 'Activities & Development',
       description:
         'Educational activities, recreation, and opportunities for students to develop their abilities.',
       icon: Trophy,
+      image: '/images/prize-winners-group.jpg',
+      alt: 'Dar-ul-Taqwa students proudly holding their academic and speech competition trophies',
     },
   ]
 
@@ -64,7 +71,7 @@ export default function School() {
               </div>
 
               {/* Main Heading */}
-              <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#10375C] leading-[1.15]">
+              <h1 className="text-[28px] min-[375px]:text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#10375C] leading-[1.15]">
                 Education for a Brighter Tomorrow
               </h1>
 
@@ -100,30 +107,36 @@ export default function School() {
               </div>
             </div>
 
-            {/* Right Column: Reserved Media Slot for Classroom Photography */}
+            {/* Right Column: Authentic Classroom & Teacher Guidance Photography */}
             <div className="lg:col-span-5">
               <div className="relative mx-auto max-w-md lg:max-w-none">
                 <div className="rounded-2xl bg-white p-3 sm:p-3.5 border border-[#E8E5DD] shadow-md">
-                  <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-[#EEF4FB] border border-[#E8E5DD] flex flex-col items-center justify-center text-center p-6">
-                    {/* Architectural dot grid */}
-                    <div className="absolute inset-0 opacity-40 bg-[radial-gradient(#0750A0_1px,transparent_1px)] [background-size:16px_16px]" />
+                  <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-[#0A243D] border border-[#E8E5DD]">
+                    <img
+                      src="/images/classroom-teacher-guidance.jpg"
+                      alt="Teacher guiding resident boys during daily study sessions at Dar-ul-Taqwa, Sakhakot"
+                      className="w-full h-full object-cover"
+                      loading="eager"
+                    />
 
-                    {/* Centered Graphic Icon */}
-                    <div className="relative z-10 w-16 h-16 rounded-2xl bg-white text-[#0750A0] flex items-center justify-center shadow-xs border border-[#E8E5DD] mb-3">
-                      <BookOpen className="w-8 h-8" />
-                    </div>
-
-                    {/* Context Badge */}
-                    <span className="relative z-10 text-xs font-bold text-[#10375C] tracking-tight">
-                      Classroom Learning Environment
-                    </span>
-                    <span className="relative z-10 text-[11px] text-[#536471] mt-1 max-w-xs leading-snug">
-                      Reserved for verified classroom photography of Dar-ul-Taqwa, Sakhakot
-                    </span>
+                    <div
+                      className="absolute inset-0 bg-gradient-to-t from-[#10375C]/85 via-transparent to-transparent pointer-events-none"
+                      aria-hidden="true"
+                    />
 
                     {/* Corner Tag */}
                     <div className="absolute top-3 end-3 bg-white/95 backdrop-blur-xs text-[#10375C] text-[10px] font-semibold px-2.5 py-0.5 rounded-full border border-[#E8E5DD] shadow-2xs font-mono">
                       ACADEMICS
+                    </div>
+
+                    {/* Caption */}
+                    <div className="absolute bottom-3 inset-x-3 text-white">
+                      <span className="text-xs font-bold block leading-tight">
+                        Guided Learning & Mentorship
+                      </span>
+                      <span className="text-[11px] text-slate-200 block">
+                        Dedicated educators supporting resident students • Sakhakot
+                      </span>
                     </div>
                   </div>
                 </div>
@@ -156,16 +169,27 @@ export default function School() {
               return (
                 <div
                   key={item.title}
-                  className="bg-[#F8F7F3] rounded-2xl p-6 sm:p-7 border border-[#E8E5DD] hover:border-[#0750A0]/40 transition-colors flex flex-col justify-between space-y-4 shadow-2xs"
+                  className="bg-[#F8F7F3] rounded-2xl border border-[#E8E5DD] hover:border-[#0750A0]/40 transition-colors flex flex-col overflow-hidden shadow-2xs"
                 >
-                  <div className="space-y-3">
-                    <div className="w-12 h-12 rounded-xl bg-white text-[#0750A0] flex items-center justify-center border border-[#E8E5DD] shadow-2xs">
-                      <IconComp className="w-6 h-6" />
-                    </div>
+                  <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#0A243D] border-b border-[#E8E5DD]">
+                    <img
+                      src={item.image}
+                      alt={item.alt}
+                      className="w-full h-full object-cover"
+                      loading="lazy"
+                    />
+                  </div>
 
-                    <h3 className="text-xl font-bold tracking-tight text-[#10375C]">
-                      {item.title}
-                    </h3>
+                  <div className="p-6 sm:p-7 space-y-3 flex-1">
+                    <div className="flex items-center gap-3">
+                      <div className="w-10 h-10 rounded-xl bg-white text-[#0750A0] flex items-center justify-center border border-[#E8E5DD] shadow-2xs shrink-0">
+                        <IconComp className="w-5 h-5" />
+                      </div>
+
+                      <h3 className="text-xl font-bold tracking-tight text-[#10375C]">
+                        {item.title}
+                      </h3>
+                    </div>
 
                     <p className="text-sm text-[#536471] leading-relaxed">
                       {item.description}
@@ -183,7 +207,7 @@ export default function School() {
          ========================================================================= */}
       <section className="py-12 sm:py-16 lg:py-20 bg-[#F8F7F3]">
         <Container size="xl">
-          <div className="bg-[#10375C] text-white rounded-3xl p-8 sm:p-12 lg:p-14 border border-[#10375C] shadow-xl text-center max-w-4xl mx-auto space-y-6">
+          <div className="bg-[#10375C] text-white rounded-2xl sm:rounded-3xl p-6 sm:p-10 lg:p-14 border border-[#10375C] shadow-xl text-center max-w-4xl mx-auto space-y-5 sm:space-y-6">
             <div className="space-y-3 max-w-2xl mx-auto">
               <span className="text-xs font-semibold text-[#FBCD08] uppercase tracking-wider font-mono">
                 INSTITUTIONAL COMMITMENT

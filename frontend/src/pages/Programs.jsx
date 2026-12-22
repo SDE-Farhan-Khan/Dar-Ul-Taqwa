@@ -59,7 +59,7 @@ export default function Programs() {
          ========================================================================= */}
       <section className="py-14 sm:py-20 bg-[#F8F7F3]">
         <Container size="xl">
-          <div className="bg-[#10375C] text-white rounded-3xl p-8 sm:p-12 lg:p-14 border border-[#10375C] shadow-xl text-center max-w-4xl mx-auto space-y-6">
+          <div className="bg-[#10375C] text-white rounded-2xl sm:rounded-3xl p-6 sm:p-10 lg:p-14 border border-[#10375C] shadow-xl text-center max-w-4xl mx-auto space-y-5 sm:space-y-6">
             <div className="w-14 h-14 rounded-2xl bg-[#FBCD08] text-[#10375C] flex items-center justify-center mx-auto shadow-sm">
               <HeartHandshake className="w-7 h-7" />
             </div>

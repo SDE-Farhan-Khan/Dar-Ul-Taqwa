@@ -9,7 +9,6 @@ import {
   HeartPulse,
   Trophy,
   ArrowRight,
-  BookOpen,
   HeartHandshake,
 } from 'lucide-react'
 
@@ -172,26 +171,36 @@ export default function Home() {
               </div>
             </div>
 
-            {/* Right Column: Reserved Image Slot for Original Classroom Photography */}
+            {/* Right Column: Authentic Dar-ul-Taqwa Learning Environment Photography */}
             <div className="lg:col-span-5">
               <div className="relative mx-auto max-w-md lg:max-w-none">
                 <div className="rounded-2xl bg-white p-3 sm:p-3.5 border border-[#E8E5DD] shadow-md">
-                  <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-[#EEF4FB] border border-[#E8E5DD] flex flex-col items-center justify-center text-center p-6">
-                    <div className="absolute inset-0 opacity-40 bg-[radial-gradient(#0750A0_1px,transparent_1px)] [background-size:16px_16px]" />
+                  <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-[#0A243D] border border-[#E8E5DD]">
+                    <img
+                      src="/images/computer-lab-students.jpg"
+                      alt="Resident students learning with an instructor in the Dar-ul-Taqwa Computer Lab"
+                      className="w-full h-full object-cover"
+                      loading="lazy"
+                    />
 
-                    <div className="relative z-10 w-16 h-16 rounded-2xl bg-white text-[#0750A0] flex items-center justify-center shadow-xs border border-[#E8E5DD] mb-3">
-                      <BookOpen className="w-8 h-8" />
-                    </div>
-
-                    <span className="relative z-10 text-xs font-bold text-[#10375C] tracking-tight">
-                      Classroom Learning Environment
-                    </span>
-                    <span className="relative z-10 text-[11px] text-[#536471] mt-1 max-w-xs leading-snug">
-                      Reserved for verified classroom photography • Sakhakot Campus
-                    </span>
+                    <div
+                      className="absolute inset-0 bg-gradient-to-t from-[#10375C]/85 via-transparent to-transparent pointer-events-none"
+                      aria-hidden="true"
+                    />
 
                     <div className="absolute top-3 end-3 bg-white/95 backdrop-blur-xs text-[#10375C] text-[10px] font-semibold px-2.5 py-0.5 rounded-full border border-[#E8E5DD] shadow-2xs font-mono">
                       ACADEMICS
+                    </div>
+
+                    <div className="absolute bottom-3 inset-x-3 flex items-center justify-between gap-2 text-white">
+                      <div>
+                        <span className="text-xs font-bold block leading-tight">
+                          Modern & Islamic Learning
+                        </span>
+                        <span className="text-[11px] text-slate-200 block">
+                          Dar-ul-Taqwa Computer Lab • Sakhakot Campus
+                        </span>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -206,7 +215,7 @@ export default function Home() {
          ========================================================================= */}
       <section className="py-12 sm:py-16 lg:py-20 bg-white">
         <Container size="xl">
-          <div className="bg-[#10375C] text-white rounded-3xl p-8 sm:p-12 lg:p-14 border border-[#10375C] shadow-xl text-center max-w-4xl mx-auto space-y-6">
+          <div className="bg-[#10375C] text-white rounded-2xl sm:rounded-3xl p-6 sm:p-10 lg:p-14 border border-[#10375C] shadow-xl text-center max-w-4xl mx-auto space-y-5 sm:space-y-6">
             <div className="w-14 h-14 rounded-2xl bg-[#FBCD08] text-[#10375C] flex items-center justify-center mx-auto shadow-sm">
               <HeartHandshake className="w-7 h-7" />
             </div>
