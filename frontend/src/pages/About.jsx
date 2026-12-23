@@ -151,7 +151,7 @@ export default function About() {
             {/* Right Column: Authentic Institutional Campus Photograph */}
             <div className="lg:col-span-5">
               <div className="relative mx-auto max-w-md lg:max-w-none">
-                <div className="rounded-2xl bg-white p-2.5 sm:p-3.5 border border-[#E8E5DD] shadow-md space-y-2.5 sm:space-y-3">
+                <div className="rounded-2xl bg-white p-2.5 sm:p-3.5 border border-[#E8E5DD] shadow-md">
                   <div className="relative aspect-[4/3] sm:aspect-[5/4] w-full overflow-hidden rounded-xl bg-[#0A243D] border border-[#E8E5DD]">
                     <img
                       src="/images/campus-building.jpg"
@@ -176,21 +176,6 @@ export default function About() {
                       <span className="w-1.5 h-1.5 rounded-full bg-[#FBCD08]" />
                       <span>Care & Education</span>
                     </div>
-                  </div>
-
-                  {/* Clean Caption Strip below image (always unobstructed on 320px+ screens) */}
-                  <div className="bg-[#F8F7F3] rounded-xl p-3 border border-[#E8E5DD] space-y-1">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="text-xs font-bold text-[#10375C] leading-snug">
-                        Jamia Masjid & Yateem Khana Dar-ul-Taqwa
-                      </span>
-                      <span className="text-[10px] uppercase font-mono font-bold text-[#0750A0] bg-[#EEF4FB] px-2 py-0.5 rounded border border-[#0750A0]/20 shrink-0">
-                        Est. 2024
-                      </span>
-                    </div>
-                    <p className="text-[11px] text-[#536471] leading-relaxed">
-                      Our Sakhakot campus housing residential quarters, physical classrooms, computer lab, and Jamia Masjid for 60 resident boys.
-                    </p>
                   </div>
                 </div>
               </div>

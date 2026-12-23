@@ -12,7 +12,6 @@ import {
   X,
   Eye,
   ShieldCheck,
-  CheckCircle2,
 } from 'lucide-react'
 
 /**
@@ -289,10 +288,7 @@ export default function Gallery() {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-3">
-              <div className="space-y-1 min-w-0">
-                <span className="text-[11px] sm:text-xs font-semibold text-[#0750A0] uppercase tracking-wider font-mono block">
-                  {activeModalItem.categoryLabel} • {activeModalItem.type.toUpperCase()}
-                </span>
+              <div className="min-w-0">
                 <h3 className="text-lg sm:text-2xl font-bold tracking-tight text-[#10375C] leading-snug">
                   {activeModalItem.title}
                 </h3>
@@ -350,16 +346,6 @@ export default function Gallery() {
             <p className="text-sm text-[#536471] leading-relaxed">
               {activeModalItem.description}
             </p>
-
-            <div className="p-3.5 rounded-xl bg-[#F8F7F3] border border-[#E8E5DD] space-y-1 text-xs text-[#536471]">
-              <div className="flex items-center gap-1.5 font-semibold text-[#10375C]">
-                <CheckCircle2 className="w-4 h-4 text-[#0750A0]" />
-                <span>Verified Institutional Media • Sakhakot Campus</span>
-              </div>
-              <p className="text-[11px] leading-relaxed text-[#798A99]">
-                All photographs and videos are published under institutional supervision in accordance with Dar-ul-Taqwa child safeguarding guidelines.
-              </p>
-            </div>
 
             <div className="pt-1 flex justify-end">
               <Button

@@ -119,24 +119,9 @@ export default function School() {
                       loading="eager"
                     />
 
-                    <div
-                      className="absolute inset-0 bg-gradient-to-t from-[#10375C]/85 via-transparent to-transparent pointer-events-none"
-                      aria-hidden="true"
-                    />
-
                     {/* Corner Tag */}
                     <div className="absolute top-3 end-3 bg-white/95 backdrop-blur-xs text-[#10375C] text-[10px] font-semibold px-2.5 py-0.5 rounded-full border border-[#E8E5DD] shadow-2xs font-mono">
                       ACADEMICS
-                    </div>
-
-                    {/* Caption */}
-                    <div className="absolute bottom-3 inset-x-3 text-white">
-                      <span className="text-xs font-bold block leading-tight">
-                        Guided Learning & Mentorship
-                      </span>
-                      <span className="text-[11px] text-slate-200 block">
-                        Dedicated educators supporting resident students • Sakhakot
-                      </span>
                     </div>
                   </div>
                 </div>
