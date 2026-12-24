@@ -801,3 +801,44 @@ Refined the existing photographic background slideshow and hero presentation to 
 
 
 
+
+
+---
+
+## [Task 16] — Complete English and Urdu Multilingual Website Implementation
+
+**Date:** 2026-12-24  
+**Status:** Completed & Verified (Awaiting User Review & Approval — Not Committed)  
+**Author:** Senior React Developer, Internationalization Architect & Urdu Localization Specialist
+
+---
+
+### 1. Summary of Work & Changes Made
+
+#### Internationalization Architecture (`i18next` + `react-i18next`)
+- Installed `i18next` and `react-i18next` in `frontend/package.json`.
+- Created `frontend/src/i18n/index.js` reusing the existing locale files (`frontend/src/locales/en.json` and `frontend/src/locales/ur.json`) as the single source of truth.
+- Configured English (`en`) as default language with `fallbackLng: 'en'`, `localStorage` persistence (`dar-ul-taqwa-lang`), duplicate-init guard, and automatic document synchronization (`<html lang>`, `<html dir>`, `<title>`, `<meta name="description">`).
+- Implemented on-demand Google Font injection for `Noto Nastaliq Urdu` and `Noto Sans Arabic` so Urdu fonts load only when Urdu is active.
+
+#### Language Switcher & RTL/LTR Support
+- Created `frontend/src/components/common/LanguageSwitcher.jsx` displaying `English | اردو` with high-contrast active state, keyboard focusability, and screen-reader labels.
+- Integrated into `frontend/src/components/layout/Navbar.jsx` on desktop, tablet, and mobile (including a compact 1-tap `اردو`/`EN` button on `< 520px` screens plus the full switcher inside the mobile drawer).
+- Updated `frontend/src/index.css` and `frontend/src/components/programs/ProgramCards.css` with logical CSS properties (`inset-inline-start`, `inset-inline-end`), `.rtl-flip` directional icon mirroring, `.ltr-preserve` phone/counter isolation, `letter-spacing: 0 !important` for cursive Urdu integrity, and Nastaliq + Naskh UI typography pairing.
+
+#### Complete Public Website Translation (534 Matched Keys)
+Translated all visible UI text, navigation, buttons, modals, captions, `alt` attributes, empty states, and accessibility labels across:
+- **Shared Components:** `App.jsx` (Portal notice modal), `Navbar.jsx`, `Footer.jsx`, `HomeHero.jsx`, `ProgramCards.jsx`.
+- **All 7 Public Pages:** `Home.jsx`, `About.jsx`, `Programs.jsx`, `School.jsx`, `SupportUs.jsx`, `Gallery.jsx`, `Contact.jsx`.
+- Preserved all original media, routes, existing uncommitted changes in `HomeHero.jsx` and `Gallery.jsx`, and Vercel SPA configuration.
+
+#### Documentation
+- Created `docs/LOCALIZATION.md` documenting architecture, resource namespaces, update workflows, RTL styling rules, Urdu font configuration, human-review notes, and test coverage.
+
+---
+
+### 2. Verification & Results
+- **Key Parity & Reference Audit:** 534/534 matching EN/UR entries, 0 missing keys, 0 empty strings, 0 interpolation mismatches, 0 unresolved `t()` references.
+- **Linter (`npm run lint` / `oxlint`):** 0 errors, 0 warnings across 21 files.
+- **Production Build (`npm run build` / `vite build`):** Built cleanly with zero warnings.
+- **Git Discipline:** Preserved all prior uncommitted edits; no automatic commit or push performed.

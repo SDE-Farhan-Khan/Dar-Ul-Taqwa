@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import { useTranslation } from 'react-i18next'
 import Container from '../components/common/Container'
 import Button from '../components/common/Button'
 import {
@@ -14,19 +15,20 @@ import {
   ShieldCheck,
 } from 'lucide-react'
 
+const INITIAL_VISIBLE_COUNT = 9
+const LOAD_MORE_STEP = 9
+
 /**
  * Public Gallery Page for Yateem Khana Dar-ul-Taqwa & The Orphans School System, Sakhakot.
- *
- * Architecture:
- * - Data-driven model from `galleryData.js`
- * - Category filter tabs across 6 institutional categories + dedicated Video Features filter
- * - Full authentic photo gallery & playable HTML5 video lightbox modal
- * - Accessible detail modal dialog (with Escape key support)
- * - Strict adherence to child privacy & institutional safeguarding guidelines
+ * Fully localized in English (LTR) and Urdu (RTL), preserving all original media & lightbox features.
  */
 export default function Gallery() {
+  const { t } = useTranslation()
   const [selectedCategory, setSelectedCategory] = useState('all')
+  const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE_COUNT)
   const [activeModalItem, setActiveModalItem] = useState(null)
+
+  const badges = t('gallery.badges', { returnObjects: true })
 
   // Filter items: only publicly approved items matching selected category
   const filteredItems = GALLERY_ITEMS.filter((item) => {
@@ -35,6 +37,14 @@ export default function Gallery() {
     if (selectedCategory === 'videos') return item.type === 'video'
     return item.category === selectedCategory
   })
+
+  const visibleItems = filteredItems.slice(0, visibleCount)
+  const hasMoreItems = visibleCount < filteredItems.length
+
+  const handleCategoryChange = (catId) => {
+    setSelectedCategory(catId)
+    setVisibleCount(INITIAL_VISIBLE_COUNT)
+  }
 
   // Keyboard accessibility & body scroll lock for lightbox modal
   useEffect(() => {
@@ -53,6 +63,25 @@ export default function Gallery() {
     }
   }, [activeModalItem])
 
+  const getLocalizedItem = (item) => ({
+    ...item,
+    title: t(`gallery.items.${item.id}.title`, { defaultValue: item.title }),
+    description: t(`gallery.items.${item.id}.description`, {
+      defaultValue: item.description,
+    }),
+    alt: t(`gallery.items.${item.id}.alt`, { defaultValue: item.alt }),
+    placeholderLabel: t(`gallery.items.${item.id}.placeholderLabel`, {
+      defaultValue: item.placeholderLabel,
+    }),
+    categoryLabel: t(`gallery.categories.${item.category}`, {
+      defaultValue: item.categoryLabel,
+    }),
+  })
+
+  const activeLocalizedModal = activeModalItem
+    ? getLocalizedItem(activeModalItem)
+    : null
+
   return (
     <div className="bg-[#F8F7F3] text-[#243447]">
       {/* =========================================================================
@@ -64,30 +93,30 @@ export default function Gallery() {
             {/* Eyebrow */}
             <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white border border-[#E8E5DD] shadow-2xs text-xs font-semibold text-[#0750A0] tracking-wider uppercase font-mono">
               <span className="w-2 h-2 rounded-full bg-[#0750A0]" />
-              <span>OUR GALLERY</span>
+              <span>{t('gallery.eyebrow')}</span>
             </div>
 
             {/* Main Heading */}
             <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-[#10375C] leading-[1.15]">
-              Moments of Hope
+              {t('gallery.heading')}
             </h1>
 
             {/* Purpose Narrative */}
             <p className="text-base sm:text-lg text-[#536471] leading-relaxed max-w-2xl mx-auto">
-              Explore authentic photographs and video highlights from our classrooms, Jamia Masjid, dining hall, sports field, and campus life in Sakhakot.
+              {t('gallery.description')}
             </p>
 
             {/* Factual Sub-Bar */}
             <div className="pt-2 flex flex-wrap items-center justify-center gap-2 sm:gap-3 text-xs font-medium text-[#536471]">
-              <span className="px-3 py-1 rounded-lg bg-white border border-[#E8E5DD]">
-                6 Institutional Categories
-              </span>
-              <span className="px-3 py-1 rounded-lg bg-white border border-[#E8E5DD]">
-                Photographs & Video Features
-              </span>
-              <span className="px-3 py-1 rounded-lg bg-white border border-[#E8E5DD]">
-                Sakhakot Campus Archive
-              </span>
+              {Array.isArray(badges) &&
+                badges.map((badge) => (
+                  <span
+                    key={badge}
+                    className="px-3 py-1 rounded-lg bg-white border border-[#E8E5DD]"
+                  >
+                    {badge}
+                  </span>
+                ))}
             </div>
           </div>
         </Container>
@@ -101,11 +130,14 @@ export default function Gallery() {
           <div className="-mx-4 px-4 sm:mx-0 sm:px-0 flex items-center justify-start lg:justify-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar">
             {GALLERY_CATEGORIES.map((cat) => {
               const isSelected = selectedCategory === cat.id
+              const label = t(`gallery.categories.${cat.id}`, {
+                defaultValue: cat.label,
+              })
               return (
                 <button
                   key={cat.id}
                   type="button"
-                  onClick={() => setSelectedCategory(cat.id)}
+                  onClick={() => handleCategoryChange(cat.id)}
                   aria-pressed={isSelected}
                   className={`px-3.5 py-2 min-h-[38px] rounded-full text-xs sm:text-sm font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer border ${
                     isSelected
@@ -113,7 +145,7 @@ export default function Gallery() {
                       : 'bg-[#F8F7F3] text-[#536471] border-[#E8E5DD] hover:bg-[#EEF4FB] hover:text-[#0750A0]'
                   }`}
                 >
-                  {cat.label}
+                  {label}
                 </button>
               )
             })}
@@ -126,122 +158,169 @@ export default function Gallery() {
          ========================================================================= */}
       <section className="py-12 sm:py-16 lg:py-20">
         <Container size="xl">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 items-stretch">
-            {filteredItems.map((item) => {
-              const isVideo = item.type === 'video'
-              const previewSrc = isVideo ? item.thumbnail : item.src
+          {visibleItems.length === 0 ? (
+            <div className="bg-white rounded-2xl border border-[#E8E5DD] p-10 text-center max-w-lg mx-auto space-y-2">
+              <p className="text-sm sm:text-base font-medium text-[#536471]">
+                {t('gallery.emptyMessage')}
+              </p>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 items-stretch">
+              {visibleItems.map((rawItem) => {
+                const item = getLocalizedItem(rawItem)
+                const isVideo = item.type === 'video'
+                const previewSrc = isVideo ? item.thumbnail : item.src
 
-              return (
-                <div
-                  key={item.id}
-                  className="bg-white rounded-2xl border border-[#E8E5DD] shadow-xs hover:border-[#0750A0]/40 hover:shadow-md transition-all flex flex-col justify-between overflow-hidden group"
-                >
-                  {/* Card Media Container */}
-                  <div>
-                    {item.src && previewSrc ? (
-                      <button
-                        type="button"
-                        onClick={() => setActiveModalItem(item)}
-                        className="relative aspect-[16/10] w-full overflow-hidden bg-[#0A243D] block cursor-pointer text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0750A0]"
-                        aria-label={isVideo ? `Watch video: ${item.title}` : `View photo: ${item.title}`}
-                      >
-                        <img
-                          src={previewSrc}
-                          alt={item.alt}
-                          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                          loading="lazy"
-                        />
+                return (
+                  <div
+                    key={item.id}
+                    className="bg-white rounded-2xl border border-[#E8E5DD] shadow-xs hover:border-[#0750A0]/40 hover:shadow-md transition-all flex flex-col justify-between overflow-hidden group"
+                  >
+                    {/* Card Media Container */}
+                    <div>
+                      {item.src && previewSrc ? (
+                        <button
+                          type="button"
+                          onClick={() => setActiveModalItem(rawItem)}
+                          className="relative aspect-[16/10] w-full overflow-hidden bg-[#0A243D] block cursor-pointer text-start focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0750A0]"
+                          aria-label={
+                            isVideo
+                              ? t('gallery.watchVideoAria', { title: item.title })
+                              : t('gallery.viewPhotoAria', { title: item.title })
+                          }
+                        >
+                          <img
+                            src={previewSrc}
+                            alt={item.alt}
+                            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                            loading="lazy"
+                          />
 
-                        {isVideo && (
-                          <>
-                            <div
-                              className="absolute inset-0 bg-[#10375C]/35 group-hover:bg-[#10375C]/25 transition-colors"
-                              aria-hidden="true"
-                            />
-                            <div className="absolute inset-0 flex items-center justify-center">
-                              <span className="w-14 h-14 rounded-full bg-[#FBCD08] text-[#10375C] flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform">
-                                <Play className="w-6 h-6 fill-current ml-0.5" />
-                              </span>
-                            </div>
-                          </>
-                        )}
+                          {isVideo && (
+                            <>
+                              <div
+                                className="absolute inset-0 bg-[#10375C]/35 group-hover:bg-[#10375C]/25 transition-colors"
+                                aria-hidden="true"
+                              />
+                              <div className="absolute inset-0 flex items-center justify-center">
+                                <span className="w-14 h-14 rounded-full bg-[#FBCD08] text-[#10375C] flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform">
+                                  <Play className="w-6 h-6 fill-current" />
+                                </span>
+                              </div>
+                            </>
+                          )}
 
-                        {/* Media Type Badge */}
-                        <div className="absolute top-3 end-3 bg-white/95 backdrop-blur-xs text-[#0750A0] text-[10px] font-bold px-2.5 py-0.5 rounded-full border border-[#E8E5DD] shadow-2xs font-mono uppercase inline-flex items-center gap-1">
+                          {/* Media Type Badge */}
+                          <div className="absolute top-3 end-3 bg-white/95 backdrop-blur-xs text-[#0750A0] text-[10px] font-bold px-2.5 py-0.5 rounded-full border border-[#E8E5DD] shadow-2xs font-mono uppercase inline-flex items-center gap-1">
+                            {isVideo ? (
+                              <>
+                                <Video className="w-3 h-3" />
+                                <span>{t('gallery.badgeVideo')}</span>
+                              </>
+                            ) : (
+                              <>
+                                <Camera className="w-3 h-3" />
+                                <span>{t('gallery.badgePhoto')}</span>
+                              </>
+                            )}
+                          </div>
+                        </button>
+                      ) : (
+                        /* Fallback Visual Placeholder Slot */
+                        <div className="relative aspect-[16/10] w-full bg-[#EEF4FB] border-b border-[#E8E5DD] flex flex-col items-center justify-center p-6 text-center overflow-hidden">
+                          <div className="absolute inset-0 opacity-40 bg-[radial-gradient(#0750A0_1px,transparent_1px)] [background-size:16px_16px]" />
+                          <div className="relative z-10 w-14 h-14 rounded-2xl bg-white text-[#0750A0] flex items-center justify-center shadow-xs border border-[#E8E5DD] mb-2.5">
+                            {isVideo ? (
+                              <Video className="w-6 h-6" />
+                            ) : (
+                              <Camera className="w-6 h-6" />
+                            )}
+                          </div>
+                          <span className="relative z-10 text-xs font-bold text-[#10375C] tracking-tight">
+                            {item.placeholderLabel}
+                          </span>
+                        </div>
+                      )}
+
+                      {/* Card Content Area */}
+                      <div className="p-5 sm:p-6 space-y-2">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-[11px] font-semibold text-[#0750A0] uppercase tracking-wider font-mono bg-[#EEF4FB] px-2.5 py-0.5 rounded-md">
+                            {item.categoryLabel}
+                          </span>
+                        </div>
+
+                        <h2 className="text-lg font-bold tracking-tight text-[#10375C] leading-snug">
+                          {item.title}
+                        </h2>
+
+                        <p className="text-xs sm:text-sm text-[#536471] leading-relaxed">
+                          {item.description}
+                        </p>
+                      </div>
+                    </div>
+
+                    {/* Card Action Footer */}
+                    <div className="px-5 pb-5 sm:px-6 sm:pb-6 pt-0">
+                      <div className="pt-3 border-t border-[#E8E5DD] flex items-center justify-between gap-2">
+                        <button
+                          type="button"
+                          onClick={() => setActiveModalItem(rawItem)}
+                          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0750A0] hover:text-[#10375C] transition-colors cursor-pointer"
+                        >
                           {isVideo ? (
                             <>
-                              <Video className="w-3 h-3" />
-                              <span>VIDEO</span>
+                              <Play className="w-3.5 h-3.5 fill-current" />
+                              <span>{t('gallery.watchVideo')}</span>
                             </>
                           ) : (
                             <>
-                              <Camera className="w-3 h-3" />
-                              <span>PHOTO</span>
+                              <Eye className="w-3.5 h-3.5" />
+                              <span>{t('gallery.viewPhoto')}</span>
                             </>
                           )}
-                        </div>
-                      </button>
-                    ) : (
-                      /* Fallback Visual Placeholder Slot */
-                      <div className="relative aspect-[16/10] w-full bg-[#EEF4FB] border-b border-[#E8E5DD] flex flex-col items-center justify-center p-6 text-center overflow-hidden">
-                        <div className="absolute inset-0 opacity-40 bg-[radial-gradient(#0750A0_1px,transparent_1px)] [background-size:16px_16px]" />
-                        <div className="relative z-10 w-14 h-14 rounded-2xl bg-white text-[#0750A0] flex items-center justify-center shadow-xs border border-[#E8E5DD] mb-2.5">
-                          {isVideo ? <Video className="w-6 h-6" /> : <Camera className="w-6 h-6" />}
-                        </div>
-                        <span className="relative z-10 text-xs font-bold text-[#10375C] tracking-tight">
-                          {item.placeholderLabel}
+                        </button>
+
+                        <span className="text-[11px] font-mono text-[#798A99]">
+                          {t('gallery.cardFooter')}
                         </span>
                       </div>
-                    )}
-
-                    {/* Card Content Area */}
-                    <div className="p-5 sm:p-6 space-y-2">
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="text-[11px] font-semibold text-[#0750A0] uppercase tracking-wider font-mono bg-[#EEF4FB] px-2.5 py-0.5 rounded-md">
-                          {item.categoryLabel}
-                        </span>
-                      </div>
-
-                      <h2 className="text-lg font-bold tracking-tight text-[#10375C] leading-snug">
-                        {item.title}
-                      </h2>
-
-                      <p className="text-xs sm:text-sm text-[#536471] leading-relaxed">
-                        {item.description}
-                      </p>
                     </div>
                   </div>
+                )
+              })}
+            </div>
+          )}
 
-                  {/* Card Action Footer */}
-                  <div className="px-5 pb-5 sm:px-6 sm:pb-6 pt-0">
-                    <div className="pt-3 border-t border-[#E8E5DD] flex items-center justify-between">
-                      <button
-                        type="button"
-                        onClick={() => setActiveModalItem(item)}
-                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0750A0] hover:text-[#10375C] transition-colors cursor-pointer"
-                      >
-                        {isVideo ? (
-                          <>
-                            <Play className="w-3.5 h-3.5 fill-current" />
-                            <span>Watch Video</span>
-                          </>
-                        ) : (
-                          <>
-                            <Eye className="w-3.5 h-3.5" />
-                            <span>View Photo</span>
-                          </>
-                        )}
-                      </button>
+          {/* Pagination: Show More Button & Item Counter */}
+          {filteredItems.length > INITIAL_VISIBLE_COUNT && (
+            <div className="mt-10 sm:mt-12 flex flex-col items-center justify-center gap-3 text-center">
+              {hasMoreItems ? (
+                <button
+                  type="button"
+                  onClick={() => setVisibleCount((prev) => prev + LOAD_MORE_STEP)}
+                  className="inline-flex items-center justify-center px-6 py-2.5 min-h-[44px] rounded-xl text-sm font-semibold text-white bg-[#0750A0] hover:bg-[#064284] active:bg-[#10375C] shadow-sm hover:shadow transition-all cursor-pointer"
+                >
+                  {t('gallery.showMore')}
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setVisibleCount(INITIAL_VISIBLE_COUNT)}
+                  className="inline-flex items-center justify-center px-6 py-2.5 min-h-[44px] rounded-xl text-sm font-semibold text-[#0750A0] bg-white hover:bg-[#EEF4FB] border border-[#E8E5DD] shadow-2xs transition-all cursor-pointer"
+                >
+                  {t('gallery.showLess')}
+                </button>
+              )}
 
-                      <span className="text-[11px] font-mono text-[#798A99]">
-                        Dar-ul-Taqwa Sakhakot
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              )
-            })}
-          </div>
+              <p className="text-xs sm:text-sm text-[#536471]">
+                {t('gallery.showingCount', {
+                  shown: visibleItems.length,
+                  total: filteredItems.length,
+                })}
+              </p>
+            </div>
+          )}
         </Container>
       </section>
 
@@ -257,16 +336,16 @@ export default function Gallery() {
 
             <div className="space-y-1.5 text-center md:text-start flex-1">
               <h2 className="text-lg font-bold text-[#10375C] tracking-tight">
-                Child Protection & Privacy Safeguards
+                {t('gallery.safeguardingHeading')}
               </h2>
               <p className="text-xs sm:text-sm text-[#536471] leading-relaxed">
-                Yateem Khana Dar-ul-Taqwa adheres strictly to child safeguarding principles. All photography and videography of resident children are managed under supervised institutional consent. Personal names and private details are never published online.
+                {t('gallery.safeguardingBody')}
               </p>
             </div>
 
             <div className="shrink-0">
               <Button variant="forest" size="sm" href="/about">
-                Learn About Our Care
+                {t('gallery.safeguardingCta')}
               </Button>
             </div>
           </div>
@@ -276,7 +355,7 @@ export default function Gallery() {
       {/* =========================================================================
           ACCESSIBLE DETAIL & VIDEO PLAYER LIGHTBOX MODAL
          ========================================================================= */}
-      {activeModalItem && (
+      {activeLocalizedModal && (
         <div
           role="dialog"
           aria-modal="true"
@@ -290,7 +369,7 @@ export default function Gallery() {
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
                 <h3 className="text-lg sm:text-2xl font-bold tracking-tight text-[#10375C] leading-snug">
-                  {activeModalItem.title}
+                  {activeLocalizedModal.title}
                 </h3>
               </div>
 
@@ -298,31 +377,31 @@ export default function Gallery() {
                 type="button"
                 onClick={() => setActiveModalItem(null)}
                 className="w-10 h-10 shrink-0 inline-flex items-center justify-center rounded-xl text-[#536471] hover:text-[#10375C] hover:bg-[#F8F7F3] transition-colors cursor-pointer"
-                aria-label="Close dialog"
+                aria-label={t('gallery.closeDialog')}
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             {/* Real Photo / Video Player Area inside Modal */}
-            {activeModalItem.src ? (
+            {activeLocalizedModal.src ? (
               <div className="relative w-full rounded-xl overflow-hidden bg-[#0A243D] border border-[#E8E5DD]">
-                {activeModalItem.type === 'video' ? (
+                {activeLocalizedModal.type === 'video' ? (
                   <video
-                    key={activeModalItem.src}
-                    src={activeModalItem.src}
-                    poster={activeModalItem.thumbnail || undefined}
+                    key={activeLocalizedModal.src}
+                    src={activeLocalizedModal.src}
+                    poster={activeLocalizedModal.thumbnail || undefined}
                     controls
                     autoPlay
                     playsInline
                     className="w-full aspect-video max-h-[55dvh] object-contain bg-black"
                   >
-                    Your browser does not support video playback.
+                    {t('gallery.videoUnsupported')}
                   </video>
                 ) : (
                   <img
-                    src={activeModalItem.src}
-                    alt={activeModalItem.alt}
+                    src={activeLocalizedModal.src}
+                    alt={activeLocalizedModal.alt}
                     className="w-full max-h-[55dvh] sm:max-h-[62dvh] object-contain bg-[#0A243D]"
                   />
                 )}
@@ -331,20 +410,20 @@ export default function Gallery() {
               <div className="relative aspect-[16/10] w-full rounded-xl bg-[#EEF4FB] border border-[#E8E5DD] flex flex-col items-center justify-center text-center p-6 overflow-hidden">
                 <div className="absolute inset-0 opacity-40 bg-[radial-gradient(#0750A0_1px,transparent_1px)] [background-size:16px_16px]" />
                 <div className="relative z-10 w-12 h-12 rounded-xl bg-white text-[#0750A0] flex items-center justify-center shadow-xs border border-[#E8E5DD] mb-2">
-                  {activeModalItem.type === 'video' ? (
-                    <Play className="w-6 h-6 text-[#0750A0] ml-0.5" />
+                  {activeLocalizedModal.type === 'video' ? (
+                    <Play className="w-6 h-6 text-[#0750A0]" />
                   ) : (
                     <Camera className="w-6 h-6" />
                   )}
                 </div>
                 <span className="relative z-10 text-xs font-bold text-[#10375C]">
-                  {activeModalItem.placeholderLabel}
+                  {activeLocalizedModal.placeholderLabel}
                 </span>
               </div>
             )}
 
             <p className="text-sm text-[#536471] leading-relaxed">
-              {activeModalItem.description}
+              {activeLocalizedModal.description}
             </p>
 
             <div className="pt-1 flex justify-end">
@@ -353,7 +432,7 @@ export default function Gallery() {
                 size="sm"
                 onClick={() => setActiveModalItem(null)}
               >
-                Close Preview
+                {t('gallery.closePreview')}
               </Button>
             </div>
           </div>

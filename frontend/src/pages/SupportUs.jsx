@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import Container from '../components/common/Container'
 import Button from '../components/common/Button'
 import {
@@ -16,49 +17,24 @@ import {
   CheckCircle2,
 } from 'lucide-react'
 
+const SUPPORT_ICONS = [
+  GraduationCap,
+  Utensils,
+  Home,
+  Shirt,
+  HeartPulse,
+  HeartHandshake,
+]
+
 /**
  * Public Support Us / Donate Page for Yateem Khana Dar-ul-Taqwa & The Orphans School System, Sakhakot.
- *
- * Confirmed institutional details:
- * - Direct Helpline: 0318 9930095
- * - Location: Sakhakot, Khyber Pakhtunkhwa, Pakistan
- * - Currently caring for 60 resident boys
- * - No fake checkout or simulated payment gateways
- * - Prepared for future verified payment channel integration
+ * Fully localized in English (LTR) and Urdu (RTL).
  */
 export default function SupportUs() {
-  const supportCategories = [
-    {
-      title: 'Sponsor Education',
-      description: 'Help provide learning resources and educational opportunities.',
-      icon: GraduationCap,
-    },
-    {
-      title: 'Food & Nutrition',
-      description: 'Support nutritious daily meals for resident children.',
-      icon: Utensils,
-    },
-    {
-      title: 'Residential Care',
-      description: 'Contribute towards accommodation and essential living facilities.',
-      icon: Home,
-    },
-    {
-      title: 'Clothing & School Supplies',
-      description: 'Help provide uniforms, clothing, books, and learning materials.',
-      icon: Shirt,
-    },
-    {
-      title: 'Healthcare',
-      description: "Support medical care and children's well-being.",
-      icon: HeartPulse,
-    },
-    {
-      title: 'General Donations',
-      description: "Contribute towards the institution's overall educational and welfare needs.",
-      icon: HeartHandshake,
-    },
-  ]
+  const { t } = useTranslation()
+  const badges = t('supportUs.badges', { returnObjects: true })
+  const supportCategories = t('supportUs.categories', { returnObjects: true })
+  const visitHighlights = t('supportUs.visitHighlights', { returnObjects: true })
 
   return (
     <div className="bg-[#F8F7F3] text-[#243447]">
@@ -71,17 +47,17 @@ export default function SupportUs() {
             {/* Eyebrow */}
             <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white border border-[#E8E5DD] shadow-2xs text-xs font-semibold text-[#0750A0] tracking-wider uppercase font-mono">
               <span className="w-2 h-2 rounded-full bg-[#0750A0]" />
-              <span>MAKE A DIFFERENCE</span>
+              <span>{t('supportUs.eyebrow')}</span>
             </div>
 
             {/* Main Heading */}
             <h1 className="text-[28px] min-[375px]:text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-[#10375C] leading-[1.15]">
-              Your Support Changes Lives
+              {t('supportUs.heading')}
             </h1>
 
             {/* Purpose Narrative */}
             <p className="text-base sm:text-lg text-[#536471] leading-relaxed max-w-2xl mx-auto">
-              Your generosity helps Dar-ul-Taqwa provide education, residential care, nutritious meals, healthcare, and a brighter future for children.
+              {t('supportUs.description')}
             </p>
 
             {/* Action Buttons */}
@@ -93,7 +69,7 @@ export default function SupportUs() {
                 className="w-full sm:w-auto"
                 iconRight={<ArrowDown className="w-4 h-4" />}
               >
-                Ways to Support
+                {t('supportUs.ctaWays')}
               </Button>
 
               <Button
@@ -102,21 +78,21 @@ export default function SupportUs() {
                 href="#donation-info"
                 className="w-full sm:w-auto"
               >
-                Donation Information
+                {t('supportUs.ctaInfo')}
               </Button>
             </div>
 
             {/* Factual Sub-Bar */}
             <div className="pt-3 flex flex-wrap items-center justify-center gap-2 sm:gap-3 text-xs font-medium text-[#536471]">
-              <span className="px-3 py-1 rounded-lg bg-white border border-[#E8E5DD]">
-                Direct Coordination
-              </span>
-              <span className="px-3 py-1 rounded-lg bg-white border border-[#E8E5DD]">
-                100% Dedicated to Resident Boys
-              </span>
-              <span className="px-3 py-1 rounded-lg bg-white border border-[#E8E5DD]">
-                Sakhakot, KPK
-              </span>
+              {Array.isArray(badges) &&
+                badges.map((badge) => (
+                  <span
+                    key={badge}
+                    className="px-3 py-1 rounded-lg bg-white border border-[#E8E5DD]"
+                  >
+                    {badge}
+                  </span>
+                ))}
             </div>
           </div>
         </Container>
@@ -129,50 +105,51 @@ export default function SupportUs() {
         <Container size="xl">
           <div className="max-w-2xl mx-auto text-center mb-10 sm:mb-12 space-y-2.5">
             <span className="text-xs font-semibold text-[#0750A0] uppercase tracking-wider font-mono">
-              AREAS OF NEED
+              {t('supportUs.waysEyebrow')}
             </span>
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[#10375C]">
-              Ways to Support
+              {t('supportUs.waysHeading')}
             </h2>
             <p className="text-sm sm:text-base text-[#536471] leading-relaxed">
-              Every contribution directly sustains the daily lives, education, and health of the resident boys at Dar-ul-Taqwa.
+              {t('supportUs.waysSubheading')}
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 items-stretch">
-            {supportCategories.map((cat) => {
-              const IconComp = cat.icon
-              return (
-                <div
-                  key={cat.title}
-                  className="bg-white rounded-2xl p-6 sm:p-7 border border-[#E8E5DD] hover:border-[#0750A0]/40 transition-colors flex flex-col justify-between space-y-4 shadow-2xs"
-                >
-                  <div className="space-y-3">
-                    <div className="w-12 h-12 rounded-xl bg-[#EEF4FB] text-[#0750A0] flex items-center justify-center border border-[#E8E5DD]">
-                      <IconComp className="w-6 h-6" />
+            {Array.isArray(supportCategories) &&
+              supportCategories.map((cat, idx) => {
+                const IconComp = SUPPORT_ICONS[idx] || HeartHandshake
+                return (
+                  <div
+                    key={cat.title}
+                    className="bg-white rounded-2xl p-6 sm:p-7 border border-[#E8E5DD] hover:border-[#0750A0]/40 transition-colors flex flex-col justify-between space-y-4 shadow-2xs"
+                  >
+                    <div className="space-y-3">
+                      <div className="w-12 h-12 rounded-xl bg-[#EEF4FB] text-[#0750A0] flex items-center justify-center border border-[#E8E5DD]">
+                        <IconComp className="w-6 h-6" />
+                      </div>
+
+                      <h3 className="text-xl font-bold tracking-tight text-[#10375C]">
+                        {cat.title}
+                      </h3>
+
+                      <p className="text-sm text-[#536471] leading-relaxed">
+                        {cat.description}
+                      </p>
                     </div>
 
-                    <h3 className="text-xl font-bold tracking-tight text-[#10375C]">
-                      {cat.title}
-                    </h3>
-
-                    <p className="text-sm text-[#536471] leading-relaxed">
-                      {cat.description}
-                    </p>
+                    <div className="pt-2 border-t border-[#E8E5DD]/70">
+                      <a
+                        href="#donation-info"
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0750A0] hover:text-[#10375C] transition-colors"
+                      >
+                        <span>{t('supportUs.inquireLink')}</span>
+                        <ArrowRight className="w-3.5 h-3.5 rtl-flip" />
+                      </a>
+                    </div>
                   </div>
-
-                  <div className="pt-2 border-t border-[#E8E5DD]/70">
-                    <a
-                      href="#donation-info"
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0750A0] hover:text-[#10375C] transition-colors"
-                    >
-                      <span>Inquire About This Need</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </a>
-                  </div>
-                </div>
-              )
-            })}
+                )
+              })}
           </div>
         </Container>
       </section>
@@ -185,13 +162,13 @@ export default function SupportUs() {
           <div className="max-w-4xl mx-auto space-y-8">
             <div className="text-center space-y-2.5">
               <span className="text-xs font-semibold text-[#0750A0] uppercase tracking-wider font-mono">
-                TRANSPARENCY & COORDINATION
+                {t('supportUs.infoEyebrow')}
               </span>
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[#10375C]">
-                Donation Information
+                {t('supportUs.infoHeading')}
               </h2>
               <p className="text-sm sm:text-base text-[#536471] max-w-2xl mx-auto leading-relaxed">
-                To ensure complete accountability and clarity, all donations and support arrangements are coordinated directly through our verified administration helpline.
+                {t('supportUs.infoSubheading')}
               </p>
             </div>
 
@@ -205,30 +182,30 @@ export default function SupportUs() {
 
                   <div className="space-y-1">
                     <span className="text-xs font-semibold text-[#798A99] uppercase tracking-wider font-mono">
-                      OFFICIAL ADMINISTRATIVE HELPLINE
+                      {t('supportUs.helplineEyebrow')}
                     </span>
-                    <h3 className="text-2xl sm:text-3xl font-bold text-[#10375C] tracking-tight">
+                    <h3 className="text-2xl sm:text-3xl font-bold text-[#10375C] tracking-tight urdu-ui">
                       <a
-                        href="tel:03189930095"
-                        className="hover:text-[#0750A0] transition-colors"
+                        href="tel:+923189930095"
+                        className="hover:text-[#0750A0] transition-colors ltr-preserve inline-block"
                       >
-                        0318 9930095
+                        {t('common.phoneDisplay')}
                       </a>
                     </h3>
                   </div>
 
                   <p className="text-sm text-[#536471] leading-relaxed">
-                    Our administrative team is available to discuss specific child sponsorship, ration contributions, or general institutional support.
+                    {t('supportUs.helplineBody')}
                   </p>
                 </div>
 
                 <div className="pt-3 border-t border-[#E8E5DD]">
                   <a
-                    href="tel:03189930095"
-                    className="inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl text-sm font-semibold text-white bg-[#0750A0] hover:bg-[#064284] transition-colors shadow-xs"
+                    href="tel:+923189930095"
+                    className="inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 min-h-[44px] rounded-xl text-sm font-semibold text-white bg-[#0750A0] hover:bg-[#064284] transition-colors shadow-xs"
                   >
-                    <Phone className="w-4 h-4" />
-                    <span>Call 0318 9930095</span>
+                    <Phone className="w-4 h-4 shrink-0" />
+                    <span>{t('supportUs.helplineCta')}</span>
                   </a>
                 </div>
               </div>
@@ -242,23 +219,25 @@ export default function SupportUs() {
 
                   <div className="space-y-1">
                     <span className="text-xs font-semibold text-[#798A99] uppercase tracking-wider font-mono">
-                      CAMPUS LOCATION
+                      {t('supportUs.locationEyebrow')}
                     </span>
                     <h3 className="text-xl sm:text-2xl font-bold text-[#10375C]">
-                      Sakhakot, KPK, Pakistan
+                      {t('supportUs.locationHeading')}
                     </h3>
                   </div>
 
                   <p className="text-sm text-[#536471] leading-relaxed">
-                    Yateem Khana Dar-ul-Taqwa & The Orphans School System is located in Sakhakot, Malakand District, Khyber Pakhtunkhwa.
+                    {t('supportUs.locationBody')}
                   </p>
                 </div>
 
                 <div className="pt-3 border-t border-[#E8E5DD]">
                   <div className="p-3 rounded-xl bg-white border border-[#E8E5DD] text-xs text-[#536471] space-y-1">
-                    <span className="font-semibold text-[#10375C] block">Direct Banking Channels:</span>
+                    <span className="font-semibold text-[#10375C] block">
+                      {t('supportUs.bankingLabel')}
+                    </span>
                     <p className="text-[11px] leading-relaxed">
-                      Official bank account details and electronic payment arrangements will be listed here following institutional authorization.
+                      {t('supportUs.bankingText')}
                     </p>
                   </div>
                 </div>
@@ -278,30 +257,25 @@ export default function SupportUs() {
               <div className="md:col-span-8 space-y-3.5">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EEF4FB] text-xs font-semibold text-[#0750A0] uppercase tracking-wider font-mono">
                   <Building className="w-3.5 h-3.5" />
-                  <span>TRANSPARENT VISITS</span>
+                  <span>{t('supportUs.visitBadge')}</span>
                 </div>
 
                 <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#10375C]">
-                  Visit Our Institution
+                  {t('supportUs.visitHeading')}
                 </h2>
 
                 <p className="text-sm sm:text-base text-[#536471] leading-relaxed">
-                  We welcome visitors, community elders, and prospective donors to visit Dar-ul-Taqwa in Sakhakot. You are invited to learn about our academic curriculum, see our residential quarters, and meet our students and staff, subject to the institution's visiting arrangements.
+                  {t('supportUs.visitBody')}
                 </p>
 
                 <div className="pt-1 flex flex-wrap items-center gap-4 text-xs font-medium text-[#536471]">
-                  <span className="inline-flex items-center gap-1.5">
-                    <CheckCircle2 className="w-4 h-4 text-[#0750A0]" />
-                    Campus Tours Available
-                  </span>
-                  <span className="inline-flex items-center gap-1.5">
-                    <CheckCircle2 className="w-4 h-4 text-[#0750A0]" />
-                    Meet Our Educators
-                  </span>
-                  <span className="inline-flex items-center gap-1.5">
-                    <CheckCircle2 className="w-4 h-4 text-[#0750A0]" />
-                    Full Institutional Openness
-                  </span>
+                  {Array.isArray(visitHighlights) &&
+                    visitHighlights.map((item) => (
+                      <span key={item} className="inline-flex items-center gap-1.5">
+                        <CheckCircle2 className="w-4 h-4 text-[#0750A0] shrink-0" />
+                        <span>{item}</span>
+                      </span>
+                    ))}
                 </div>
               </div>
 
@@ -309,18 +283,18 @@ export default function SupportUs() {
                 <Clock className="w-8 h-8 text-[#0750A0]" />
                 <div className="space-y-0.5">
                   <span className="text-xs font-semibold uppercase tracking-wider text-[#798A99] font-mono">
-                    SCHEDULE A VISIT
+                    {t('supportUs.scheduleEyebrow')}
                   </span>
                   <p className="text-xs text-[#536471]">
-                    Please contact our administration prior to your visit.
+                    {t('supportUs.scheduleText')}
                   </p>
                 </div>
                 <a
-                  href="tel:03189930095"
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold text-white bg-[#0750A0] hover:bg-[#064284] transition-colors"
+                  href="tel:+923189930095"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[40px] rounded-xl text-xs font-semibold text-white bg-[#0750A0] hover:bg-[#064284] transition-colors"
                 >
-                  <Phone className="w-3.5 h-3.5" />
-                  <span>0318 9930095</span>
+                  <Phone className="w-3.5 h-3.5 shrink-0" />
+                  <span className="ltr-preserve">{t('common.phoneDisplay')}</span>
                 </a>
               </div>
             </div>
@@ -336,26 +310,26 @@ export default function SupportUs() {
           <div className="bg-[#10375C] text-white rounded-2xl sm:rounded-3xl p-6 sm:p-10 lg:p-14 border border-[#10375C] shadow-xl text-center max-w-4xl mx-auto space-y-5 sm:space-y-6">
             <div className="space-y-3 max-w-2xl mx-auto">
               <span className="text-xs font-semibold text-[#FBCD08] uppercase tracking-wider font-mono">
-                GIVE WITH CONFIDENCE
+                {t('supportUs.closingEyebrow')}
               </span>
 
               {/* Main Heading */}
               <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-white">
-                Be a Reason for Their Smile
+                {t('supportUs.closingHeading')}
               </h2>
 
-              {/* Supporting Urdu Phrase (generous line-height prevents Nastaliq glyph clipping on mobile) */}
+              {/* Supporting Urdu Phrase */}
               <p
                 dir="rtl"
                 lang="ur"
                 className="text-xl min-[380px]:text-2xl sm:text-3xl md:text-4xl font-semibold text-[#FBCD08] leading-[2.2] pt-2 pb-2 font-['Noto_Nastaliq_Urdu','Urdu_Typesetting','Arabic_Typesetting','Amiri',serif]"
               >
-                ان یتیم بچوں کی مسکراہٹ کا سبب بنیں
+                {t('supportUs.closingUrduPhrase')}
               </p>
 
               {/* Encouragement Narrative */}
               <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-                Every boy in our care depends on the kindness of community members to pursue education, receive nutritious meals, and live in a dignified home. Contact our administration today to arrange your support.
+                {t('supportUs.closingBody')}
               </p>
             </div>
 
@@ -363,11 +337,11 @@ export default function SupportUs() {
               <Button
                 variant="terracotta"
                 size="lg"
-                href="tel:03189930095"
+                href="tel:+923189930095"
                 className="w-full sm:w-auto justify-center"
                 iconLeft={<Phone className="w-4 h-4 text-[#10375C]" />}
               >
-                Call Helpline: 0318 9930095
+                {t('supportUs.closingCallCta')}
               </Button>
 
               <Button
@@ -375,14 +349,14 @@ export default function SupportUs() {
                 size="lg"
                 href="/programs"
                 className="w-full sm:w-auto justify-center !border-white/30 !text-white hover:!bg-white/10"
-                iconRight={<ArrowRight className="w-4 h-4" />}
+                iconRight={<ArrowRight className="w-4 h-4 rtl-flip" />}
               >
-                Explore Programs
+                {t('supportUs.closingProgramsCta')}
               </Button>
             </div>
 
             <p className="text-xs text-slate-400 pt-2">
-              Yateem Khana Dar-ul-Taqwa & The Orphans School System • Sakhakot, KPK, Pakistan
+              {t('supportUs.closingFooter')}
             </p>
           </div>
         </Container>
@@ -390,4 +364,3 @@ export default function SupportUs() {
     </div>
   )
 }
-

@@ -1,5 +1,6 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import Navbar from './components/layout/Navbar'
 import Footer from './components/layout/Footer'
 import Home from './pages/Home'
@@ -14,16 +15,21 @@ import Button from './components/common/Button'
 
 /**
  * Dar-ul-Taqwa Main Web Application.
- * Configured with React Router for public multi-page navigation (/ and /about).
- * Preserves the established design tokens:
- * - Primary Blue: #0750A0
- * - Deep Navy: #10375C
- * - Restrained Gold: #FBCD08
- * - Warm Ivory: #F8F7F3
- * - Primary Text: #243447
+ * Configured with React Router for bilingual (English / Urdu) public multi-page navigation.
  */
 export default function App() {
   const [portalNoticeOpen, setPortalNoticeOpen] = useState(false)
+  const { t } = useTranslation()
+
+  // Close portal modal cleanly on Escape key
+  useEffect(() => {
+    if (!portalNoticeOpen) return
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') setPortalNoticeOpen(false)
+    }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [portalNoticeOpen])
 
   return (
     <BrowserRouter>
@@ -63,7 +69,7 @@ export default function App() {
               onClick={(e) => e.stopPropagation()}
             >
               <div className="w-12 h-12 rounded-xl bg-[#EEF4FB] text-[#0750A0] flex items-center justify-center">
-                <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                   <path
                     strokeLinecap="round"
                     strokeLinejoin="round"
@@ -75,15 +81,15 @@ export default function App() {
 
               <div>
                 <h3 className="text-xl font-bold tracking-tight text-[#10375C]">
-                  Management Portal Notice
+                  {t('portalModal.title')}
                 </h3>
                 <p className="text-xs uppercase tracking-wider text-[#8F7200] font-semibold mt-1">
-                  Administrative System • Scheduled for Phase 3
+                  {t('portalModal.subtitle')}
                 </p>
               </div>
 
               <p className="text-sm text-[#536471] leading-relaxed">
-                The internal administrative portal (student records, attendance tracking, and welfare management) is currently under active development. Public visitors, guardians, and community supporters do not require login credentials.
+                {t('portalModal.description')}
               </p>
 
               <div className="pt-2 flex justify-end">
@@ -92,7 +98,7 @@ export default function App() {
                   size="sm"
                   onClick={() => setPortalNoticeOpen(false)}
                 >
-                  Close Notice
+                  {t('portalModal.closeButton')}
                 </Button>
               </div>
             </div>

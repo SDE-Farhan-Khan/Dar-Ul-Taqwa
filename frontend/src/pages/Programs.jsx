@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import Container from '../components/common/Container'
 import Button from '../components/common/Button'
 import ProgramCards from '../components/programs/ProgramCards'
@@ -5,15 +6,11 @@ import { ArrowRight, HeartHandshake } from 'lucide-react'
 
 /**
  * Public Programs Page for Yateem Khana Dar-ul-Taqwa & The Orphans School System, Sakhakot.
- *
- * Recreates the exact finished design from program-cards-v3.html:
- * - 3D cursor-following tilt
- * - Photo parallax & light spotlight
- * - Animated rotating badge turning gold on hover
- * - Accordion navy detail panel with staggered bullet points
- * - Accessible button triggers with full keyboard navigation & prefers-reduced-motion
+ * Fully localized in English (LTR) and Urdu (RTL).
  */
 export default function Programs() {
+  const { t } = useTranslation()
+
   return (
     <div className="bg-[#F8F7F3] text-[#243447]">
       {/* =========================================================================
@@ -25,31 +22,30 @@ export default function Programs() {
             {/* Eyebrow */}
             <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white border border-[#E8E5DD] shadow-2xs text-xs font-semibold text-[#0750A0] tracking-wider uppercase font-mono">
               <span className="w-2 h-2 rounded-full bg-[#0750A0]" />
-              <span>OUR PROGRAMS</span>
+              <span>{t('programs.eyebrow')}</span>
             </div>
 
             {/* Main Heading */}
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#10375C] leading-[1.15]">
-              Support That Creates Real Change
+              {t('programs.heading')}
             </h1>
 
             {/* Concise Introduction */}
             <p className="text-base sm:text-lg text-[#536471] leading-relaxed max-w-2xl mx-auto">
-              From a safe home and quality education to healthcare and personal
-              development, our programs help children build a brighter future.
+              {t('programs.subheading')}
             </p>
           </div>
         </Container>
       </section>
 
       {/* =========================================================================
-          INTERACTIVE 3D PROGRAM CARDS SECTION (program-cards-v3.html)
+          INTERACTIVE 3D PROGRAM CARDS SECTION
          ========================================================================= */}
       <section className="py-12 sm:py-16 lg:py-20 bg-white border-b border-[#E8E5DD]">
         <Container size="xl">
           <ProgramCards
-            heading="How we care for every child"
-            subheading="Six areas of support that give our boys a safe home, a good education, and room to grow. Select a card to see what it includes."
+            heading={t('programs.cardsHeading')}
+            subheading={t('programs.cardsSubheading')}
           />
         </Container>
       </section>
@@ -66,15 +62,13 @@ export default function Programs() {
 
             <div className="space-y-3 max-w-2xl mx-auto">
               <span className="text-xs font-semibold text-[#FBCD08] uppercase tracking-wider font-mono">
-                MAKE A DIFFERENCE
+                {t('programs.ctaEyebrow')}
               </span>
               <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-white">
-                Help Us Build a Better Future
+                {t('programs.ctaHeading')}
               </h2>
               <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-                Every child in our care depends on generous community support
-                for their education, nutritious meals, and safe home. Your
-                partnership creates lasting change.
+                {t('programs.ctaBody')}
               </p>
             </div>
 
@@ -93,12 +87,13 @@ export default function Programs() {
                     strokeWidth="2.2"
                     strokeLinecap="round"
                     strokeLinejoin="round"
+                    aria-hidden="true"
                   >
                     <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
                   </svg>
                 }
               >
-                Learn About Our Mission
+                {t('programs.ctaMission')}
               </Button>
 
               <Button
@@ -106,14 +101,14 @@ export default function Programs() {
                 size="lg"
                 href="/contact"
                 className="w-full sm:w-auto justify-center !border-white/30 !text-white hover:!bg-white/10"
-                iconRight={<ArrowRight className="w-4 h-4" />}
+                iconRight={<ArrowRight className="w-4 h-4 rtl-flip" />}
               >
-                Contact Us
+                {t('programs.ctaContact')}
               </Button>
             </div>
 
             <p className="text-xs text-slate-400 pt-2">
-              Yateem Khana Dar-ul-Taqwa & The Orphans School System • Sakhakot, KPK, Pakistan
+              {t('programs.ctaFooter')}
             </p>
           </div>
         </Container>

@@ -105,3 +105,78 @@ h1, h2, h3, h4, h5, h6 {
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
+/* =========================================================================
+   MULTILINGUAL URDU TYPOGRAPHY & RTL DIRECTIONAL UTILITIES
+   - English retains Inter untouched.
+   - Urdu uses Noto Nastaliq Urdu for headings, quotes, and prose, paired with
+     Noto Sans Arabic for compact UI controls (nav links, badges, buttons)
+     to prevent Nastaliq clipping or vertical overflow.
+   ========================================================================= */
+:root {
+  --font-urdu: "Noto Nastaliq Urdu", "Noto Sans Arabic", "Urdu Typesetting", "Arabic Typesetting", serif;
+  --font-urdu-ui: "Noto Sans Arabic", "Inter", system-ui, -apple-system, sans-serif;
+}
+
+.urdu-ui {
+  font-family: var(--font-urdu-ui);
+  letter-spacing: 0 !important;
+  line-height: 1.5;
+}
+
+/* Preserve LTR order for phone numbers, years, and numeric counters in RTL */
+.ltr-preserve {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+/* Flip directional icons (arrows, chevrons) automatically in RTL */
+html[dir="rtl"] .rtl-flip {
+  transform: scaleX(-1);
+}
+
+html[lang="ur"] body {
+  font-family: var(--font-urdu-ui);
+  line-height: 1.9;
+}
+
+html[lang="ur"] * {
+  letter-spacing: 0 !important;
+}
+
+html[lang="ur"] h1,
+html[lang="ur"] h2,
+html[lang="ur"] h3 {
+  font-family: var(--font-urdu);
+  line-height: 1.85;
+}
+
+html[lang="ur"] h1 {
+  line-height: 1.75;
+}
+
+html[lang="ur"] h4,
+html[lang="ur"] h5,
+html[lang="ur"] h6 {
+  font-family: var(--font-urdu-ui);
+  line-height: 1.65;
+}
+
+html[lang="ur"] blockquote {
+  font-family: var(--font-urdu);
+  line-height: 2.25;
+}
+
+html[lang="ur"] p {
+  line-height: 1.95;
+}
+
+html[lang="ur"] .font-mono {
+  font-family: var(--font-urdu-ui);
+}
+
+html[lang="ur"] header nav a,
+html[lang="ur"] button,
+html[lang="ur"] a {
+  font-family: var(--font-urdu-ui);
+}

@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import Container from '../components/common/Container'
 import Button from '../components/common/Button'
 import {
@@ -13,103 +14,49 @@ import {
   CheckCircle2,
 } from 'lucide-react'
 
+const VALUE_ICONS = [HeartHandshake, GraduationCap, Compass, ShieldCheck]
+const COMMITMENT_ICONS = [Home, GraduationCap, Utensils, HeartPulse, Sparkles]
+
 /**
  * Public About Us Page for Yateem Khana Dar-ul-Taqwa & The Orphans School System, Sakhakot.
- *
- * Implements:
- * 1. Hero Section (Aangan Care inspired 2-column layout with educational placeholder)
- * 2. Our Story (Established 2024 in Sakhakot, factual narrative without unverified claims)
- * 3. Our Mission (Clean, readable mission statement)
- * 4. Our Vision (Vision statement featuring "Every Orphan Deserves a Better Future.")
- * 5. Our Core Values (4 consistent cards with Lucide icons)
- * 6. Our Commitment & CTA (Residential care, education, moral development, well-being)
+ * Fully localized in English (LTR) and Urdu (RTL).
  */
 export default function About() {
-  const coreValues = [
-    {
-      title: 'Compassion and Care',
-      icon: HeartHandshake,
-      description:
-        'Treating every child with familial warmth, empathy, and continuous emotional support, ensuring every resident boy feels safe, loved, and valued.',
-    },
-    {
-      title: 'Quality Education',
-      icon: GraduationCap,
-      description:
-        'Providing structured formal academic schooling up to Grade 8, building foundational literacy, critical thinking, and intellectual confidence.',
-    },
-    {
-      title: 'Islamic Values and Character',
-      icon: Compass,
-      description:
-        'Cultivating moral integrity, spiritual grounding, honest conduct, and civic duty through daily Islamic guidance, ethical mentorship, and Quranic education.',
-    },
-    {
-      title: 'Dignity and Responsibility',
-      icon: ShieldCheck,
-      description:
-        'Safeguarding the personal dignity, privacy, and self-worth of every child while fostering personal responsibility, discipline, and future leadership.',
-    },
-  ]
-
-  const commitments = [
-    {
-      title: 'Safe Residential Sanctuary',
-      icon: Home,
-      text: 'Secure, hygienic dormitory accommodation with clean bedding, residential support, and a peaceful domestic setting.',
-    },
-    {
-      title: 'Formal Academic Schooling',
-      icon: GraduationCap,
-      text: 'Education up to Grade 8 with physical classrooms, learning materials, and dedicated teaching staff.',
-    },
-    {
-      title: 'Nutritious Meals & Dining',
-      icon: Utensils,
-      text: 'Wholesome, freshly prepared daily meals and nutritional support to foster healthy development.',
-    },
-    {
-      title: 'Healthcare & Well-being',
-      icon: HeartPulse,
-      text: 'Healthcare support, personal hygiene essentials, clean drinking water, and basic medical care.',
-    },
-    {
-      title: 'Moral & Spiritual Mentorship',
-      icon: Sparkles,
-      text: 'Daily Quranic study, ethical Islamic teachings, character building, and social responsibility in a respectful brotherhood.',
-    },
-  ]
+  const { t } = useTranslation()
+  const facts = t('about.facts', { returnObjects: true })
+  const coreValues = t('about.coreValues', { returnObjects: true })
+  const commitments = t('about.commitments', { returnObjects: true })
 
   return (
     <div className="bg-[#F8F7F3] text-[#243447]">
       {/* =========================================================================
-          1. HERO SECTION (Inspired by Aangan Care reference)
+          1. HERO SECTION
          ========================================================================= */}
       <section className="relative overflow-hidden pt-10 pb-14 sm:pt-16 sm:pb-20 lg:pt-20 lg:pb-24 border-b border-[#E8E5DD]">
         <Container size="xl">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            {/* Left Column: Heading & Narrative */}
+            {/* Start Column: Heading & Narrative */}
             <div className="lg:col-span-7 space-y-5 text-center lg:text-start">
               {/* Eyebrow */}
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[#E8E5DD] shadow-2xs text-xs font-semibold text-[#0750A0] tracking-wider uppercase font-mono">
                 <span className="w-2 h-2 rounded-full bg-[#0750A0]" />
-                <span>ABOUT DAR-UL-TAQWA</span>
+                <span>{t('about.eyebrow')}</span>
               </div>
 
               {/* Main Heading */}
               <h1 className="text-[28px] min-[375px]:text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-[#10375C] leading-[1.15]">
-                More Than a Shelter.{' '}
+                {t('about.headlinePart1')}{' '}
                 <span className="block mt-1 text-[#0750A0]">
-                  A Foundation for Life.
+                  {t('about.headlinePart2')}
                 </span>
               </h1>
 
               {/* Short Purpose Introduction */}
               <p className="text-base sm:text-lg text-[#536471] leading-relaxed max-w-2xl mx-auto lg:mx-0">
                 <strong className="font-semibold text-[#10375C]">
-                  Yateem Khana Dar-ul-Taqwa & The Orphans School System
+                  {t('about.introOrg')}
                 </strong>{' '}
-                was established in 2024 in Sakhakot, Pakistan. We are dedicated to providing orphan children with a secure residential sanctuary, comprehensive formal education up to Grade 8, Islamic values, wholesome nutrition, and the personal care needed to thrive with dignity and purpose.
+                {t('about.introBody')}
               </p>
 
               {/* Action Buttons */}
@@ -119,9 +66,9 @@ export default function About() {
                   size="lg"
                   href="/programs"
                   className="w-full sm:w-auto"
-                  iconRight={<ArrowRight className="w-4 h-4" />}
+                  iconRight={<ArrowRight className="w-4 h-4 rtl-flip" />}
                 >
-                  Our Programs
+                  {t('about.ctaPrograms')}
                 </Button>
 
                 <Button
@@ -138,24 +85,25 @@ export default function About() {
                       strokeWidth="2.2"
                       strokeLinecap="round"
                       strokeLinejoin="round"
+                      aria-hidden="true"
                     >
                       <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
                     </svg>
                   }
                 >
-                  Support Our Mission
+                  {t('about.ctaSupport')}
                 </Button>
               </div>
             </div>
 
-            {/* Right Column: Authentic Institutional Campus Photograph */}
+            {/* End Column: Authentic Institutional Campus Photograph */}
             <div className="lg:col-span-5">
               <div className="relative mx-auto max-w-md lg:max-w-none">
                 <div className="rounded-2xl bg-white p-2.5 sm:p-3.5 border border-[#E8E5DD] shadow-md">
                   <div className="relative aspect-[4/3] sm:aspect-[5/4] w-full overflow-hidden rounded-xl bg-[#0A243D] border border-[#E8E5DD]">
                     <img
                       src="/images/campus-building.jpg"
-                      alt="Exterior facade of Jamia Masjid Yateem Khana Dar-ul-Taqwa in Sakhakot, Malakand"
+                      alt={t('about.heroImageAlt')}
                       className="w-full h-full object-cover rounded-xl"
                       loading="eager"
                     />
@@ -166,15 +114,15 @@ export default function About() {
                       aria-hidden="true"
                     />
 
-                    {/* Badge: Top Right */}
+                    {/* Badge: Top End */}
                     <div className="absolute top-2.5 end-2.5 sm:top-3 sm:end-3 bg-white/95 backdrop-blur-xs text-[#10375C] text-[10px] sm:text-[11px] font-semibold px-2.5 py-1 rounded-full border border-[#E8E5DD] shadow-sm">
-                      📍 Sakhakot, KPK
+                      📍 {t('about.badgeLocation')}
                     </div>
 
-                    {/* Badge: Top Left */}
+                    {/* Badge: Top Start */}
                     <div className="absolute top-2.5 start-2.5 sm:top-3 sm:start-3 bg-[#10375C]/90 backdrop-blur-xs text-white text-[10px] sm:text-[11px] font-medium px-2.5 sm:px-3 py-1 rounded-full shadow-sm flex items-center gap-1.5 border border-white/15">
                       <span className="w-1.5 h-1.5 rounded-full bg-[#FBCD08]" />
-                      <span>Care & Education</span>
+                      <span>{t('about.badgeCare')}</span>
                     </div>
                   </div>
                 </div>
@@ -191,50 +139,43 @@ export default function About() {
         <Container size="xl">
           <div className="max-w-3xl mx-auto space-y-6 text-center lg:text-start">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EEF4FB] text-xs font-semibold text-[#0750A0] uppercase tracking-wider font-mono">
-              BACKGROUND & ORIGINS
+              {t('about.storyEyebrow')}
             </div>
 
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[#10375C]">
-              Our Story
+              {t('about.storyHeading')}
             </h2>
 
             <div className="space-y-4 text-sm sm:text-base lg:text-lg text-[#536471] leading-relaxed text-start">
               <p>
-                <strong className="text-[#10375C] font-semibold">Dar-ul-Taqwa</strong> was founded in 2024 in Sakhakot, Khyber Pakhtunkhwa, to address the profound challenges faced by orphan children in the region. In many vulnerable communities, losing a father or primary provider abruptly halts a young boy's schooling and deprives him of nutritional security, emotional mentorship, and safe shelter.
+                <strong className="text-[#10375C] font-semibold">
+                  {t('about.storyP1Org')}
+                </strong>{' '}
+                {t('about.storyP1Rest')}
               </p>
-              <p>
-                Recognizing that real transformation requires more than temporary handouts, Dar-ul-Taqwa was established as an integrated institution combining full residential care, formal curriculum schooling up to Grade 8, Islamic moral upbringing, and daily welfare support.
-              </p>
-              <p>
-                The institution is currently caring for 60 resident boys. Every resident is supported with safe residential accommodation, physical classroom instruction, meals and nutritional support, clean clothing, and healthcare and basic necessities. Admissions are conducted through manual application forms at the campus, ensuring support reaches children who need it most.
-              </p>
+              <p>{t('about.storyP2')}</p>
+              <p>{t('about.storyP3')}</p>
             </div>
 
-            {/* Factual Information Grid (strictly verified details only) */}
+            {/* Factual Information Grid */}
             <div className="pt-4 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 text-center">
-              <div className="p-3.5 rounded-xl bg-[#F8F7F3] border border-[#E8E5DD]">
-                <span className="text-xs font-medium text-[#798A99] block">Founded</span>
-                <span className="text-lg sm:text-xl font-bold text-[#10375C] block mt-0.5">2024</span>
-                <span className="text-[10px] text-[#536471] block mt-0.5">Sakhakot, KPK</span>
-              </div>
-
-              <div className="p-3.5 rounded-xl bg-[#F8F7F3] border border-[#E8E5DD]">
-                <span className="text-xs font-medium text-[#798A99] block">Current Residents</span>
-                <span className="text-lg sm:text-xl font-bold text-[#10375C] block mt-0.5">60 Boys</span>
-                <span className="text-[10px] text-[#536471] block mt-0.5">Currently Caring</span>
-              </div>
-
-              <div className="p-3.5 rounded-xl bg-[#F8F7F3] border border-[#E8E5DD]">
-                <span className="text-xs font-medium text-[#798A99] block">Education</span>
-                <span className="text-lg sm:text-xl font-bold text-[#10375C] block mt-0.5">Up to Grade 8</span>
-                <span className="text-[10px] text-[#536471] block mt-0.5">Modern & Islamic</span>
-              </div>
-
-              <div className="p-3.5 rounded-xl bg-[#F8F7F3] border border-[#E8E5DD]">
-                <span className="text-xs font-medium text-[#798A99] block">Admissions</span>
-                <span className="text-lg sm:text-xl font-bold text-[#10375C] block mt-0.5">Manual</span>
-                <span className="text-[10px] text-[#536471] block mt-0.5">Physical Campus Forms</span>
-              </div>
+              {Array.isArray(facts) &&
+                facts.map((fact) => (
+                  <div
+                    key={fact.label}
+                    className="p-3.5 rounded-xl bg-[#F8F7F3] border border-[#E8E5DD]"
+                  >
+                    <span className="text-xs font-medium text-[#798A99] block">
+                      {fact.label}
+                    </span>
+                    <span className="text-lg sm:text-xl font-bold text-[#10375C] block mt-0.5 urdu-ui">
+                      {fact.value}
+                    </span>
+                    <span className="text-[11px] text-[#536471] block mt-0.5">
+                      {fact.sub}
+                    </span>
+                  </div>
+                ))}
             </div>
           </div>
         </Container>
@@ -247,13 +188,13 @@ export default function About() {
         <Container size="xl">
           <div className="text-center max-w-2xl mx-auto mb-12 space-y-3">
             <span className="text-xs font-semibold text-[#0750A0] uppercase tracking-wider font-mono">
-              GUIDING PRINCIPLES
+              {t('about.principlesEyebrow')}
             </span>
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[#10375C]">
-              Our Mission & Vision
+              {t('about.principlesHeading')}
             </h2>
             <p className="text-sm sm:text-base text-[#536471]">
-              The core convictions that direct every decision, classroom hour, and care initiative at Dar-ul-Taqwa.
+              {t('about.principlesSubheading')}
             </p>
           </div>
 
@@ -267,23 +208,25 @@ export default function About() {
 
                 <div className="space-y-1">
                   <span className="text-xs font-semibold uppercase tracking-wider text-[#0750A0] font-mono">
-                    PURPOSE IN ACTION
+                    {t('about.missionEyebrow')}
                   </span>
-                  <h3 className="text-2xl font-bold text-[#10375C]">Our Mission</h3>
+                  <h3 className="text-2xl font-bold text-[#10375C]">
+                    {t('about.missionHeading')}
+                  </h3>
                 </div>
 
-                <blockquote className="text-base sm:text-lg text-[#10375C] font-medium leading-relaxed border-s-4 border-[#0750A0] ps-4 py-1 italic bg-[#EEF4FB]/50 rounded-e-lg">
-                  "To provide orphan and underprivileged children with a safe home, quality education, Islamic teachings, proper care, and opportunities to build a better future."
+                <blockquote className="text-base sm:text-lg text-[#10375C] font-medium leading-relaxed border-s-4 border-[#0750A0] ps-4 py-2 italic bg-[#EEF4FB]/50 rounded-e-lg">
+                  {t('about.missionQuote')}
                 </blockquote>
 
                 <p className="text-sm text-[#536471] leading-relaxed">
-                  We turn this mission into daily reality by maintaining a supportive residential home, dedicated teachers in physical classrooms, regular meals and healthcare support, and genuine compassion that helps each child thrive.
+                  {t('about.missionBody')}
                 </p>
               </div>
 
               <div className="pt-2 border-t border-[#E8E5DD] flex items-center gap-2 text-xs font-medium text-[#0750A0]">
                 <CheckCircle2 className="w-4 h-4 text-[#0750A0] shrink-0" />
-                <span>Safe Home • Quality Schooling • Moral Guidance</span>
+                <span>{t('about.missionFooter')}</span>
               </div>
             </div>
 
@@ -296,17 +239,19 @@ export default function About() {
 
                 <div className="space-y-1">
                   <span className="text-xs font-semibold uppercase tracking-wider text-[#FBCD08] font-mono">
-                    OUR LONG-TERM ASPIRATION
+                    {t('about.visionEyebrow')}
                   </span>
-                  <h3 className="text-2xl font-bold text-white">Our Vision</h3>
+                  <h3 className="text-2xl font-bold text-white">
+                    {t('about.visionHeading')}
+                  </h3>
                 </div>
 
-                <blockquote className="text-base sm:text-lg text-white font-medium leading-relaxed border-s-4 border-[#FBCD08] ps-4 py-1 italic bg-white/5 rounded-e-lg">
-                  "To create a society where every orphan child has access to care, protection, education, dignity, and opportunities for success."
+                <blockquote className="text-base sm:text-lg text-white font-medium leading-relaxed border-s-4 border-[#FBCD08] ps-4 py-2 italic bg-white/5 rounded-e-lg">
+                  {t('about.visionQuote')}
                 </blockquote>
 
                 <p className="text-sm text-slate-300 leading-relaxed">
-                  We envision a community where an orphan child's future is not limited by circumstances of birth or early loss, but propelled by sound learning, ethical leadership, and self-sufficiency.
+                  {t('about.visionBody')}
                 </p>
               </div>
 
@@ -314,7 +259,7 @@ export default function About() {
               <div className="pt-4 border-t border-white/15">
                 <div className="p-3.5 rounded-xl bg-white/10 border border-[#FBCD08]/40 text-center">
                   <p className="text-sm sm:text-base font-bold text-[#FBCD08] tracking-wide">
-                    "Every Orphan Deserves a Better Future."
+                    {t('about.visionCallout')}
                   </p>
                 </div>
               </div>
@@ -330,46 +275,47 @@ export default function About() {
         <Container size="xl">
           <div className="text-center max-w-2xl mx-auto mb-12 space-y-3">
             <span className="text-xs font-semibold text-[#0750A0] uppercase tracking-wider font-mono">
-              STANDARDS OF CARE
+              {t('about.valuesEyebrow')}
             </span>
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[#10375C]">
-              Our Core Values
+              {t('about.valuesHeading')}
             </h2>
             <p className="text-sm sm:text-base text-[#536471]">
-              Four foundational pillars that govern our institutional ethos, care environment, and student interactions.
+              {t('about.valuesSubheading')}
             </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {coreValues.map((val) => {
-              const IconComp = val.icon
-              return (
-                <div
-                  key={val.title}
-                  className="bg-[#F8F7F3] rounded-2xl p-6 border border-[#E8E5DD] hover:border-[#0750A0]/40 transition-colors flex flex-col justify-between space-y-4"
-                >
-                  <div className="space-y-3">
-                    <div className="w-11 h-11 rounded-xl bg-white text-[#0750A0] flex items-center justify-center border border-[#E8E5DD] shadow-2xs">
-                      <IconComp className="w-5 h-5" />
+            {Array.isArray(coreValues) &&
+              coreValues.map((val, idx) => {
+                const IconComp = VALUE_ICONS[idx] || HeartHandshake
+                return (
+                  <div
+                    key={val.title}
+                    className="bg-[#F8F7F3] rounded-2xl p-6 border border-[#E8E5DD] hover:border-[#0750A0]/40 transition-colors flex flex-col justify-between space-y-4"
+                  >
+                    <div className="space-y-3">
+                      <div className="w-11 h-11 rounded-xl bg-white text-[#0750A0] flex items-center justify-center border border-[#E8E5DD] shadow-2xs">
+                        <IconComp className="w-5 h-5" />
+                      </div>
+
+                      <h3 className="text-lg font-bold text-[#10375C] tracking-tight">
+                        {val.title}
+                      </h3>
+
+                      <p className="text-xs sm:text-sm text-[#536471] leading-relaxed">
+                        {val.description}
+                      </p>
                     </div>
 
-                    <h3 className="text-lg font-bold text-[#10375C] tracking-tight">
-                      {val.title}
-                    </h3>
-
-                    <p className="text-xs sm:text-sm text-[#536471] leading-relaxed">
-                      {val.description}
-                    </p>
+                    <div className="pt-2 border-t border-[#E8E5DD]/70">
+                      <span className="text-[11px] font-semibold text-[#0750A0] uppercase tracking-wider font-mono">
+                        {t('about.valuesBadge')}
+                      </span>
+                    </div>
                   </div>
-
-                  <div className="pt-2 border-t border-[#E8E5DD]/70">
-                    <span className="text-[11px] font-semibold text-[#0750A0] uppercase tracking-wider font-mono">
-                      Core Commitment
-                    </span>
-                  </div>
-                </div>
-              )
-            })}
+                )
+              })}
           </div>
         </Container>
       </section>
@@ -380,42 +326,47 @@ export default function About() {
       <section className="py-14 sm:py-20 bg-[#F8F7F3]">
         <Container size="xl">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            {/* Left: Detailed Commitment Breakdown */}
+            {/* Start: Detailed Commitment Breakdown */}
             <div className="lg:col-span-7 space-y-6">
               <div className="space-y-3">
                 <span className="text-xs font-semibold text-[#0750A0] uppercase tracking-wider font-mono">
-                  DEDICATED SERVICE
+                  {t('about.commitmentEyebrow')}
                 </span>
                 <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[#10375C]">
-                  Our Ongoing Commitment
+                  {t('about.commitmentHeading')}
                 </h2>
                 <p className="text-sm sm:text-base text-[#536471] leading-relaxed">
-                  At Dar-ul-Taqwa, we commit ourselves to the holistic well-being of every orphan in our charge. We focus on continuous improvement across five critical dimensions:
+                  {t('about.commitmentSubheading')}
                 </p>
               </div>
 
               <div className="space-y-3.5">
-                {commitments.map((item) => {
-                  const ItemIcon = item.icon
-                  return (
-                    <div
-                      key={item.title}
-                      className="bg-white p-4 rounded-xl border border-[#E8E5DD] flex items-start gap-3.5 shadow-2xs"
-                    >
-                      <div className="w-9 h-9 rounded-lg bg-[#EEF4FB] text-[#0750A0] flex items-center justify-center shrink-0 mt-0.5">
-                        <ItemIcon className="w-4.5 h-4.5" />
+                {Array.isArray(commitments) &&
+                  commitments.map((item, idx) => {
+                    const ItemIcon = COMMITMENT_ICONS[idx] || Home
+                    return (
+                      <div
+                        key={item.title}
+                        className="bg-white p-4 rounded-xl border border-[#E8E5DD] flex items-start gap-3.5 shadow-2xs"
+                      >
+                        <div className="w-9 h-9 rounded-lg bg-[#EEF4FB] text-[#0750A0] flex items-center justify-center shrink-0 mt-0.5">
+                          <ItemIcon className="w-4.5 h-4.5" />
+                        </div>
+                        <div className="space-y-0.5">
+                          <h4 className="text-sm font-bold text-[#10375C]">
+                            {item.title}
+                          </h4>
+                          <p className="text-xs text-[#536471] leading-relaxed">
+                            {item.text}
+                          </p>
+                        </div>
                       </div>
-                      <div className="space-y-0.5">
-                        <h4 className="text-sm font-bold text-[#10375C]">{item.title}</h4>
-                        <p className="text-xs text-[#536471] leading-relaxed">{item.text}</p>
-                      </div>
-                    </div>
-                  )
-                })}
+                    )
+                  })}
               </div>
             </div>
 
-            {/* Right: Call to Action Card */}
+            {/* End: Call to Action Card */}
             <div className="lg:col-span-5">
               <div className="bg-[#10375C] text-white rounded-2xl p-7 sm:p-9 border border-[#10375C] shadow-xl space-y-6 text-center">
                 <div className="w-14 h-14 rounded-2xl bg-[#FBCD08] text-[#10375C] flex items-center justify-center mx-auto shadow-sm">
@@ -424,10 +375,10 @@ export default function About() {
 
                 <div className="space-y-2">
                   <h3 className="text-2xl font-bold text-white tracking-tight">
-                    Partner With Our Mission
+                    {t('about.partnerHeading')}
                   </h3>
                   <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                    Every child deserves a secure home, nutritious meals, and quality education. Discover how you can visit our campus, learn about our academic programs, or support a resident boy's schooling.
+                    {t('about.partnerBody')}
                   </p>
                 </div>
 
@@ -446,12 +397,13 @@ export default function About() {
                         strokeWidth="2.2"
                         strokeLinecap="round"
                         strokeLinejoin="round"
+                        aria-hidden="true"
                       >
                         <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
                       </svg>
                     }
                   >
-                    Support Our Mission
+                    {t('about.partnerCtaSupport')}
                   </Button>
 
                   <Button
@@ -459,14 +411,14 @@ export default function About() {
                     size="md"
                     href="/programs"
                     className="w-full justify-center !border-white/30 !text-white hover:!bg-white/10"
-                    iconRight={<ArrowRight className="w-4 h-4" />}
+                    iconRight={<ArrowRight className="w-4 h-4 rtl-flip" />}
                   >
-                    Explore Our Programs
+                    {t('about.partnerCtaPrograms')}
                   </Button>
                 </div>
 
                 <p className="text-[11px] text-slate-400 pt-1">
-                  Yateem Khana Dar-ul-Taqwa • Sakhakot, Malakand, KPK, Pakistan
+                  {t('about.partnerFooter')}
                 </p>
               </div>
             </div>
@@ -476,4 +428,3 @@ export default function About() {
     </div>
   )
 }
-

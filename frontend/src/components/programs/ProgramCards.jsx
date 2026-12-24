@@ -1,20 +1,17 @@
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { PROGRAMS_DATA } from '../../data/programsData'
 import './ProgramCards.css'
 
 /**
- * Recreated ProgramCards component matching program-cards-v3.html exactly:
- * - Cursor-following 3D tilt & photo parallax
- * - Soft-light spotlight glow following cursor
- * - Rotating gold badge on hover
- * - Accordion click to open navy detail panel with animated points
- * - Fully accessible button toggle with visible focus & prefers-reduced-motion support
+ * Interactive 3D ProgramCards component with full EN/UR i18n and RTL support.
  */
-export default function ProgramCards({
-  heading = 'How we care for every child',
-  subheading = 'Six areas of support that give our boys a safe home, a good education, and room to grow. Select a card to see what it includes.',
-}) {
+export default function ProgramCards({ heading, subheading }) {
   const [openIndex, setOpenIndex] = useState(null)
+  const { t } = useTranslation()
+
+  const resolvedHeading = heading ?? t('programs.cardsHeading')
+  const resolvedSubheading = subheading ?? t('programs.cardsSubheading')
 
   const handlePointerMove = (e, index) => {
     if (openIndex === index) return
@@ -64,16 +61,21 @@ export default function ProgramCards({
 
   return (
     <section className="program-cards-section">
-      {heading && (
+      {resolvedHeading && (
         <div className="program-cards-head">
-          <h2>{heading}</h2>
-          {subheading && <p>{subheading}</p>}
+          <h2>{resolvedHeading}</h2>
+          {resolvedSubheading && <p>{resolvedSubheading}</p>}
         </div>
       )}
 
       <div className="program-cards-grid" id="grid">
         {PROGRAMS_DATA.map((prog, index) => {
           const isOpen = openIndex === index
+          const title = t(`programs.items.${prog.id}.title`)
+          const tag = t(`programs.items.${prog.id}.tag`)
+          const desc = t(`programs.items.${prog.id}.desc`)
+          const alt = t(`programs.items.${prog.id}.alt`)
+          const points = t(`programs.items.${prog.id}.points`, { returnObjects: true })
 
           return (
             <article
@@ -95,7 +97,7 @@ export default function ProgramCards({
 
                 <img
                   src={prog.img}
-                  alt={prog.title}
+                  alt={alt}
                   loading="lazy"
                   onError={(e) => {
                     e.currentTarget.style.display = 'none'
@@ -103,7 +105,7 @@ export default function ProgramCards({
                 />
 
                 <div className="program-card-glow" />
-                <span className="program-card-tag">{prog.tag}</span>
+                <span className="program-card-tag">{tag}</span>
               </div>
 
               {/* Overlapping icon badge */}
@@ -121,10 +123,10 @@ export default function ProgramCards({
                 aria-controls={`program-panel-${index}`}
                 onClick={() => handleToggle(index)}
               >
-                <h3 className="program-card-title">{prog.title}</h3>
-                <p className="program-card-desc">{prog.desc}</p>
+                <h3 className="program-card-title">{title}</h3>
+                <p className="program-card-desc">{desc}</p>
                 <span className="program-card-more">
-                  {isOpen ? "Hide details" : "See what's included"}{' '}
+                  {isOpen ? t('programs.hideDetails') : t('programs.seeIncluded')}{' '}
                   <span className="arrow" aria-hidden="true">
                     <svg viewBox="0 0 24 24">
                       <path d="M5 12h14M13 6l6 6-6 6" />
@@ -141,9 +143,8 @@ export default function ProgramCards({
               >
                 <div className="program-card-panel-inner">
                   <ul className="program-card-details">
-                    {prog.points.map((point) => (
-                      <li key={point}>{point}</li>
-                    ))}
+                    {Array.isArray(points) &&
+                      points.map((point) => <li key={point}>{point}</li>)}
                   </ul>
                 </div>
               </div>

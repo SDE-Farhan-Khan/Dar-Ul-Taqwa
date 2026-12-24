@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import HomeHero from '../components/home/HomeHero'
 import Container from '../components/common/Container'
 import Button from '../components/common/Button'
@@ -12,58 +13,27 @@ import {
   HeartHandshake,
 } from 'lucide-react'
 
+const PROGRAM_ICONS = {
+  'residential-care': HomeIcon,
+  'modern-education': GraduationCap,
+  'islamic-education': BookMarked,
+  'food-nutrition': Utensils,
+  'healthcare-basic-needs': HeartPulse,
+  'activities-development': Trophy,
+}
+
 /**
  * Public Homepage for Yateem Khana Dar-ul-Taqwa & The Orphans School System, Sakhakot.
- *
- * Enriched with three concise, focused sections:
- * 1. Hero Section (HomeHero)
- * 2. Section One — Our Programs (Care That Makes a Difference)
- * 3. Section Two — Our School (Education for a Brighter Tomorrow)
- * 4. Section Three — Support Our Mission (Together, We Can Make a Difference)
+ * Fully localized in English (LTR) and Urdu (RTL).
  */
 export default function Home() {
-  const programsPreview = [
-    {
-      title: 'Residential Care',
-      description:
-        'A safe, caring home with accommodation, daily essentials, and personal support.',
-      icon: HomeIcon,
-    },
-    {
-      title: 'Modern Education',
-      description:
-        'Quality education up to Grade 8, supporting knowledge, confidence, and academic growth.',
-      icon: GraduationCap,
-    },
-    {
-      title: 'Islamic Education',
-      description:
-        'Quran learning, Islamic studies, moral values, and character development.',
-      icon: BookMarked,
-    },
-    {
-      title: 'Food & Nutrition',
-      description:
-        "Nutritious daily meals to support the children's health and well-being.",
-      icon: Utensils,
-    },
-    {
-      title: 'Healthcare & Basic Needs',
-      description:
-        'Medical support, clothing, hygiene essentials, and everyday necessities.',
-      icon: HeartPulse,
-    },
-    {
-      title: 'Activities & Development',
-      description:
-        'Sports, creative learning, talent development, and community activities.',
-      icon: Trophy,
-    },
-  ]
+  const { t } = useTranslation()
+  const programsPreview = t('home.programsPreview', { returnObjects: true })
+  const schoolBadges = t('home.schoolBadges', { returnObjects: true })
 
   return (
     <div>
-      {/* Existing Verified Hero Section */}
+      {/* Verified Hero Slideshow Section */}
       <HomeHero />
 
       {/* =========================================================================
@@ -74,42 +44,43 @@ export default function Home() {
           <div className="max-w-2xl mx-auto text-center mb-10 sm:mb-12 space-y-2.5">
             <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#F8F7F3] border border-[#E8E5DD] shadow-2xs text-xs font-semibold text-[#0750A0] tracking-wider uppercase font-mono">
               <span className="w-2 h-2 rounded-full bg-[#0750A0]" />
-              <span>OUR PROGRAMS</span>
+              <span>{t('home.programsBadge')}</span>
             </div>
 
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[#10375C]">
-              Care That Makes a Difference
+              {t('home.programsHeading')}
             </h2>
 
             <p className="text-sm sm:text-base text-[#536471] leading-relaxed">
-              Our programs provide residential care, education, nutrition, healthcare, and opportunities for personal development.
+              {t('home.programsSubheading')}
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 items-stretch">
-            {programsPreview.map((prog) => {
-              const IconComp = prog.icon
-              return (
-                <div
-                  key={prog.title}
-                  className="bg-[#F8F7F3] rounded-2xl p-6 sm:p-7 border border-[#E8E5DD] hover:border-[#0750A0]/40 transition-colors flex flex-col justify-between space-y-4 shadow-2xs"
-                >
-                  <div className="space-y-3">
-                    <div className="w-12 h-12 rounded-xl bg-white text-[#0750A0] flex items-center justify-center border border-[#E8E5DD] shadow-2xs">
-                      <IconComp className="w-6 h-6" />
+            {Array.isArray(programsPreview) &&
+              programsPreview.map((prog) => {
+                const IconComp = PROGRAM_ICONS[prog.id] || HomeIcon
+                return (
+                  <div
+                    key={prog.id}
+                    className="bg-[#F8F7F3] rounded-2xl p-6 sm:p-7 border border-[#E8E5DD] hover:border-[#0750A0]/40 transition-colors flex flex-col justify-between space-y-4 shadow-2xs"
+                  >
+                    <div className="space-y-3">
+                      <div className="w-12 h-12 rounded-xl bg-white text-[#0750A0] flex items-center justify-center border border-[#E8E5DD] shadow-2xs">
+                        <IconComp className="w-6 h-6" />
+                      </div>
+
+                      <h3 className="text-lg sm:text-xl font-bold tracking-tight text-[#10375C]">
+                        {prog.title}
+                      </h3>
+
+                      <p className="text-sm text-[#536471] leading-relaxed">
+                        {prog.description}
+                      </p>
                     </div>
-
-                    <h3 className="text-lg sm:text-xl font-bold tracking-tight text-[#10375C]">
-                      {prog.title}
-                    </h3>
-
-                    <p className="text-sm text-[#536471] leading-relaxed">
-                      {prog.description}
-                    </p>
                   </div>
-                </div>
-              )
-            })}
+                )
+              })}
           </div>
 
           <div className="mt-10 sm:mt-12 text-center">
@@ -117,9 +88,9 @@ export default function Home() {
               variant="forest"
               size="lg"
               href="/programs"
-              iconRight={<ArrowRight className="w-4 h-4" />}
+              iconRight={<ArrowRight className="w-4 h-4 rtl-flip" />}
             >
-              Explore Our Programs
+              {t('home.programsCta')}
             </Button>
           </div>
         </Container>
@@ -131,19 +102,19 @@ export default function Home() {
       <section className="py-12 sm:py-16 lg:py-20 bg-[#F8F7F3] border-b border-[#E8E5DD]">
         <Container size="xl">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            {/* Left Column: Heading, Narrative & Action */}
+            {/* Start Column: Heading, Narrative & Action */}
             <div className="lg:col-span-7 space-y-4 sm:space-y-5 text-center lg:text-start">
               <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white border border-[#E8E5DD] shadow-2xs text-xs font-semibold text-[#0750A0] tracking-wider uppercase font-mono">
                 <span className="w-2 h-2 rounded-full bg-[#0750A0]" />
-                <span>OUR SCHOOL</span>
+                <span>{t('home.schoolBadge')}</span>
               </div>
 
               <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-[#10375C] leading-snug">
-                Education for a Brighter Tomorrow
+                {t('home.schoolHeading')}
               </h2>
 
               <p className="text-base sm:text-lg text-[#536471] leading-relaxed max-w-xl mx-auto lg:mx-0">
-                Combining modern education up to Grade 8 with Islamic learning and character development, Dar-ul-Taqwa helps children build knowledge, confidence, and positive values.
+                {t('home.schoolDescription')}
               </p>
 
               <div className="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5">
@@ -152,33 +123,33 @@ export default function Home() {
                   size="lg"
                   href="/school"
                   className="w-full sm:w-auto"
-                  iconRight={<ArrowRight className="w-4 h-4" />}
+                  iconRight={<ArrowRight className="w-4 h-4 rtl-flip" />}
                 >
-                  Discover Our School
+                  {t('home.schoolCta')}
                 </Button>
               </div>
 
               <div className="pt-3 flex flex-wrap items-center justify-center lg:justify-start gap-2 sm:gap-3 text-xs font-medium text-[#536471]">
-                <span className="px-3 py-1 rounded-lg bg-white border border-[#E8E5DD]">
-                  Education up to Grade 8
-                </span>
-                <span className="px-3 py-1 rounded-lg bg-white border border-[#E8E5DD]">
-                  Modern & Islamic Curriculum
-                </span>
-                <span className="px-3 py-1 rounded-lg bg-white border border-[#E8E5DD]">
-                  Dedicated Physical Classrooms
-                </span>
+                {Array.isArray(schoolBadges) &&
+                  schoolBadges.map((badge) => (
+                    <span
+                      key={badge}
+                      className="px-3 py-1 rounded-lg bg-white border border-[#E8E5DD]"
+                    >
+                      {badge}
+                    </span>
+                  ))}
               </div>
             </div>
 
-            {/* Right Column: Authentic Dar-ul-Taqwa Learning Environment Photography */}
+            {/* End Column: Authentic Dar-ul-Taqwa Learning Environment Photography */}
             <div className="lg:col-span-5">
               <div className="relative mx-auto max-w-md lg:max-w-none">
                 <div className="rounded-2xl bg-white p-3 sm:p-3.5 border border-[#E8E5DD] shadow-md">
                   <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-[#0A243D] border border-[#E8E5DD]">
                     <img
                       src="/images/computer-lab-students.jpg"
-                      alt="Resident students learning with an instructor in the Dar-ul-Taqwa Computer Lab"
+                      alt={t('home.schoolImageAlt')}
                       className="w-full h-full object-cover"
                       loading="lazy"
                     />
@@ -189,16 +160,16 @@ export default function Home() {
                     />
 
                     <div className="absolute top-3 end-3 bg-white/95 backdrop-blur-xs text-[#10375C] text-[10px] font-semibold px-2.5 py-0.5 rounded-full border border-[#E8E5DD] shadow-2xs font-mono">
-                      ACADEMICS
+                      {t('home.schoolImageTag')}
                     </div>
 
                     <div className="absolute bottom-3 inset-x-3 flex items-center justify-between gap-2 text-white">
                       <div>
                         <span className="text-xs font-bold block leading-tight">
-                          Modern & Islamic Learning
+                          {t('home.schoolImageTitle')}
                         </span>
                         <span className="text-[11px] text-slate-200 block">
-                          Dar-ul-Taqwa Computer Lab • Sakhakot Campus
+                          {t('home.schoolImageSubtitle')}
                         </span>
                       </div>
                     </div>
@@ -222,13 +193,13 @@ export default function Home() {
 
             <div className="space-y-3 max-w-2xl mx-auto">
               <span className="text-xs font-semibold text-[#FBCD08] uppercase tracking-wider font-mono">
-                TOGETHER WE CAN
+                {t('home.ctaEyebrow')}
               </span>
               <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-white">
-                Together, We Can Make a Difference
+                {t('home.ctaHeading')}
               </h2>
               <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-                Your support helps provide education, accommodation, nutritious meals, healthcare, and essential care for children at Dar-ul-Taqwa.
+                {t('home.ctaDescription')}
               </p>
             </div>
 
@@ -238,9 +209,9 @@ export default function Home() {
                 size="lg"
                 href="/support-us"
                 className="w-full sm:w-auto justify-center"
-                iconRight={<ArrowRight className="w-4 h-4" />}
+                iconRight={<ArrowRight className="w-4 h-4 rtl-flip" />}
               >
-                Support Our Mission
+                {t('home.ctaPrimary')}
               </Button>
 
               <Button
@@ -249,12 +220,12 @@ export default function Home() {
                 href="/contact"
                 className="w-full sm:w-auto justify-center !border-white/30 !text-white hover:!bg-white/10"
               >
-                Contact Us
+                {t('home.ctaSecondary')}
               </Button>
             </div>
 
             <p className="text-xs text-slate-400 pt-2">
-              Yateem Khana Dar-ul-Taqwa & The Orphans School System • Sakhakot, KPK, Pakistan
+              {t('home.ctaFooter')}
             </p>
           </div>
         </Container>

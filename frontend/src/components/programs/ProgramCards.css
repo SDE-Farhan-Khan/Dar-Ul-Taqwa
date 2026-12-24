@@ -165,7 +165,7 @@
   position: absolute;
   z-index: 3;
   top: 16px;
-  right: 16px;
+  inset-inline-end: 16px;
   background: rgba(255,255,255,.9);
   color: var(--pc-navy);
   font-size: 12px;
@@ -207,7 +207,7 @@
     height: 190px;
   }
   .program-card-badge {
-    left: 20px;
+    inset-inline-start: 20px;
     top: 190px;
     width: 52px;
     height: 52px;
@@ -239,7 +239,7 @@
 .program-card-badge {
   position: absolute;
   z-index: 4;
-  left: 24px;
+  inset-inline-start: 24px;
   top: 210px;
   transform: translateY(-50%);
   width: 58px;
@@ -337,6 +337,40 @@
   border-color: var(--pc-gold);
   color: var(--pc-navy);
   transform: translateX(4px);
+}
+
+/* RTL & Urdu typography adjustments for program cards */
+html[dir="rtl"] .program-card-toggle {
+  text-align: right;
+}
+
+html[dir="rtl"] .program-card-more .arrow svg {
+  transform: scaleX(-1);
+}
+
+html[dir="rtl"] .program-card:hover .program-card-more .arrow {
+  transform: translateX(-4px);
+}
+
+html[dir="rtl"] .program-card.open .program-card-more .arrow {
+  transform: rotate(-90deg);
+}
+
+html[lang="ur"] .program-card-title {
+  font-family: var(--font-urdu);
+  line-height: 1.85;
+}
+
+html[lang="ur"] .program-card-desc,
+html[lang="ur"] .program-card-details li {
+  font-family: var(--font-urdu-ui);
+  line-height: 1.9;
+}
+
+html[lang="ur"] .program-card-head h2,
+html[lang="ur"] .program-cards-head h2 {
+  font-family: var(--font-urdu);
+  line-height: 1.8;
 }
 
 /* ----- Expandable details ----- */

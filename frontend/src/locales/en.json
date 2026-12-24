@@ -1,5 +1,729 @@
 {
   "systemTitle": "Dar-ul-Taqwa",
-  "statusReady": "Development Environment Ready"
+  "statusReady": "Development Environment Ready",
+  "meta": {
+    "title": "Dar-ul-Taqwa — Yateem Khana & The Orphans School System, Sakhakot",
+    "description": "Yateem Khana Dar-ul-Taqwa & The Orphans School System, Sakhakot, Pakistan — providing residential care, education up to Grade 8, Islamic learning, and daily meals for 60 resident boys."
+  },
+  "common": {
+    "brandShort": "Dar-ul-Taqwa",
+    "brandFull": "Yateem Khana Dar-ul-Taqwa & The Orphans School System",
+    "brandFullWithLocation": "Yateem Khana Dar-ul-Taqwa & The Orphans School System, Sakhakot",
+    "brandSubtitleCompact": "Yateem Khana • Sakhakot",
+    "brandSubtitleFull": "Yateem Khana & Orphan School System • Sakhakot",
+    "locationShort": "Sakhakot, KPK",
+    "locationCountry": "Sakhakot, Pakistan",
+    "locationKpk": "Sakhakot, KPK, Pakistan",
+    "locationFull": "Sakhakot, Malakand, Khyber Pakhtunkhwa, Pakistan",
+    "locationMalakand": "Sakhakot, Malakand, KPK",
+    "locationMalakandPakistan": "Sakhakot, Malakand, KPK, Pakistan",
+    "phoneDisplay": "0318 9930095",
+    "donate": "Donate",
+    "portal": "Portal",
+    "planned": "(Planned)",
+    "portalFull": "Management Portal (Planned)",
+    "contactUs": "Contact Us",
+    "explorePrograms": "Explore Our Programs",
+    "supportMission": "Support Our Mission",
+    "logoAlt": "Dar-ul-Taqwa Official Crest",
+    "languageSwitcherAria": "Select website language",
+    "switchToEnglish": "Switch language to English",
+    "switchToUrdu": "Switch language to Urdu"
+  },
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "programs": "Programs",
+    "school": "School",
+    "supportUs": "Support Us",
+    "gallery": "Gallery",
+    "contact": "Contact",
+    "primaryNavAria": "Primary Navigation",
+    "mobileNavAria": "Mobile Navigation",
+    "brandHomeAria": "Dar-ul-Taqwa Home",
+    "openMenu": "Open navigation menu",
+    "closeMenu": "Close navigation menu",
+    "portalTooltip": "Management Portal (Administrative system scheduled for Phase 3 deployment)",
+    "helplineCta": "Helpline: 0318 9930095"
+  },
+  "portalModal": {
+    "title": "Management Portal Notice",
+    "subtitle": "Administrative System • Scheduled for Phase 3",
+    "description": "The internal administrative portal (student records, attendance tracking, and welfare management) is currently under active development. Public visitors, guardians, and community supporters do not require login credentials.",
+    "closeButton": "Close Notice"
+  },
+  "footer": {
+    "brandSub": "Yateem Khana & The Orphans School System, Sakhakot",
+    "summary": "Established in 2024 in Sakhakot, Pakistan. Providing residential accommodation, education up to Grade 8, wholesome meals, and compassionate care for orphan children.",
+    "badge": "Residential Orphan Care & School",
+    "exploreHeading": "Explore",
+    "careHeading": "Care & Schooling",
+    "locationHeading": "Location & Contact",
+    "links": {
+      "home": "Home",
+      "about": "About Organization",
+      "programs": "Care Programs",
+      "school": "School Curriculum",
+      "supportUs": "Support Us",
+      "gallery": "Gallery",
+      "contact": "Contact & Location"
+    },
+    "careItems": [
+      "Safe Residential Accommodation",
+      "Currently Caring for 60 Resident Boys",
+      "Education up to Grade 8",
+      "Nutritious Daily Meals",
+      "Healthcare & Basic Necessities",
+      "Physical Classroom Environment"
+    ],
+    "physicalVisitsLabel": "Physical Visits:",
+    "physicalVisitsText": "Visitors and guardians are welcome to visit our campus in Sakhakot.",
+    "copyright": "© {{year}} Yateem Khana Dar-ul-Taqwa & The Orphans School System, Sakhakot.",
+    "admissionsNote": "Admissions: Manual, through physical forms at campus",
+    "portalTooltip": "Management Portal (Administrative system scheduled for Phase 3)"
+  },
+  "hero": {
+    "carouselAria": "Dar-ul-Taqwa Highlights Slideshow",
+    "eyebrow": "Sakhakot, Pakistan",
+    "headlineLine1": "A Home of Care.",
+    "headlineLine2": "A Future of Hope.",
+    "description": "At Dar-ul-Taqwa, orphaned boys have a place to call home, a school to attend and daily care rooted in Islamic values.",
+    "ctaPrimary": "Our programs",
+    "ctaSecondary": "Our story",
+    "prevSlide": "Previous slide",
+    "nextSlide": "Next slide",
+    "pauseSlideshow": "Pause slideshow",
+    "playSlideshow": "Play slideshow",
+    "slides": [
+      {
+        "location": "Jamia Masjid study hall",
+        "alt": "Resident students studying the Holy Quran in rows at Dar-ul-Taqwa"
+      },
+      {
+        "location": "Computer lab",
+        "alt": "Students learning on computers with an instructor at Dar-ul-Taqwa Computer Lab"
+      },
+      {
+        "location": "Central atrium",
+        "alt": "Pristine marble interior of Dar-ul-Taqwa central hall"
+      },
+      {
+        "location": "Sports & recreation",
+        "alt": "Resident boys gathered together on the cricket field in matching uniforms"
+      },
+      {
+        "location": "Sakhakot campus",
+        "alt": "Dar-ul-Taqwa campus building and mosque exterior in Sakhakot"
+      }
+    ],
+    "stats": {
+      "boysValue": "60",
+      "boysLabel": "Resident boys",
+      "gradeValue": "Grade 8",
+      "gradeLabel": "Highest grade",
+      "yearValue": "2024",
+      "yearLabel": "Year founded"
+    }
+  },
+  "home": {
+    "programsBadge": "OUR PROGRAMS",
+    "programsHeading": "Care That Makes a Difference",
+    "programsSubheading": "Our programs provide residential care, education, nutrition, healthcare, and opportunities for personal development.",
+    "programsCta": "Explore Our Programs",
+    "programsPreview": [
+      {
+        "id": "residential-care",
+        "title": "Residential Care",
+        "description": "A safe, caring home with accommodation, daily essentials, and personal support."
+      },
+      {
+        "id": "modern-education",
+        "title": "Modern Education",
+        "description": "Quality education up to Grade 8, supporting knowledge, confidence, and academic growth."
+      },
+      {
+        "id": "islamic-education",
+        "title": "Islamic Education",
+        "description": "Quran learning, Islamic studies, moral values, and character development."
+      },
+      {
+        "id": "food-nutrition",
+        "title": "Food & Nutrition",
+        "description": "Nutritious daily meals to support the children's health and well-being."
+      },
+      {
+        "id": "healthcare-basic-needs",
+        "title": "Healthcare & Basic Needs",
+        "description": "Medical support, clothing, hygiene essentials, and everyday necessities."
+      },
+      {
+        "id": "activities-development",
+        "title": "Activities & Development",
+        "description": "Sports, creative learning, talent development, and community activities."
+      }
+    ],
+    "schoolBadge": "OUR SCHOOL",
+    "schoolHeading": "Education for a Brighter Tomorrow",
+    "schoolDescription": "Combining modern education up to Grade 8 with Islamic learning and character development, Dar-ul-Taqwa helps children build knowledge, confidence, and positive values.",
+    "schoolCta": "Discover Our School",
+    "schoolBadges": [
+      "Education up to Grade 8",
+      "Modern & Islamic Curriculum",
+      "Dedicated Physical Classrooms"
+    ],
+    "schoolImageAlt": "Resident students learning with an instructor in the Dar-ul-Taqwa Computer Lab",
+    "schoolImageTag": "ACADEMICS",
+    "schoolImageTitle": "Modern & Islamic Learning",
+    "schoolImageSubtitle": "Dar-ul-Taqwa Computer Lab • Sakhakot Campus",
+    "ctaEyebrow": "TOGETHER WE CAN",
+    "ctaHeading": "Together, We Can Make a Difference",
+    "ctaDescription": "Your support helps provide education, accommodation, nutritious meals, healthcare, and essential care for children at Dar-ul-Taqwa.",
+    "ctaPrimary": "Support Our Mission",
+    "ctaSecondary": "Contact Us",
+    "ctaFooter": "Yateem Khana Dar-ul-Taqwa & The Orphans School System • Sakhakot, KPK, Pakistan"
+  },
+  "about": {
+    "eyebrow": "ABOUT DAR-UL-TAQWA",
+    "headlinePart1": "More Than a Shelter.",
+    "headlinePart2": "A Foundation for Life.",
+    "introOrg": "Yateem Khana Dar-ul-Taqwa & The Orphans School System",
+    "introBody": "was established in 2024 in Sakhakot, Pakistan. We are dedicated to providing orphan children with a secure residential sanctuary, comprehensive formal education up to Grade 8, Islamic values, wholesome nutrition, and the personal care needed to thrive with dignity and purpose.",
+    "ctaPrograms": "Our Programs",
+    "ctaSupport": "Support Our Mission",
+    "heroImageAlt": "Exterior facade of Jamia Masjid Yateem Khana Dar-ul-Taqwa in Sakhakot, Malakand",
+    "badgeLocation": "Sakhakot, KPK",
+    "badgeCare": "Care & Education",
+    "storyEyebrow": "BACKGROUND & ORIGINS",
+    "storyHeading": "Our Story",
+    "storyP1Org": "Dar-ul-Taqwa",
+    "storyP1Rest": "was founded in 2024 in Sakhakot, Khyber Pakhtunkhwa, to address the profound challenges faced by orphan children in the region. In many vulnerable communities, losing a father or primary provider abruptly halts a young boy's schooling and deprives him of nutritional security, emotional mentorship, and safe shelter.",
+    "storyP2": "Recognizing that real transformation requires more than temporary handouts, Dar-ul-Taqwa was established as an integrated institution combining full residential care, formal curriculum schooling up to Grade 8, Islamic moral upbringing, and daily welfare support.",
+    "storyP3": "The institution is currently caring for 60 resident boys. Every resident is supported with safe residential accommodation, physical classroom instruction, meals and nutritional support, clean clothing, and healthcare and basic necessities. Admissions are conducted through manual application forms at the campus, ensuring support reaches children who need it most.",
+    "facts": [
+      {
+        "label": "Founded",
+        "value": "2024",
+        "sub": "Sakhakot, KPK"
+      },
+      {
+        "label": "Current Residents",
+        "value": "60 Boys",
+        "sub": "Currently Caring"
+      },
+      {
+        "label": "Education",
+        "value": "Up to Grade 8",
+        "sub": "Modern & Islamic"
+      },
+      {
+        "label": "Admissions",
+        "value": "Manual",
+        "sub": "Physical Campus Forms"
+      }
+    ],
+    "principlesEyebrow": "GUIDING PRINCIPLES",
+    "principlesHeading": "Our Mission & Vision",
+    "principlesSubheading": "The core convictions that direct every decision, classroom hour, and care initiative at Dar-ul-Taqwa.",
+    "missionEyebrow": "PURPOSE IN ACTION",
+    "missionHeading": "Our Mission",
+    "missionQuote": "\"To provide orphan and underprivileged children with a safe home, quality education, Islamic teachings, proper care, and opportunities to build a better future.\"",
+    "missionBody": "We turn this mission into daily reality by maintaining a supportive residential home, dedicated teachers in physical classrooms, regular meals and healthcare support, and genuine compassion that helps each child thrive.",
+    "missionFooter": "Safe Home • Quality Schooling • Moral Guidance",
+    "visionEyebrow": "OUR LONG-TERM ASPIRATION",
+    "visionHeading": "Our Vision",
+    "visionQuote": "\"To create a society where every orphan child has access to care, protection, education, dignity, and opportunities for success.\"",
+    "visionBody": "We envision a community where an orphan child's future is not limited by circumstances of birth or early loss, but propelled by sound learning, ethical leadership, and self-sufficiency.",
+    "visionCallout": "\"Every Orphan Deserves a Better Future.\"",
+    "valuesEyebrow": "STANDARDS OF CARE",
+    "valuesHeading": "Our Core Values",
+    "valuesSubheading": "Four foundational pillars that govern our institutional ethos, care environment, and student interactions.",
+    "valuesBadge": "Core Commitment",
+    "coreValues": [
+      {
+        "title": "Compassion and Care",
+        "description": "Treating every child with familial warmth, empathy, and continuous emotional support, ensuring every resident boy feels safe, loved, and valued."
+      },
+      {
+        "title": "Quality Education",
+        "description": "Providing structured formal academic schooling up to Grade 8, building foundational literacy, critical thinking, and intellectual confidence."
+      },
+      {
+        "title": "Islamic Values and Character",
+        "description": "Cultivating moral integrity, spiritual grounding, honest conduct, and civic duty through daily Islamic guidance, ethical mentorship, and Quranic education."
+      },
+      {
+        "title": "Dignity and Responsibility",
+        "description": "Safeguarding the personal dignity, privacy, and self-worth of every child while fostering personal responsibility, discipline, and future leadership."
+      }
+    ],
+    "commitmentEyebrow": "DEDICATED SERVICE",
+    "commitmentHeading": "Our Ongoing Commitment",
+    "commitmentSubheading": "At Dar-ul-Taqwa, we commit ourselves to the holistic well-being of every orphan in our charge. We focus on continuous improvement across five critical dimensions:",
+    "commitments": [
+      {
+        "title": "Safe Residential Sanctuary",
+        "text": "Secure, hygienic dormitory accommodation with clean bedding, residential support, and a peaceful domestic setting."
+      },
+      {
+        "title": "Formal Academic Schooling",
+        "text": "Education up to Grade 8 with physical classrooms, learning materials, and dedicated teaching staff."
+      },
+      {
+        "title": "Nutritious Meals & Dining",
+        "text": "Wholesome, freshly prepared daily meals and nutritional support to foster healthy development."
+      },
+      {
+        "title": "Healthcare & Well-being",
+        "text": "Healthcare support, personal hygiene essentials, clean drinking water, and basic medical care."
+      },
+      {
+        "title": "Moral & Spiritual Mentorship",
+        "text": "Daily Quranic study, ethical Islamic teachings, character building, and social responsibility in a respectful brotherhood."
+      }
+    ],
+    "partnerHeading": "Partner With Our Mission",
+    "partnerBody": "Every child deserves a secure home, nutritious meals, and quality education. Discover how you can visit our campus, learn about our academic programs, or support a resident boy's schooling.",
+    "partnerCtaSupport": "Support Our Mission",
+    "partnerCtaPrograms": "Explore Our Programs",
+    "partnerFooter": "Yateem Khana Dar-ul-Taqwa • Sakhakot, Malakand, KPK, Pakistan"
+  },
+  "programs": {
+    "eyebrow": "OUR PROGRAMS",
+    "heading": "Support That Creates Real Change",
+    "subheading": "From a safe home and quality education to healthcare and personal development, our programs help children build a brighter future.",
+    "cardsHeading": "How we care for every child",
+    "cardsSubheading": "Six areas of support that give our boys a safe home, a good education, and room to grow. Select a card to see what it includes.",
+    "seeIncluded": "See what's included",
+    "hideDetails": "Hide details",
+    "items": {
+      "residential-care": {
+        "title": "Residential Care",
+        "tag": "Safe home",
+        "desc": "A safe, caring home with accommodation, daily essentials, and personal support.",
+        "alt": "Residential wing corridor at Dar-ul-Taqwa",
+        "points": [
+          "Safe, clean accommodation",
+          "Daily essentials provided",
+          "Personal guidance and support"
+        ]
+      },
+      "modern-education": {
+        "title": "Modern Education",
+        "tag": "Up to Grade 8",
+        "desc": "Quality education up to Grade 8, supporting knowledge, confidence, and academic growth.",
+        "alt": "Resident students learning in the Dar-ul-Taqwa Computer Lab",
+        "points": [
+          "Classes up to Grade 8",
+          "Dedicated teachers",
+          "Focus on confidence and growth"
+        ]
+      },
+      "islamic-education": {
+        "title": "Islamic Education",
+        "tag": "Quran & values",
+        "desc": "Quran learning, Islamic studies, moral values, and character development.",
+        "alt": "Resident boys studying the Holy Quran in the Jamia Masjid hall",
+        "points": [
+          "Quran learning",
+          "Islamic studies",
+          "Moral values and character"
+        ]
+      },
+      "food-nutrition": {
+        "title": "Food & Nutrition",
+        "tag": "Daily meals",
+        "desc": "Nutritious daily meals to support the children's health and well-being.",
+        "alt": "Resident students sharing freshly prepared daily meals in the dining hall",
+        "points": [
+          "Nutritious daily meals",
+          "Regular meal times",
+          "Healthy growth and energy"
+        ]
+      },
+      "healthcare-basic-needs": {
+        "title": "Healthcare & Basic Needs",
+        "tag": "Medical support",
+        "desc": "Medical support, clothing, hygiene essentials, and everyday necessities.",
+        "alt": "Resident boys in neat matching uniforms and warm seasonal waistcoats",
+        "points": [
+          "Medical support when needed",
+          "Clothing and hygiene items",
+          "Everyday necessities"
+        ]
+      },
+      "activities-development": {
+        "title": "Activities & Development",
+        "tag": "Sports & creativity",
+        "desc": "Sports, creative learning, talent development, and community activities.",
+        "alt": "Resident boys gathered on the cricket ground for outdoor sports",
+        "points": [
+          "Sports and games",
+          "Creative learning",
+          "Talent and skill development"
+        ]
+      }
+    },
+    "ctaEyebrow": "MAKE A DIFFERENCE",
+    "ctaHeading": "Help Us Build a Better Future",
+    "ctaBody": "Every child in our care depends on generous community support for their education, nutritious meals, and safe home. Your partnership creates lasting change.",
+    "ctaMission": "Learn About Our Mission",
+    "ctaContact": "Contact Us",
+    "ctaFooter": "Yateem Khana Dar-ul-Taqwa & The Orphans School System • Sakhakot, KPK, Pakistan"
+  },
+  "school": {
+    "eyebrow": "OUR SCHOOL",
+    "heading": "Education for a Brighter Tomorrow",
+    "description": "At Dar-ul-Taqwa, we combine modern education with Islamic learning and character development to help children build knowledge, confidence, and a brighter future.",
+    "cta": "Explore Our Programs",
+    "badges": [
+      "Education up to Grade 8",
+      "Currently Caring for 60 Resident Boys",
+      "Sakhakot, Pakistan"
+    ],
+    "heroImageAlt": "Teacher guiding resident boys during daily study sessions at Dar-ul-Taqwa, Sakhakot",
+    "heroImageTag": "ACADEMICS",
+    "highlightsEyebrow": "CURRICULUM & CARE",
+    "highlightsHeading": "Educational Highlights",
+    "highlightsSubheading": "Our academic model blends essential modern subjects with timeless Islamic ethics in a supportive residential setting.",
+    "highlights": [
+      {
+        "title": "Modern Education",
+        "description": "Quality school education up to Grade 8, supporting knowledge, confidence, and academic growth.",
+        "alt": "Students learning digital skills in the Dar-ul-Taqwa Computer Lab"
+      },
+      {
+        "title": "Islamic Education",
+        "description": "Quran learning, Islamic studies, moral guidance, and character development.",
+        "alt": "Resident students studying the Holy Quran in rows inside the Jamia Masjid hall"
+      },
+      {
+        "title": "Learning Environment",
+        "description": "A supportive educational setting that encourages learning, discipline, and personal growth.",
+        "alt": "Resident boys focused on their daily studies in organized classroom rows"
+      },
+      {
+        "title": "Activities & Development",
+        "description": "Educational activities, recreation, and opportunities for students to develop their abilities.",
+        "alt": "Dar-ul-Taqwa students proudly holding their academic and speech competition trophies"
+      }
+    ],
+    "commitmentEyebrow": "INSTITUTIONAL COMMITMENT",
+    "commitmentHeading": "Dedicated to Educational Excellence & Moral Growth",
+    "commitmentBody": "At Dar-ul-Taqwa, every child receives personalized attention in a structured, values-driven environment. We are committed to nurturing boys who are academically capable, ethically grounded, and prepared to serve their communities.",
+    "ctaPrograms": "View Care Programs",
+    "ctaAbout": "About Dar-ul-Taqwa",
+    "admissionsLabel": "Admissions Note:",
+    "admissionsText": "Student admissions are handled manually through physical forms at our campus in Sakhakot."
+  },
+  "supportUs": {
+    "eyebrow": "MAKE A DIFFERENCE",
+    "heading": "Your Support Changes Lives",
+    "description": "Your generosity helps Dar-ul-Taqwa provide education, residential care, nutritious meals, healthcare, and a brighter future for children.",
+    "ctaWays": "Ways to Support",
+    "ctaInfo": "Donation Information",
+    "badges": [
+      "Direct Coordination",
+      "100% Dedicated to Resident Boys",
+      "Sakhakot, KPK"
+    ],
+    "waysEyebrow": "AREAS OF NEED",
+    "waysHeading": "Ways to Support",
+    "waysSubheading": "Every contribution directly sustains the daily lives, education, and health of the resident boys at Dar-ul-Taqwa.",
+    "inquireLink": "Inquire About This Need",
+    "categories": [
+      {
+        "title": "Sponsor Education",
+        "description": "Help provide learning resources and educational opportunities."
+      },
+      {
+        "title": "Food & Nutrition",
+        "description": "Support nutritious daily meals for resident children."
+      },
+      {
+        "title": "Residential Care",
+        "description": "Contribute towards accommodation and essential living facilities."
+      },
+      {
+        "title": "Clothing & School Supplies",
+        "description": "Help provide uniforms, clothing, books, and learning materials."
+      },
+      {
+        "title": "Healthcare",
+        "description": "Support medical care and children's well-being."
+      },
+      {
+        "title": "General Donations",
+        "description": "Contribute towards the institution's overall educational and welfare needs."
+      }
+    ],
+    "infoEyebrow": "TRANSPARENCY & COORDINATION",
+    "infoHeading": "Donation Information",
+    "infoSubheading": "To ensure complete accountability and clarity, all donations and support arrangements are coordinated directly through our verified administration helpline.",
+    "helplineEyebrow": "OFFICIAL ADMINISTRATIVE HELPLINE",
+    "helplineBody": "Our administrative team is available to discuss specific child sponsorship, ration contributions, or general institutional support.",
+    "helplineCta": "Call 0318 9930095",
+    "locationEyebrow": "CAMPUS LOCATION",
+    "locationHeading": "Sakhakot, KPK, Pakistan",
+    "locationBody": "Yateem Khana Dar-ul-Taqwa & The Orphans School System is located in Sakhakot, Malakand District, Khyber Pakhtunkhwa.",
+    "bankingLabel": "Direct Banking Channels:",
+    "bankingText": "Official bank account details and electronic payment arrangements will be listed here following institutional authorization.",
+    "visitBadge": "TRANSPARENT VISITS",
+    "visitHeading": "Visit Our Institution",
+    "visitBody": "We welcome visitors, community elders, and prospective donors to visit Dar-ul-Taqwa in Sakhakot. You are invited to learn about our academic curriculum, see our residential quarters, and meet our students and staff, subject to the institution's visiting arrangements.",
+    "visitHighlights": [
+      "Campus Tours Available",
+      "Meet Our Educators",
+      "Full Institutional Openness"
+    ],
+    "scheduleEyebrow": "SCHEDULE A VISIT",
+    "scheduleText": "Please contact our administration prior to your visit.",
+    "closingEyebrow": "GIVE WITH CONFIDENCE",
+    "closingHeading": "Be a Reason for Their Smile",
+    "closingUrduPhrase": "ان یتیم بچوں کی مسکراہٹ کا سبب بنیں",
+    "closingBody": "Every boy in our care depends on the kindness of community members to pursue education, receive nutritious meals, and live in a dignified home. Contact our administration today to arrange your support.",
+    "closingCallCta": "Call Helpline: 0318 9930095",
+    "closingProgramsCta": "Explore Programs",
+    "closingFooter": "Yateem Khana Dar-ul-Taqwa & The Orphans School System • Sakhakot, KPK, Pakistan"
+  },
+  "gallery": {
+    "eyebrow": "OUR GALLERY",
+    "heading": "Moments of Hope",
+    "description": "Explore authentic photographs and video highlights from our classrooms, Jamia Masjid, dining hall, sports field, and campus life in Sakhakot.",
+    "badges": [
+      "6 Institutional Categories",
+      "Photographs & Video Features",
+      "Sakhakot Campus Archive"
+    ],
+    "badgeVideo": "VIDEO",
+    "badgePhoto": "PHOTO",
+    "watchVideo": "Watch Video",
+    "viewPhoto": "View Photo",
+    "watchVideoAria": "Watch video: {{title}}",
+    "viewPhotoAria": "View photo: {{title}}",
+    "cardFooter": "Dar-ul-Taqwa Sakhakot",
+    "showMore": "Show more",
+    "showLess": "Show less",
+    "showingCount": "Showing {{shown}} of {{total}} items",
+    "emptyMessage": "No media items are currently available in this category.",
+    "videoUnsupported": "Your browser does not support video playback.",
+    "closeDialog": "Close dialog",
+    "closePreview": "Close Preview",
+    "safeguardingHeading": "Child Protection & Privacy Safeguards",
+    "safeguardingBody": "Yateem Khana Dar-ul-Taqwa adheres strictly to child safeguarding principles. All photography and videography of resident children are managed under supervised institutional consent. Personal names and private details are never published online.",
+    "safeguardingCta": "Learn About Our Care",
+    "categories": {
+      "all": "All Media",
+      "videos": "Video Features",
+      "school-life": "School Life",
+      "islamic-learning": "Islamic Learning",
+      "residential-care": "Residential Care",
+      "food-nutrition": "Food & Nutrition",
+      "activities-development": "Activities & Development",
+      "facilities": "Our Facilities"
+    },
+    "items": {
+      "gal-vid-01": {
+        "title": "Student Speeches, Naat & Trophy Awards",
+        "description": "Resident students presenting Urdu and English speeches, Naat recitation, national songs, and receiving trophies at Dar-ul-Taqwa.",
+        "alt": "Video highlight of student speeches, Naat recitation, and trophy awards at Dar-ul-Taqwa",
+        "placeholderLabel": "Speech & Award Ceremony Video"
+      },
+      "gal-vid-02": {
+        "title": "Azmat-e-Quran Ijtema & Annual Ceremony",
+        "description": "Highlights from our annual Quranic gathering and prize distribution ceremony inside Jamia Masjid Dar-ul-Taqwa with community elders and students.",
+        "alt": "Video highlights of Azmat-e-Quran Ijtema and annual prize ceremony in Sakhakot",
+        "placeholderLabel": "Annual Ceremony Video"
+      },
+      "gal-vid-03": {
+        "title": "Student Brotherhood & Evening Recitation",
+        "description": "Resident boys gathered with their mentor on campus sharing an uplifting group recitation, reflecting the warmth and unity of Dar-ul-Taqwa.",
+        "alt": "Video of resident boys reciting together with their mentor at Dar-ul-Taqwa campus",
+        "placeholderLabel": "Student Brotherhood Video"
+      },
+      "gal-01": {
+        "title": "Dar-ul-Taqwa Computer Lab & Digital Learning",
+        "description": "Hands-on computer education guided by instructors, preparing students with practical modern digital skills alongside formal schooling up to Grade 8.",
+        "alt": "Resident students practicing on desktop computers with an instructor in the Dar-ul-Taqwa Computer Lab",
+        "placeholderLabel": "Computer Lab Learning"
+      },
+      "gal-02": {
+        "title": "Teacher-Guided Classroom Instruction",
+        "description": "Dedicated educators personally guiding resident boys through daily lessons, literacy, and disciplined academic progress.",
+        "alt": "Teacher seated at a desk guiding resident boys studying their lessons",
+        "placeholderLabel": "Classroom Instruction"
+      },
+      "gal-03": {
+        "title": "Academic Books & Student Resource Library",
+        "description": "Resident students holding their study books and Holy Qurans in front of the institutional library shelves and learning archives.",
+        "alt": "Resident boys in blue uniforms holding green books in front of campus library shelves",
+        "placeholderLabel": "Academic Resource Center"
+      },
+      "gal-04": {
+        "title": "Daily Quranic Recitation & Hifz Study",
+        "description": "Daily Quran memorization, Nazra recitation, and Tajweed classes held in organized rows inside the Jamia Masjid hall.",
+        "alt": "Resident boys in blue uniforms seated in neat rows studying the Holy Quran on wooden stands",
+        "placeholderLabel": "Islamic Studies Hall"
+      },
+      "gal-05": {
+        "title": "Focused Study Circles & Moral Mentorship",
+        "description": "Students immersed in daily lesson revision and Islamic studies under structured supervision.",
+        "alt": "Rows of resident boys focused on reading their books and lessons inside the hall",
+        "placeholderLabel": "Study Circles"
+      },
+      "gal-06": {
+        "title": "Congregational Prayer (Salah) at Jamia Masjid",
+        "description": "Resident students and local elders standing shoulder-to-shoulder in daily congregational prayers inside Jamia Masjid Dar-ul-Taqwa.",
+        "alt": "Congregational prayer rows inside Jamia Masjid Dar-ul-Taqwa",
+        "placeholderLabel": "Congregational Prayer"
+      },
+      "gal-07": {
+        "title": "Community Dua & Spiritual Gathering",
+        "description": "Students and community elders raising their hands together in heartfelt Dua during an institutional religious gathering.",
+        "alt": "Community elders and resident boys making Dua together in the Jamia Masjid hall",
+        "placeholderLabel": "Community Gathering"
+      },
+      "gal-08": {
+        "title": "Resident Boys in Neat Uniforms & Winter Care",
+        "description": "Clean uniforms, warm seasonal waistcoats, and everyday personal necessities provided to every resident boy with dignity.",
+        "alt": "Group of resident boys standing neatly in matching blue uniforms and navy waistcoats",
+        "placeholderLabel": "Resident Uniforms & Care"
+      },
+      "gal-09": {
+        "title": "Arched Residential Wing & Corridor",
+        "description": "Clean, well-lit marble walkways and secure residential wings providing a peaceful domestic sanctuary for 60 resident boys.",
+        "alt": "Clean marble arched corridor inside the Dar-ul-Taqwa residential building",
+        "placeholderLabel": "Residential Living Quarters"
+      },
+      "gal-10": {
+        "title": "Welcoming Sitting Hall & Guest Majlis",
+        "description": "Traditional furnished sitting room maintained for visiting families, community elders, and institutional guests.",
+        "alt": "Clean traditional sitting room with cushioned seating at Dar-ul-Taqwa",
+        "placeholderLabel": "Guest Majlis Room"
+      },
+      "gal-11": {
+        "title": "Wholesome Daily Meals in the Dining Hall",
+        "description": "Resident students seated together in clean rows enjoying freshly prepared, nutritious daily meals in a warm family atmosphere.",
+        "alt": "Resident boys seated in neat rows sharing freshly prepared daily meals in the dining hall",
+        "placeholderLabel": "Dining & Nutrition Facility"
+      },
+      "gal-12": {
+        "title": "Cricket & Outdoor Sports Recreation",
+        "description": "Supervised outdoor cricket matches and physical games building teamwork, health, and lasting friendships among resident boys.",
+        "alt": "Resident boys in blue uniforms gathered on a green cricket ground holding bats and wickets",
+        "placeholderLabel": "Sports & Recreation"
+      },
+      "gal-13": {
+        "title": "Student Award Winners & Talent Showcase",
+        "description": "Celebrating top-performing students in speech contests, Qirat, and academic excellence alongside their teachers.",
+        "alt": "Six smiling resident students holding trophies alongside their teachers",
+        "placeholderLabel": "Student Talent Showcase"
+      },
+      "gal-14": {
+        "title": "Outdoor Excursion & Nature Walk",
+        "description": "Supervised outdoor trips and nature excursions giving students refreshing recreational experiences beyond the classroom.",
+        "alt": "Resident boys in blue uniforms posing together outdoors by lush green trees",
+        "placeholderLabel": "Outdoor Excursion"
+      },
+      "gal-15": {
+        "title": "Prize Presentation & Community Encouragement",
+        "description": "Teachers and community elders presenting achievement awards to young resident students during campus ceremonies.",
+        "alt": "Teachers and community elders presenting a trophy to a student in the main hall",
+        "placeholderLabel": "Trophy Presentation"
+      },
+      "gal-16": {
+        "title": "Student Assembly & Co-Curricular Sessions",
+        "description": "Students participating attentively in group assemblies, storytelling, and character-building discussions.",
+        "alt": "Resident boys seated attentively on red carpet during a group educational session",
+        "placeholderLabel": "Student Assembly"
+      },
+      "gal-17": {
+        "title": "Campus Architecture & Jamia Masjid Facade",
+        "description": "The exterior facade of Jamia Masjid Yateem Khana Dar-ul-Taqwa & The Orphans School System located in Sakhakot, Malakand.",
+        "alt": "Main campus building and Jamia Masjid facade in Sakhakot",
+        "placeholderLabel": "Campus Building & Facade"
+      },
+      "gal-18": {
+        "title": "Central Marble Atrium & Multi-Floor Hall",
+        "description": "Spacious, spotless architectural interior connecting classrooms, study spaces, and residential wings.",
+        "alt": "Pristine marble central atrium and upper gallery of Dar-ul-Taqwa",
+        "placeholderLabel": "Central Atrium"
+      },
+      "gal-19": {
+        "title": "Jamia Masjid Prayer & Assembly Hall",
+        "description": "Bright, carpeted main masjid hall hosting five daily prayers, Quran study sessions, and annual institutional ceremonies.",
+        "alt": "Wide interior view of the red-carpeted Jamia Masjid hall with green marble mihrab",
+        "placeholderLabel": "Jamia Masjid Hall"
+      },
+      "gal-20": {
+        "title": "Modern Computer Lab & Workstations",
+        "description": "Dedicated rows of desktop workstations in our purpose-built Dar-ul-Taqwa Computer Lab supporting technology literacy.",
+        "alt": "Interior view of the Dar-ul-Taqwa Computer Lab with workstations and educational banners",
+        "placeholderLabel": "Computer Lab Facility"
+      },
+      "gal-21": {
+        "title": "Campus Administration & Admissions Office",
+        "description": "Our on-campus administrative office in Sakhakot where visitor inquiries, donor coordination, and manual admissions are managed.",
+        "alt": "Dar-ul-Taqwa administrative office interior with Arabic calligraphy on the wall",
+        "placeholderLabel": "Administration Office"
+      }
+    }
+  },
+  "contact": {
+    "eyebrow": "GET IN TOUCH",
+    "heading": "We'd Love to Hear from You",
+    "description": "Have questions, wish to support our mission, or want to visit Dar-ul-Taqwa? We're here to help you connect with our institution.",
+    "badges": [
+      "Direct Administration Helpline",
+      "Campus Visits by Arrangement",
+      "Sakhakot, Malakand, KPK"
+    ],
+    "cards": {
+      "location": {
+        "subtitle": "Campus Address",
+        "title": "Our Location",
+        "line1": "Yateem Khana Dar-ul-Taqwa",
+        "line2": "Sakhakot, Malakand, Khyber Pakhtunkhwa, Pakistan",
+        "actionText": "View on Google Maps"
+      },
+      "phone": {
+        "subtitle": "Official Administrative Helpline",
+        "title": "Contact by Phone",
+        "line1": "0318 9930095",
+        "line2": "Direct communication for general inquiries, child support, and visits",
+        "actionText": "Call 0318 9930095"
+      },
+      "visits": {
+        "subtitle": "In-Person Coordination",
+        "title": "Campus Visits",
+        "line1": "Visitors Welcome by Arrangement",
+        "line2": "Please contact administration by phone prior to scheduling an on-site visit",
+        "actionText": "Arrange a Visit by Phone"
+      }
+    },
+    "inquiriesBadge": "DIRECT INQUIRIES",
+    "inquiriesHeading": "Direct Administrative Assistance",
+    "inquiriesBody": "To ensure complete accountability and immediate attention, all visitor inquiries, admissions coordination, and donation arrangements are handled directly by telephone with our administration.",
+    "inquiriesPoints": [
+      "Direct discussion for orphan child sponsorship and welfare support",
+      "Information on manual physical admission forms for resident boys",
+      "Arranging on-site campus visits for donors and community elders"
+    ],
+    "callDirectly": "CALL DIRECTLY",
+    "callNow": "Call Now",
+    "onlineMessagingLabel": "Online Messaging System (Scheduled for Future Release):",
+    "onlineMessagingText": "A secure online contact form will be integrated in an upcoming update with verified backend cloud notification services. For immediate assistance, please use our telephone helpline.",
+    "campusBadge": "CAMPUS LOCATION",
+    "campusHeading": "Sakhakot, Pakistan",
+    "campusBody": "Dar-ul-Taqwa is situated in Sakhakot, Malakand District, Khyber Pakhtunkhwa. The institution houses our physical classrooms, Jamia Masjid, and student residential dormitories.",
+    "campusImageAlt": "Jamia Masjid Yateem Khana Dar-ul-Taqwa campus building in Sakhakot, Malakand",
+    "campusImageTitle": "Sakhakot, Malakand",
+    "campusImageSubtitle": "Khyber Pakhtunkhwa, Pakistan",
+    "openMaps": "Open Sakhakot in Google Maps",
+    "closingEyebrow": "GET IN TOUCH TODAY",
+    "closingHeading": "Partner With Us in Transforming Young Lives",
+    "closingBody": "Whether you wish to sponsor a resident boy, learn about our curriculum, or visit our campus in Sakhakot, our administration welcomes your call.",
+    "closingCallCta": "Call 0318 9930095",
+    "closingProgramsCta": "Explore Programs",
+    "closingFooter": "Yateem Khana Dar-ul-Taqwa & The Orphans School System • Sakhakot, Malakand, KPK, Pakistan"
+  }
 }
-
